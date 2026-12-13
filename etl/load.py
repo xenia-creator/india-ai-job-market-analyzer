@@ -43,6 +43,10 @@ SOURCES = {  # dim_source rows
     "naukri_hf": ("dataset", "Hugging Face muhammetakkurt/naukri-jobs-dataset, CC BY-NC 4.0"),
 }
 
+# Search query that collected a source's postings when the staging rows do not carry it.
+# naukri_hf is one Naukri search for "data scientist"; the seed's queries are unknown (NULL).
+SOURCE_SEARCH_QUERY = {"naukri_hf": "data scientist"}
+
 EXPERIENCE_BUCKETS = [  # bucket, min_years_from, min_years_to, sort_order
     ("fresher", 0, 1, 1),
     ("mid", 2, 5, 2),
@@ -320,6 +324,17 @@ def load_dim_skill(conn: Connection, postings: pd.DataFrame) -> dict[str, int]:
 # --------------------------------------------------------------------------- fact and bridges
 
 
+def search_query_of(source: str, staged_query: object) -> str | None:
+    """Search query that found a posting (degenerate dimension, kept for selection-bias checks).
+
+    KDD step: data integration / lineage. Adzuna rows carry their own query; other sources
+    get the query of their whole collection, if known.
+    """
+    if isinstance(staged_query, str) and staged_query.strip():
+        return staged_query.strip()
+    return SOURCE_SEARCH_QUERY.get(source)
+
+
 def load_fact(conn: Connection, postings: pd.DataFrame, keys: dict) -> dict[str, int]:
     """Fact table: one row per clean posting, upserted on posting_hash; stale rows deleted."""
     rows = []
@@ -344,6 +359,7 @@ def load_fact(conn: Connection, postings: pd.DataFrame, keys: dict) -> dict[str,
                 "approx": bool(p.date_is_approximate),
                 "skill_count": len(p.skills),
                 "location_count": max(len(p.locations), 1),
+                "search_query": search_query_of(p.source, getattr(p, "search_query", None)),
             }
         )
     conn.execute(
@@ -351,10 +367,10 @@ def load_fact(conn: Connection, postings: pd.DataFrame, keys: dict) -> dict[str,
             INSERT INTO warehouse.fact_job_posting (posting_hash, date_key, company_key, role_key,
                 experience_key, source_key, title, work_mode, min_exp_years, max_exp_years,
                 salary_min, salary_max, salary_is_predicted, date_is_approximate,
-                skill_count, location_count)
+                skill_count, location_count, search_query)
             VALUES (:posting_hash, :date_key, :company_key, :role_key, :experience_key,
                 :source_key, :title, :work_mode, :min_exp, :max_exp, :salary_min, :salary_max,
-                :predicted, :approx, :skill_count, :location_count)
+                :predicted, :approx, :skill_count, :location_count, :search_query)
             ON CONFLICT (posting_hash) DO UPDATE SET date_key = EXCLUDED.date_key,
                 company_key = EXCLUDED.company_key, role_key = EXCLUDED.role_key,
                 experience_key = EXCLUDED.experience_key, source_key = EXCLUDED.source_key,
@@ -363,7 +379,8 @@ def load_fact(conn: Connection, postings: pd.DataFrame, keys: dict) -> dict[str,
                 salary_min = EXCLUDED.salary_min, salary_max = EXCLUDED.salary_max,
                 salary_is_predicted = EXCLUDED.salary_is_predicted,
                 date_is_approximate = EXCLUDED.date_is_approximate,
-                skill_count = EXCLUDED.skill_count, location_count = EXCLUDED.location_count
+                skill_count = EXCLUDED.skill_count, location_count = EXCLUDED.location_count,
+                search_query = EXCLUDED.search_query
         """),
         rows,
     )

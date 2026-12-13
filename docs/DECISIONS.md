@@ -87,3 +87,14 @@ One line each: date | decision | reason
 2026-12-13 | Salary measure = midpoint of advertised min/max, INR/yr; rating = posting-weighted AmbitionBox rating | one number per posting
 2026-12-13 | Iceberg threshold k = 10 postings: 6,198 -> 2,378 cells | averages over < 10 postings are unreliable; base cuboid keeps 256 of 1,176 cells
 2026-12-13 | Skill-category share denominator = all postings of that role and quarter (from mv_cube_full) | "share of postings asking for X", including postings without skills
+2026-12-13 | Approved: iceberg k = 10; employer_type as 5th cube dimension; extra hierarchy cube with GROUP BY ROLLUP | user decision at step 1
+2026-12-13 | fact_job_posting.search_query (degenerate dimension, warehouse/sql/003): Adzuna query per posting, naukri_hf 'data scientist', seed NULL | trends must be checked for selection bias from our search queries
+2026-12-13 | v_quarter_collection: dominant source, targeted-search share, 'generative ai' query share, is_query_biased (>= 50% from targeted searches) per quarter; appended to v_trend_role_share | user asked for a source/query caveat flag
+2026-12-13 | v_trend_skill_category_share replaced by mv_skill_penetration / v_trend_skill_penetration (role, role_family or ALL; zero cells kept; share_excl_genai_query) | user: skill penetration within role is the main trend metric
+2026-12-13 | mv_cube_hier = ROLLUP(region,state,city) x ROLLUP(year,quarter,month) x ROLLUP(role_family,role) x CUBE(experience,employer_type) = 192 cuboids, 62,903 cells | one cube answers every roll-up/drill-down; shows ROLLUP vs CUBE
+2026-12-13 | mv_cube_hier_skill = ROLLUP(skill_category,skill) x ROLLUP(year,quarter) x ROLLUP(role_family,role) x CUBE(employer_type) = 54 cuboids, 147,655 cells | skill -> category drill-down; no month level for skills
+2026-12-13 | Seed postings get month = 'unknown' in mv_cube_hier | seed dates are quarter level only
+2026-12-13 | Hierarchy cube base grain (job, city) with weights 1/n per state, region and all-India | averages stay exact at every location level (Karnataka matches mv_cube_full)
+2026-12-13 | OLAP API is stateless: each POST takes the current OlapQuery and returns the new one plus cells | client chains operations; server keeps no session
+2026-12-13 | A filter on a finer level than shown lowers the dimension to that level; a sliced dimension cannot be rolled up | each answer must be one cube cell (COUNT DISTINCT is not additive)
+2026-12-13 | Pivot requires other dimensions rolled up or sliced to one value | every pivot cell is one cube cell

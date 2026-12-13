@@ -52,3 +52,11 @@ def test_consultant_entities_from_flag():
     )
     assert consultant_entities(postings) == {"careernet"}
     assert consultant_entities(postings.drop(columns="is_consultant")) == set()
+
+
+def test_search_query_of_keeps_adzuna_query_and_fills_source_query():
+    from etl.load import search_query_of
+
+    assert search_query_of("adzuna", " generative ai ") == "generative ai"
+    assert search_query_of("naukri_hf", None) == "data scientist"
+    assert search_query_of("naukri_seed", float("nan")) is None
