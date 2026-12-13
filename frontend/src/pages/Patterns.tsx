@@ -9,6 +9,7 @@ import {
   PageHeader,
   SegmentedControl,
   Select,
+  Toggle,
 } from "../components/ui";
 import { useApi } from "../hooks/useApi";
 import { fmtInt, fmtNum, fmtPct } from "../lib/format";
@@ -23,10 +24,11 @@ function RulesTable({ scope }: { scope: Scope }) {
   const [skill, setSkill] = useState("");
   const [limit, setLimit] = useState("25");
   const [minLift, setMinLift] = useState("1.5");
+  const [hideUmbrella, setHideUmbrella] = useState(true);
   const skills = useApi(() => api.itemsets(scope, 1, 200), [scope]);
   const rules = useApi(
-    () => api.rules(scope, skill || null, Number(minLift), Number(limit)),
-    [scope, skill, minLift, limit],
+    () => api.rules(scope, skill || null, Number(minLift), Number(limit), hideUmbrella),
+    [scope, skill, minLift, limit, hideUmbrella],
   );
 
   const skillOptions = [
@@ -48,6 +50,11 @@ function RulesTable({ scope }: { scope: Scope }) {
       }
       actions={
         <>
+          <Toggle
+            checked={hideUmbrella}
+            onChange={setHideUmbrella}
+            label="Hide umbrella skills"
+          />
           <Select label="If the posting has" value={skill} options={skillOptions} onChange={setSkill} />
           <Select
             label="Minimum lift"
@@ -67,10 +74,27 @@ function RulesTable({ scope }: { scope: Scope }) {
     >
       <Async state={rules} rows={8}>
         {(data) => {
+          const kept = data.total_rules - (hideUmbrella ? data.umbrella_only_rules : 0);
+          const summary = (
+            <p className="small secondary" style={{ padding: "var(--space-3) var(--space-5) 0" }}>
+              {fmtInt(kept)} of {fmtInt(data.total_rules)} rules
+              {hideUmbrella
+                ? `; ${fmtInt(data.umbrella_only_rules)} hidden that link only umbrella terms (AI, machine learning, deep learning, NLP, data science)`
+                : ""}
+              .
+            </p>
+          );
           if (data.rules.length === 0)
-            return <Empty>No rule meets these thresholds. Lower the minimum lift or pick another skill.</Empty>;
+            return (
+              <>
+                {summary}
+                <Empty>No rule meets these thresholds. Lower the minimum lift or pick another skill.</Empty>
+              </>
+            );
           const maxLift = Math.max(...data.rules.map((r) => r.lift));
           return (
+            <>
+            {summary}
             <div className="table-wrap">
               <table className="data">
                 <thead>
@@ -118,6 +142,7 @@ function RulesTable({ scope }: { scope: Scope }) {
                 </tbody>
               </table>
             </div>
+            </>
           );
         }}
       </Async>
@@ -173,7 +198,7 @@ function Validation() {
       subtitle="Same transactions, three support levels: same itemsets and supports?"
       flush
     >
-      <Async state={state} rows={6}>
+      <Async state={state} rows={6} isEmpty={(runs) => runs.length === 0} empty="No mining results yet: run python -m mining.run.">
         {(runs) => (
           <table className="data">
             <thead>

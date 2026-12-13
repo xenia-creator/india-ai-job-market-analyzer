@@ -1,34 +1,34 @@
 # Progress
 
 ## Done
-- S1: deps, config, layout; FastAPI /health; Alembic schemas; seed in staging.naukri_seed;
-  etl/transform.py KDD steps; seed 1,301 -> 1,276 postings
-- S2: Adzuna API (Naukri/AmbitionBox block Claude in robots.txt); text skill + experience extraction
-- S3: star schema, entity resolution, staffing agencies, re-runnable load; skill cleanup
-- S3b: third source naukri_hf; posting window; salary text; role scope (AI & ML + Data).
-  Warehouse: fact 9,453 (seed 1,213, Adzuna 957, HF 7,283); dates 2024-07 .. 2026-12
-- S4 OLAP: 010_cubes.sql CUBE(role, state, experience, quarter, employer_type) = 32 cuboids,
-  iceberg k=10 (6,198 -> 2,378 cells), skill_category cube (16). 011: ROLLUP hierarchy cubes
-  (192 and 54 cuboids), averages exact for multi-city jobs (1/n weights), fact.search_query,
-  v_quarter_collection bias flag, skill penetration (main trend metric). refresh_cubes()
-  runs at end of etl/load.py. API /olap: query, roll-up, drill-down, slice, dice, pivot,
-  cubes, trends (exclude_agencies everywhere)
-- S4 mining: own Apriori = mlxtend apriori = fpgrowth at 3 support levels; rules overall and
-  per role family (sup 0.02, conf 0.4, lift 1.5: 34 / 136 / 25 rules); k-means on TF-IDF,
-  k=9 = silhouette peak with best ARI
-  (silhouette 0.057, ARI 0.36; 9 clusters incl. GenAI, NLP, Azure data eng). Run: python -m mining.run. API /mining: validation,
-  itemsets, rules (by lift, limit), clusters. pytest 65 pass
+- S1-S3: config, staging, KDD transform steps, Adzuna + naukri_hf sources, star schema,
+  entity resolution, staffing agencies, re-runnable load. Fact 9,453 postings, 2024-07..2026-12
+- S4 OLAP: full CUBE (32 cuboids), iceberg k=10, skill cube, ROLLUP hierarchy cubes (192, 54),
+  exact multi-city averages, skill penetration trend with query-bias flag; /olap API
+- S4 mining: own Apriori = mlxtend apriori = fpgrowth; rules sup 0.02 / conf 0.4 / lift 1.5
+  (ALL 34, AI & ML 137, Data 24); k-means TF-IDF, k=9 fixed (sil 0.054, ARI 0.355)
+- S5 resume: POST /resume/analyze, PDF in memory only; weighted Jaccard ranking, coverage
+  shown; roles need >= 100 postings; "To add" skips recommend_exclude + soft skills; Why rules
+  point at To-add skills, by confidence, umbrella-only dropped
+- S5 data: title-like terms as noise; plural aliases merged (dim_skill 4,757 distinct skills);
+  app.pipeline_step records per-step row counts on every load
+- S5 frontend (React + Vite + ECharts, tokens.css): Dashboard, Trends, Cube Explorer, Skill
+  Patterns (umbrella toggle), Role Clusters (distinctive skills, named cards), Resume Check
+  (sample resume), KDD Pipeline (horizontal step bars). Loading/empty/error states on every
+  page, per-page error boundary. pytest 77 pass, tsc clean
+- Run: python -m etl.load; python -m mining.run; uvicorn backend.app.main:app; cd frontend && npm run dev
 
-## Next (session 5)
-- Resume matching: extract skills in memory, compare with role skill profiles
-- Frontend (React + Vite + ECharts): OLAP explorer, trends with caveat, rules, clusters
+## Next
+- Viva prep: walkthrough script per syllabus unit; screenshots of each page
+- Optional: k=7 vs k=9 decision (ARI peaks at 7 after the alias merge)
 
 ## Open issues
-- Each quarter is ~one source; time trends only as within-role shares, always show the
-  is_query_biased flag. 2025-Q4 / 2026-Q1 have < 30 postings
-- GenAI skill penetration: data science 0.6% -> 19.8%, ML 1.0% -> 31.0% (2024-Q3 -> 2026-Q4)
+- Each quarter is ~one source; trends only as within-role shares with the bias flag.
+  2025-Q4 / 2026-Q1 have < 30 postings (drawn faded)
+- GenAI penetration: data science 0.6% -> 19.8%, ML 1.0% -> 31.0% (2024-Q3 -> 2026-Q4)
 - naukri_hf is 77% of facts, so 'ALL' rules lean towards data science
-- Silhouette rises with k on text data; peaks at k=5 and 9, k=9 picked by ARI
-- mlxtend fpgrowth slower than apriori here (pure-Python tree, short transactions)
+- Silhouette flat (0.046-0.060) and rises with k; k=9 is a readability choice
+- Chrome screenshots time out in this environment; UI verified through DOM checks only
+- JS bundle ~1 MB (ECharts); not split, local app
 - Seed has no salary; ~1,000 postings without city; cross-source duplicates not checked
 - Postgres password appeared once in session 1 tool output; consider rotating

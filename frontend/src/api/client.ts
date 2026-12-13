@@ -97,8 +97,17 @@ export const api = {
   validation: () => request<ValidationRun[]>("/mining/validation"),
   itemsets: (scope: Scope, minSize: number, limit: number) =>
     request<Itemset[]>("/mining/itemsets" + qs({ scope, min_size: minSize, limit })),
-  rules: (scope: Scope, skill: string | null, minLift: number, limit: number) =>
-    request<RulesResult>("/mining/rules" + qs({ scope, skill, min_lift: minLift, limit })),
+  rules: (
+    scope: Scope,
+    skill: string | null,
+    minLift: number,
+    limit: number,
+    hideUmbrella = true,
+  ) =>
+    request<RulesResult>(
+      "/mining/rules" +
+        qs({ scope, skill, min_lift: minLift, limit, hide_umbrella: hideUmbrella }),
+    ),
   clusters: () => request<ClusteringResult>("/mining/clusters"),
 
   // Resume (the file goes straight to the API; nothing is kept in the browser either)

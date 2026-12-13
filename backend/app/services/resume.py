@@ -27,8 +27,10 @@ from etl.transform import (
     TEXT_AMBIGUOUS_TERMS,
     build_skill_pattern,
     build_text_skill_vocab,
+    load_recommend_exclude,
     load_skill_noise,
     load_text_noise,
+    load_umbrella_skills,
 )
 
 MAX_PDF_BYTES = 5 * 1024 * 1024
@@ -39,6 +41,19 @@ MAX_RULES = 5
 # holdout, NLP (80 postings) was predicted for 8.6% of postings but is 1.2% of them.
 # Normalising for profile size did not fix it; this minimum did (top-1 60.3% -> 62.5%).
 MIN_ROLE_POSTINGS = 100
+# Technical skill categories added to the resume vocabulary (not 'other', soft skills, domain)
+TECH_CATEGORIES = (
+    "programming language",
+    "ml and deep learning",
+    "generative ai",
+    "cloud and platform",
+    "data engineering",
+    "analytics and bi",
+    "database",
+    "engineering tools",
+)
+TECH_MIN_POSTINGS = 5
+SOFT_SKILL_CATEGORY = "soft skill"
 
 
 class ResumeError(ValueError):
@@ -67,26 +82,32 @@ class SkillVocabulary:
     canonical: dict[str, str]  # raw term -> canonical skill name
 
 
-def build_vocabulary(warehouse_skills: set[str], profile_skills: set[str]) -> SkillVocabulary:
+def build_vocabulary(
+    warehouse_skills: set[str], profile_skills: set[str], tech_skills: set[str] = frozenset()
+) -> SkillVocabulary:
     """Raw term -> canonical skill, limited to skills that exist in dim_skill.
 
     Terms: the free-text vocabulary the ETL uses on job descriptions (frequent skill-map
-    terms + emerging AI skills) plus every skill in a role profile. The long tail of
-    dim_skill ('building', 'sales', ...) is left out: in free text those words are
-    usually not skills. Noise words and ambiguous terms ("r", "c") are dropped.
+    terms + emerging AI skills), every skill in a role profile, and technical skills
+    (tools, languages, platforms) seen in at least TECH_MIN_POSTINGS postings, so
+    'fastapi' or 'flask' are found. The non-technical long tail of dim_skill
+    ('building', 'sales', ...) is left out: in free text those words are usually not
+    skills. Noise words and ambiguous terms ("r", "c") are dropped.
     """
     mapping = {
         raw: canon for raw, canon in build_text_skill_vocab().items() if canon in warehouse_skills
     }
-    mapping.update({skill: skill for skill in profile_skills})
+    mapping.update({skill: skill for skill in profile_skills | set(tech_skills)})
     noise = load_skill_noise() | load_text_noise() | TEXT_AMBIGUOUS_TERMS
     mapping = {raw: canon for raw, canon in mapping.items() if raw not in noise}
     return SkillVocabulary(build_skill_pattern(mapping, noise), mapping)
 
 
 @lru_cache
-def _cached_vocabulary(skills: frozenset[str], profile: frozenset[str]) -> SkillVocabulary:
-    return build_vocabulary(set(skills), set(profile))
+def _cached_vocabulary(
+    skills: frozenset[str], profile: frozenset[str], tech: frozenset[str]
+) -> SkillVocabulary:
+    return build_vocabulary(set(skills), set(profile), set(tech))
 
 
 def vocabulary(conn: Connection) -> SkillVocabulary:
@@ -95,7 +116,16 @@ def vocabulary(conn: Connection) -> SkillVocabulary:
     profile = conn.execute(
         text("SELECT DISTINCT skill FROM warehouse.mv_role_skill_profile")
     ).scalars()
-    return _cached_vocabulary(frozenset(skills), frozenset(profile))
+    tech = conn.execute(
+        text("""
+        SELECT s.skill_name FROM warehouse.dim_skill s
+        JOIN warehouse.bridge_job_skill b USING (skill_key)
+        WHERE s.skill_category = ANY(:categories)
+        GROUP BY s.skill_name HAVING COUNT(DISTINCT b.job_key) >= :min_postings
+    """),
+        {"categories": list(TECH_CATEGORIES), "min_postings": TECH_MIN_POSTINGS},
+    ).scalars()
+    return _cached_vocabulary(frozenset(skills), frozenset(profile), frozenset(tech))
 
 
 def extract_skills(content: str, vocab: SkillVocabulary) -> set[str]:
@@ -127,39 +157,66 @@ def _plain(value):
 
 
 def role_profiles(conn: Connection) -> dict[str, dict]:
-    """role -> {'role_family', 'postings', 'skills': {skill: weight}}."""
+    """role -> {'role_family', 'postings', 'skills': {skill: weight}, 'soft': {soft skills}}."""
     profiles: dict[str, dict] = {}
     rows = conn.execute(
         text("""
-        SELECT role, role_family, role_postings, skill, weight
+        SELECT role, role_family, role_postings, skill, weight, skill_category
         FROM warehouse.mv_role_skill_profile
     """)
     )
-    for role, family, postings, skill, weight in rows:
+    for role, family, postings, skill, weight, category in rows:
         entry = profiles.setdefault(
-            role, {"role_family": family, "postings": postings, "skills": {}}
+            role, {"role_family": family, "postings": postings, "skills": {}, "soft": set()}
         )
         entry["skills"][skill] = float(weight)
+        if category == SOFT_SKILL_CATEGORY:
+            entry["soft"].add(skill)
     return profiles
+
+
+def skills_to_add(have: set[str], profile: dict) -> list[tuple[str, float]]:
+    """Step 4: the role's skills the resume lacks, most common in its postings first.
+
+    Degrees, soft skills and generic activities (etl/maps/recommend_exclude.csv) are
+    left out: they are real in postings but not something to "learn next".
+    """
+    skip = load_recommend_exclude() | profile["soft"]
+    ranked = sorted(profile["skills"].items(), key=lambda kv: (-kv[1], kv[0]))
+    return [(s, w) for s, w in ranked if s not in have and s not in skip][:MAX_MISSING]
 
 
 def supporting_rules(
     conn: Connection, role_family: str, have: set[str], missing: list[str]
 ) -> list[dict]:
-    """Step 5: rules A -> C with A inside the resume and C touching a missing skill."""
+    """Step 5: rules A -> C explaining the gaps: A is in the resume, C is a "to add" skill.
+
+    Ranked by confidence (how often postings with A also ask for C). Rules made only of
+    umbrella terms are dropped, and only the most confident rule per antecedent and per
+    missing skill is kept, so each gap is explained once.
+    """
     rows = conn.execute(
         text("""
             SELECT scope, antecedent, consequent, support, confidence, lift
             FROM warehouse.mining_rule
             WHERE scope IN (:family, 'ALL')
               AND antecedent <@ CAST(:have AS text[])
-              AND consequent && CAST(:missing AS text[])
-            ORDER BY lift DESC, confidence DESC
-            LIMIT :limit
+              AND consequent <@ CAST(:missing AS text[])
+            ORDER BY confidence DESC, lift DESC
         """),
-        {"family": role_family, "have": sorted(have), "missing": missing, "limit": MAX_RULES},
+        {"family": role_family, "have": sorted(have), "missing": missing},
     ).mappings()
-    return [{k: _plain(v) for k, v in r.items()} for r in rows]
+    umbrella = load_umbrella_skills()
+    kept, seen_antecedents, seen_consequents = [], set(), set()
+    for r in rows:
+        items = set(r["antecedent"]) | set(r["consequent"])
+        antecedent, consequent = tuple(sorted(r["antecedent"])), tuple(sorted(r["consequent"]))
+        if items <= umbrella or antecedent in seen_antecedents or consequent in seen_consequents:
+            continue
+        seen_antecedents.add(antecedent)
+        seen_consequents.add(consequent)
+        kept.append({k: _plain(v) for k, v in r.items()})
+    return kept[:MAX_RULES]
 
 
 def analyse_skills(conn: Connection, skills: set[str]) -> dict:
@@ -180,7 +237,8 @@ def analyse_skills(conn: Connection, skills: set[str]) -> dict:
     for role, profile in scored[:TOP_ROLES]:
         weights = profile["skills"]
         ranked = sorted(weights.items(), key=lambda kv: (-kv[1], kv[0]))
-        missing = [s for s, _ in ranked if s not in skills][:MAX_MISSING]
+        to_add = skills_to_add(skills, profile)
+        missing = [s for s, _ in to_add]
         matches.append(
             {
                 "role": role,
@@ -191,7 +249,7 @@ def analyse_skills(conn: Connection, skills: set[str]) -> dict:
                 "matched_skills": [
                     {"skill": s, "share": round(w, 4)} for s, w in ranked if s in skills
                 ],
-                "missing_skills": [{"skill": s, "share": round(weights[s], 4)} for s in missing],
+                "missing_skills": [{"skill": s, "share": round(w, 4)} for s, w in to_add],
                 "rules": supporting_rules(conn, profile["role_family"], skills, missing),
             }
         )

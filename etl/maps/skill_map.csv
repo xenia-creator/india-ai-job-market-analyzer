@@ -215,7 +215,7 @@ sharepoint,sharepoint,identity,6
 json,json,identity,6
 unit testing,unit testing,identity,6
 wellness,wellness,identity,6
-apis,apis,identity,6
+apis,api,plural,6
 api,api,identity,6
 matlab,matlab,identity,6
 electrical engineering,electrical engineering,identity,6
@@ -677,13 +677,13 @@ pharmacology,pharmacology,identity,2
 individual contributor,individual contributor,identity,2
 credit risk,credit risk,identity,2
 matplotlib,matplotlib,identity,2
-agile methodologies,agile methodologies,identity,2
+agile methodologies,agile methodology,plural,2
 web frameworks,web frameworks,identity,2
 automation testing,automation testing,identity,2
 container,container,identity,2
 emr,emr,identity,2
 embeddings,embeddings,identity,1
-ml models,ml models,identity,1
+ml models,ml model,plural,1
 project execution,project execution,identity,1
 prompt engineer,prompt engineer,identity,1
 ai interaction,ai interaction,identity,1
@@ -760,7 +760,7 @@ outsourcing,outsourcing,identity,1
 deep learning models,deep learning models,identity,1
 image analysis,image analysis,identity,1
 ocr,ocr,identity,1
-cnns,cnns,identity,1
+cnns,cnn,plural,1
 documentation & colloboration,documentation & colloboration,identity,1
 model development & testing,model development & testing,identity,1
 cv pipeline implementation,cv pipeline implementation,identity,1
@@ -816,7 +816,7 @@ sourcing,sourcing,identity,1
 sez,sez,identity,1
 devops ci cd,devops ci cd,identity,1
 devops/cicd,devops/cicd,identity,1
-javas,javas,identity,1
+javas,java,plural,1
 architectural design,architectural design,identity,1
 test planning,test planning,identity,1
 resource allocation,resource allocation,identity,1
@@ -910,7 +910,7 @@ application software,application software,identity,1
 unsupervised learning,unsupervised learning,identity,1
 supervised learning,supervised learning,identity,1
 mlo,mlo,identity,1
-business processes,business processes,identity,1
+business processes,business process,plural,1
 react native,react native,identity,1
 android development,android development,identity,1
 software qa,software qa,identity,1
@@ -1193,7 +1193,7 @@ ui development,ui development,identity,1
 nosql databases,nosql databases,identity,1
 cognitive services,cognitive services,identity,1
 microsoft power automate,microsoft power automate,identity,1
-ms fabrics,ms fabrics,identity,1
+ms fabrics,ms fabric,plural,1
 aws data lake,aws data lake,identity,1
 python coding and automation,python coding and automation,identity,1
 iac-based cloud infrastructure,iac-based cloud infrastructure,identity,1
@@ -1202,7 +1202,7 @@ risk control,risk control,identity,1
 model architecture,model architecture,identity,1
 generative ai applications,generative ai applications,identity,1
 ci/cd pipelines,ci/cd pipelines,identity,1
-rest apis,rest apis,identity,1
+rest apis,rest api,plural,1
 big data analytics,big data analytics,identity,1
 informatica data quality,informatica data quality,identity,1
 mysql database administration,mysql database administration,identity,1
@@ -1220,7 +1220,7 @@ cognos,cognos,identity,1
 azure sql database,azure sql database,identity,1
 network security,network security,identity,1
 threat modeling,threat modeling,identity,1
-risk assessments,risk assessments,identity,1
+risk assessments,risk assessment,plural,1
 cobol,cobol,identity,1
 simulink,simulink,identity,1
 business intelligence tools,business intelligence tools,identity,1
@@ -1257,7 +1257,7 @@ trade settlements,trade settlements,identity,1
 pipeline tools,pipeline tools,identity,1
 lending domain,lending domain,identity,1
 data lake house,data lake house,identity,1
-data models,data models,identity,1
+data models,data model,plural,1
 analytical & problem-solving ability,analytical & problem-solving ability,identity,1
 knowledge of genai frameworks,knowledge of genai frameworks,identity,1
 understanding of llms & genai concepts,understanding of llms & genai concepts,identity,1
@@ -1329,7 +1329,7 @@ azure analytics,azure analytics,identity,1
 store procedures,store procedures,identity,1
 azure data bricks,azure databricks,fuzzy_96,1
 positioning,positioning,identity,1
-visualizations,visualizations,identity,1
+visualizations,visualization,plural,1
 generative content applications,generative content applications,identity,1
 risk assessment,risk assessment,identity,1
 data pipeline development,data pipeline development,identity,1
@@ -1388,7 +1388,7 @@ minitab,minitab,identity,1
 f&d,f&d,identity,1
 design expert,design expert,identity,1
 gateways,gateways,identity,1
-api integrations,api integrations,identity,1
+api integrations,api integration,plural,1
 adobe campaign,adobe campaign,identity,1
 adobe target,adobe target,identity,1
 campaigns,campaigns,identity,1
@@ -1604,3 +1604,49 @@ power pivot,power pivot,identity,1
 dax,dax,identity,1
 aiml engineer,aiml engineer,identity,1
 bi tools,bi tools,identity,1
+adfs,adf,plural,0
+agile development methodologies,agile development methodology,plural,0
+ai platforms,ai platform,plural,0
+analytical skill,analytical skills,plural,0
+aws service,aws services,plural,0
+azure data service,azure data services,plural,0
+azure devop,azure devops,plural,0
+azure function,azure functions,plural,0
+bi tool,bi tools,plural,0
+business insight,business insights,plural,0
+business presentation,business presentations,plural,0
+capital markets,capital market,plural,0
+dashboard,dashboards,plural,0
+data flows,data flow,plural,0
+data sciences,data science,plural,0
+data structure,data structures,plural,0
+data visualizations,data visualization,plural,0
+data warehous,data warehouse,plural,0
+data warehouses,data warehouse,plural,0
+databrick,databricks,plural,0
+delta live tables,delta live table,plural,0
+etl processes,etl process,plural,0
+etl tools,etl tool,plural,0
+lambdas,lambda,plural,0
+macro,macros,plural,0
+material formulation,material formulations,plural,0
+ml operations,ml operation,plural,0
+ml systems,ml system,plural,0
+mlop,mlops,plural,0
+panda,pandas,plural,0
+pipelines,pipeline,plural,0
+pythons,python,plural,0
+random forests,random forest,plural,0
+rdds,rdd,plural,0
+rfps,rfp,plural,0
+rfqs,rfq,plural,0
+rnns,rnn,plural,0
+roadmaps,roadmap,plural,0
+snowflake developers,snowflake developer,plural,0
+sql dbs,sql db,plural,0
+sql query,sql queries,plural,0
+sqls,sql,plural,0
+strategic alliances,strategic alliance,plural,0
+time managements,time management,plural,0
+transformer,transformers,plural,0
+user story,user stories,plural,0

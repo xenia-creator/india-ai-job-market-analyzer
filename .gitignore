@@ -6,4 +6,5 @@ node_modules/
 .DS_Store
 *.numbers
 data/seed/aijobs_dataset.csv
-data/seed/naukri_data_scientist.jsonlfrontend/dist/
+data/seed/naukri_data_scientist.jsonl
+frontend/dist/

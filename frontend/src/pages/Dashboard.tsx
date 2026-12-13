@@ -6,6 +6,7 @@ import {
   Callout,
   Card,
   Chip,
+  Empty,
   ErrorState,
   KpiCard,
   Loading,
@@ -16,6 +17,7 @@ import { fmtInt, fmtLakh, fmtNum, fmtPct } from "../lib/format";
 import {
   axisTooltip,
   fewNote,
+  lineWithSparse,
   MIN_QUARTER_POSTINGS,
   quarters,
   seriesByQuarter,
@@ -36,7 +38,8 @@ function KpiRow() {
     [],
   );
 
-  if (pipeline.error) return <ErrorState message={pipeline.error} onRetry={pipeline.reload} />;
+  const failed = [pipeline, apex, families].find((st) => st.error);
+  if (failed?.error) return <ErrorState message={failed.error} onRetry={failed.reload} />;
   if (!pipeline.data || !apex.data || !families.data) {
     return (
       <div className="grid grid-4">
@@ -48,6 +51,13 @@ function KpiRow() {
           </div>
         ))}
       </div>
+    );
+  }
+  if (apex.data.rows.length === 0) {
+    return (
+      <Card>
+        <Empty>No postings in the warehouse yet. Run python -m etl.load to load them.</Empty>
+      </Card>
     );
   }
   const w = pipeline.data.warehouse;
@@ -75,7 +85,7 @@ function KpiRow() {
       <KpiCard
         label="Distinct skills"
         value={fmtInt(w.dim_skill)}
-        note={`${fmtInt(pipeline.data.mining.rules)} association rules · ${pipeline.data.mining.clusters} role clusters`}
+        note="canonical skills after alias and noise cleaning, all 3 sources"
       />
     </div>
   );
@@ -91,7 +101,12 @@ function GenAiTrend() {
       title="Generative AI skills in job postings"
       subtitle="Share of each role's postings that ask for at least one generative AI skill, per quarter"
     >
-      <Async state={state} rows={6}>
+      <Async
+        state={state}
+        rows={6}
+        isEmpty={(results) => results.every((r) => r.rows.length === 0)}
+        empty="No data yet: run python -m etl.load to fill the warehouse."
+      >
         {(results) => {
           const all: PenetrationRow[] = results.flatMap((r) => r.rows);
           const axis = quarters(all);
@@ -120,26 +135,29 @@ function GenAiTrend() {
               ...axisStyle,
               axisLabel: { ...axisStyle.axisLabel, formatter: "{value}%" },
             },
-            series: SERIES.map((s, i) => ({
-              name: s.label,
-              type: "line",
-              data: seriesByQuarter(results[i].rows, axis, false),
-              symbolSize: 6,
-              connectNulls: true,
-              lineStyle: { width: i === 2 ? 1.5 : 2, type: i === 2 ? "dashed" : "solid" },
-              color: [CHART.accent, CHART.accent2, CHART.muted][i],
-            })),
+            series: SERIES.flatMap((s, i) =>
+              lineWithSparse(
+                {
+                  name: s.label,
+                  symbolSize: 6,
+                  lineStyle: { width: i === 2 ? 1.5 : 2, type: i === 2 ? "dashed" : "solid" },
+                  color: [CHART.accent, CHART.accent2, CHART.muted][i],
+                },
+                seriesByQuarter(results[i].rows, axis, false),
+                axis.map((q) => small.includes(q)),
+              ),
+            ),
           };
           return (
             <div className="stack">
-              <Chart option={option} height={300} ariaLabel="Generative AI skill share by quarter" />
               <Callout>
                 <strong>Read with care.</strong> Each quarter comes almost entirely from one source,
                 and most were collected with role-targeted searches (2024: one Naukri search for
                 "data scientist"; 2026: our six Adzuna queries, one of them "generative ai"). Compare
                 shares within a role, not raw counts. Quarters marked "few" have
-                fewer than {MIN_QUARTER_POSTINGS} postings in total.
+                fewer than {MIN_QUARTER_POSTINGS} postings in total and are drawn faded and dashed.
               </Callout>
+              <Chart option={option} height={280} ariaLabel="Generative AI skill share by quarter" />
             </div>
           );
         }}
@@ -152,7 +170,7 @@ function SourceMix() {
   const state = useApi(api.pipeline, []);
   return (
     <Card title="Postings by source" subtitle="After cleaning and selection">
-      <Async state={state}>
+      <Async state={state} isEmpty={(d) => d.sources.length === 0} empty="No data yet: run python -m etl.load to fill the warehouse.">
         {(data) => {
           const total = data.sources.reduce((sum, s) => sum + s.postings, 0);
           return (
@@ -194,7 +212,7 @@ function TopRules() {
       }
       flush
     >
-      <Async state={state}>
+      <Async state={state} isEmpty={(d) => d.rules.length === 0} empty="No mining results yet: run python -m mining.run.">
         {(data) => (
           <div className="table-wrap">
             <table className="data">

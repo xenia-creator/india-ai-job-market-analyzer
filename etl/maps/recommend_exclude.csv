@@ -1,0 +1,38 @@
+term,reason
+computer science,degree subject
+electrical engineering,degree subject
+linguistics,degree subject
+b.tech,degree
+btech,degree
+m.tech,degree
+mtech,degree
+mba,degree
+phd,degree
+bachelor's degree,degree
+master's degree,degree
+bachelors,degree
+masters,degree
+agile,way of working, not a learnable skill
+agile methodology,way of working, not a learnable skill
+scrum,way of working, not a learnable skill
+monitoring,generic activity
+data processing,generic activity
+data analysis,generic activity
+algorithm development,generic activity
+data collection,generic activity
+data management,generic activity
+information management,generic activity
+deployment,generic activity
+debugging,generic activity
+administration,generic activity
+assurance,generic activity
+application development,generic activity
+software development,generic activity
+software engineering,generic activity
+model development,generic activity
+aiml,vague label
+backend,vague label
+open source,vague label
+transcription,not a technical skill
+process improvement,soft skill
+strategic planning,soft skill

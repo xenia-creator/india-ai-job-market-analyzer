@@ -455,6 +455,8 @@ table.data tbody tr:hover td {
   font-weight: var(--weight-medium);
   cursor: pointer;
   white-space: nowrap;
+  color: var(--color-text);
+  text-decoration: none;
 }
 
 .btn:hover:not(:disabled) {

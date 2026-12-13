@@ -12,11 +12,14 @@ from backend.app.services.resume import (
     coverage,
     extract_pdf_text,
     extract_skills,
+    vocabulary,
     weighted_jaccard,
 )
+from etl.transform import load_recommend_exclude, load_umbrella_skills
 from tests.sample_resumes import DATA_ANALYST, ML_ENGINEER, make_pdf
 
 client = TestClient(app)
+UMBRELLA = load_umbrella_skills()
 
 
 def upload(pdf: bytes, name: str = "resume.pdf"):
@@ -78,10 +81,31 @@ def test_missing_skills_ranked_and_rules_explain_them():
         assert shares == sorted(shares, reverse=True)
         missing = {s["skill"] for s in match["missing_skills"]}
         assert not missing & have
+        confidences = [r["confidence"] for r in match["rules"]]
+        assert confidences == sorted(confidences, reverse=True)
+        antecedents = [tuple(r["antecedent"]) for r in match["rules"]]
+        assert len(antecedents) == len(set(antecedents))
         for rule in match["rules"]:
             assert set(rule["antecedent"]) <= have
-            assert set(rule["consequent"]) & missing
+            assert set(rule["consequent"]) <= missing  # every rule explains a "to add" skill
+            assert not (set(rule["antecedent"]) | set(rule["consequent"])) <= UMBRELLA
     assert any(m["rules"] for m in body["matches"])
+
+
+def test_to_add_skips_generic_and_soft_skills():
+    body = upload(make_pdf(DATA_ANALYST)).json()
+    generic = load_recommend_exclude()
+    for match in body["matches"]:
+        assert not {s["skill"] for s in match["missing_skills"]} & generic
+
+
+def test_new_vocabulary_terms_are_detected():
+    with get_engine().connect() as conn:
+        vocab = vocabulary(conn)
+    text_ = "REST APIs in FastAPI and Flask, OpenCV, fine-tuning large language models"
+    found = extract_skills(text_, vocab)
+    assert {"api", "fastapi", "flask", "opencv", "fine tuning", "large language models"} <= found
+    assert "apis" not in found  # plural merged into "api" by the alias map
 
 
 def test_bad_uploads_are_rejected():

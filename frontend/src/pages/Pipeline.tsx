@@ -88,32 +88,78 @@ export function PipelinePage() {
         ))}
       </div>
 
-      <Async state={state} rows={8}>
+      <Async
+        state={state}
+        rows={8}
+        isEmpty={(d) => d.steps.length === 0}
+        empty="No pipeline steps recorded yet: run python -m etl.load."
+      >
         {(data) => {
           const sources = [...new Set(data.steps.map((s) => s.source))];
           const active = sources.includes(source) ? source : sources[0];
           const steps = data.steps.filter((s) => s.source === active);
           const first = steps[0];
           const last = steps[steps.length - 1];
+          // One bar per step: rows left after it. Steps that removed rows are labelled
+          // "−N rows"; steps that removed nothing are greyed out.
+          const bars = [
+            { step: "staging", rows: first?.rows_in ?? 0, removed: 0, isStart: true },
+            ...steps.map((s) => ({
+              step: s.step,
+              rows: s.rows_out,
+              removed: s.rows_in - s.rows_out,
+              isStart: false,
+            })),
+          ];
           const option = {
-            tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
-            grid: { left: 8, right: 16, top: 16, bottom: 8, containLabel: true },
-            xAxis: {
+            tooltip: {
+              trigger: "axis",
+              axisPointer: { type: "shadow" },
+              formatter: (ps: { dataIndex: number }[]) => {
+                const b = bars[ps[0].dataIndex];
+                const change = b.isStart
+                  ? "rows read from staging"
+                  : b.removed > 0
+                    ? `removed ${fmtInt(b.removed)} rows`
+                    : "no rows removed";
+                return `${b.step}<br/><b>${fmtInt(b.rows)}</b> rows · ${change}`;
+              },
+            },
+            grid: { left: 8, right: 88, top: 8, bottom: 8, containLabel: true },
+            yAxis: {
               type: "category",
-              data: ["staging", ...steps.map((s) => s.step)],
+              inverse: true,
+              data: bars.map((b) => b.step),
               ...axisStyle,
-              axisLabel: { ...axisStyle.axisLabel, rotate: 30, fontSize: 10 },
+              axisLabel: {
+                ...axisStyle.axisLabel,
+                color: (_: string, i: number) =>
+                  bars[i].isStart || bars[i].removed > 0 ? CHART.textSecondary : CHART.muted,
+              },
               splitLine: { show: false },
             },
-            yAxis: { type: "value", ...axisStyle },
+            xAxis: { type: "value", ...axisStyle },
             series: [
               {
                 type: "bar",
                 name: "Rows",
-                barMaxWidth: 28,
-                data: [first?.rows_in ?? 0, ...steps.map((s) => s.rows_out)].map((v, i, arr) => ({
-                  value: v,
-                  itemStyle: { color: i > 0 && v < arr[i - 1] ? CHART.accent : CHART.accent3 },
+                barMaxWidth: 16,
+                data: bars.map((b) => ({
+                  value: b.rows,
+                  itemStyle: {
+                    color: b.isStart ? CHART.accent3 : b.removed > 0 ? CHART.accent : CHART.grey,
+                  },
+                  label: {
+                    show: true,
+                    position: "right",
+                    fontSize: 11,
+                    color: b.removed > 0 ? CHART.text : CHART.muted,
+                    formatter: b.isStart
+                      ? fmtInt(b.rows)
+                      : b.removed > 0
+                        ? `−${fmtInt(b.removed)} rows`
+                        : "no change",
+                  },
                 })),
               },
             ],
@@ -124,7 +170,7 @@ export function PipelinePage() {
                 title="Preprocessing, step by step"
                 subtitle={
                   first &&
-                  `${active}: ${fmtInt(first.rows_in)} staging rows → ${fmtInt(last.rows_out)} clean postings (${fmtPct(last.rows_out / first.rows_in, 0)} kept). Dark bars are steps that removed rows.`
+                  `${active}: ${fmtInt(first.rows_in)} staging rows → ${fmtInt(last.rows_out)} clean postings (${fmtPct(last.rows_out / first.rows_in, 0)} kept). Blue bars removed rows; grey bars removed none.`
                 }
                 actions={
                   <SegmentedControl
@@ -137,7 +183,7 @@ export function PipelinePage() {
                 flush
               >
                 <div style={{ padding: "0 var(--space-4) var(--space-3)" }}>
-                  <Chart option={option} height={240} ariaLabel={`Rows after each step for ${active}`} />
+                  <Chart option={option} height={bars.length * 26 + 24} ariaLabel={`Rows after each step for ${active}`} />
                 </div>
                 <StepsTable steps={steps} />
               </Card>

@@ -35,6 +35,8 @@ class RulesResult(BaseModel):
     min_support: float
     min_confidence: float
     min_lift: float
+    total_rules: int  # rules in the scope passing min_lift / skill, before the umbrella filter
+    umbrella_only_rules: int  # of those, rules made only of umbrella terms
     rules: list[Rule]
 
 
@@ -45,9 +47,18 @@ class KScore(BaseModel):
     is_chosen: bool
 
 
+class DistinctiveTerm(BaseModel):
+    skill: str
+    share_in: float  # share of the cluster's postings mentioning the skill
+    share_out: float  # share of all other postings mentioning it
+
+
 class Cluster(BaseModel):
     cluster_id: int
-    label: str
+    name: str  # dominant role + up to 2 distinctive skills
+    name_terms: list[str]
+    distinctive_terms: list[DistinctiveTerm]
+    label: str  # top TF-IDF centroid terms (as stored by the clustering run)
     size: int
     top_terms: list[str]
     dominant_role: str

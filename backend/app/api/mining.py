@@ -37,10 +37,14 @@ def rules(
     skill: str | None = None,
     min_lift: float = Query(1.5, ge=0),
     limit: int = Query(50, ge=1, le=500),
+    hide_umbrella: bool = True,
 ) -> dict:
-    """Association rules A -> C with support, confidence, lift; filter by antecedent skill."""
+    """Association rules A -> C with support, confidence, lift; filter by antecedent skill.
+
+    hide_umbrella (default on) hides rules made only of umbrella terms.
+    """
     with get_engine().connect() as conn:
-        return mining.rules(conn, scope, skill, min_lift, limit)
+        return mining.rules(conn, scope, skill, min_lift, limit, hide_umbrella)
 
 
 @router.get("/clusters", response_model=ClusteringResult)

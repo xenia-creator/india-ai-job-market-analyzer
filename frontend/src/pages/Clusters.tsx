@@ -12,9 +12,19 @@ export function ClustersPage() {
         title="Role Clusters"
         subtitle="K-means on TF-IDF of each posting's title and skills. Clusters are found without our role labels; purity shows how far they agree."
       />
-      <Async state={state} rows={8}>
+      <Async
+        state={state}
+        rows={8}
+        isEmpty={(d) => d.clusters.length === 0 || d.k_selection.length === 0}
+        empty="No mining results yet: run python -m mining.run."
+      >
         {(data) => {
           const total = data.clusters.reduce((sum, c) => sum + c.size, 0);
+          const sil = data.k_selection.map((s) => s.silhouette);
+          const bestAri = data.k_selection.reduce((a, b) => (b.ari_vs_role > a.ari_vs_role ? b : a));
+          const bestSil = data.k_selection.reduce((a, b) => (b.silhouette > a.silhouette ? b : a));
+          const aris = [...data.k_selection].sort((a, b) => b.ari_vs_role - a.ari_vs_role);
+          const chosenRank = aris.findIndex((s) => s.k === data.k) + 1;
           const ks = data.k_selection.map((s) => String(s.k));
           const option = {
             tooltip: { trigger: "axis" },
@@ -72,17 +82,27 @@ export function ClustersPage() {
                   <Chart option={option} height={260} ariaLabel="Silhouette and ARI by k" />
                 </Card>
                 <Callout tone="info">
-                  <strong>Why k = 9.</strong> Silhouette is low and almost flat on text data (about
-                  0.05 to 0.06 for every k), so no k separates clearly better. k = 9 is readable and
-                  agrees best with our rule-based role labels. The clusters split data engineering
-                  by tech stack, which the role rules do not.
+                  <strong>Why k = {data.k}.</strong> Silhouette is low and almost flat on text data (
+                  {fmtNum(Math.min(...sil), 3)} to {fmtNum(Math.max(...sil), 3)}) and rises slightly
+                  with k, highest at k = {bestSil.k}, so silhouette alone does not pick a k.
+                  Agreement with our role labels (ARI) is highest at k = {bestAri.k} (
+                  {fmtNum(bestAri.ari_vs_role, 2)});{" "}
+                  {bestAri.k === data.k
+                    ? "that is our k."
+                    : `k = ${data.k} is ${chosenRank === 2 ? "second" : `number ${chosenRank}`} (${fmtNum(data.ari_vs_role, 2)}).`}{" "}
+                  We keep k = {data.k}, fixed before this run: it gives separate clusters for vision,
+                  NLP and GenAI, and splits data engineering by tech stack, which the role rules do
+                  not.
                 </Callout>
               </div>
               <div className="grid grid-3">
                 {data.clusters.map((c) => (
                   <Card
                     key={c.cluster_id}
-                    title={c.top_terms.slice(0, 3).join(" · ")}
+                    title={
+                      titleCase(c.dominant_role) +
+                      (c.name_terms.length ? ` · ${c.name_terms.join(", ")}` : "")
+                    }
                     subtitle={`${fmtInt(c.size)} postings · ${fmtPct(c.size / total, 0)} of all`}
                   >
                     <div className="stack">
@@ -95,10 +115,20 @@ export function ClustersPage() {
                         </div>
                         <ProgressBar value={c.role_purity} label={`${titleCase(c.dominant_role)} purity`} />
                       </div>
-                      <div className="row">
-                        {c.top_terms.map((t) => (
-                          <Chip key={t}>{t}</Chip>
-                        ))}
+                      <div className="stack" style={{ gap: "var(--space-2)" }}>
+                        <span className="small secondary">
+                          Most distinctive skills (share in this cluster vs other postings)
+                        </span>
+                        <div className="row">
+                          {c.distinctive_terms.map((t) => (
+                            <Chip
+                              key={t.skill}
+                              meta={`${fmtPct(t.share_in, 0)} vs ${fmtPct(t.share_out, 0)}`}
+                            >
+                              {t.skill}
+                            </Chip>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </Card>

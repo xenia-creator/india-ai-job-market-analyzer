@@ -105,6 +105,19 @@ def load_skill_noise() -> set[str]:
     return {r["noise_term"] for r in _read_map("skill_noise.csv")}
 
 
+def load_umbrella_skills() -> set[str]:
+    """Broad field names ("machine learning", "data science"). Display filter only:
+    rules made only of these are true but uninformative. Mining is unchanged."""
+    return {r["skill"] for r in _read_map("umbrella_skills.csv")}
+
+
+def load_recommend_exclude() -> set[str]:
+    """Generic or non-learnable terms (degrees, "agile", "data analysis") never suggested
+    as a skill to add. Separate from the noise list: posting counts, cubes and mining
+    still include them."""
+    return {r["term"] for r in _read_map("recommend_exclude.csv")}
+
+
 def load_role_rules() -> list[tuple[re.Pattern[str], str]]:
     """(compiled title regex, target role), ordered by priority (first match wins)."""
     rows = sorted(_read_map("role_rules.csv"), key=lambda r: int(r["priority"]))

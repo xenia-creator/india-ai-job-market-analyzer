@@ -102,6 +102,8 @@ export interface RulesResult {
   min_support: number;
   min_confidence: number;
   min_lift: number;
+  total_rules: number;
+  umbrella_only_rules: number;
   rules: Rule[];
 }
 
@@ -112,8 +114,17 @@ export interface KScore {
   is_chosen: boolean;
 }
 
+export interface DistinctiveTerm {
+  skill: string;
+  share_in: number;
+  share_out: number;
+}
+
 export interface Cluster {
   cluster_id: number;
+  name: string;
+  name_terms: string[];
+  distinctive_terms: DistinctiveTerm[];
   label: string;
   size: number;
   top_terms: string[];

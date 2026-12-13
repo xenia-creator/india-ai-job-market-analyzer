@@ -260,16 +260,22 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
 }
 
 /** Render loading / error / content for one API state. */
+/** Loading, error, empty and loaded states for one API call, the same on every page. */
 export function Async<T>({
   state,
   children,
   rows,
+  isEmpty,
+  empty = "Nothing to show yet.",
 }: {
   state: { data: T | null; error: string | null; loading: boolean; reload: () => void };
   children: (data: T) => ReactNode;
   rows?: number;
+  isEmpty?: (data: T) => boolean;
+  empty?: ReactNode;
 }) {
   if (state.error) return <ErrorState message={state.error} onRetry={state.reload} />;
   if (state.loading || state.data === null) return <Loading rows={rows} />;
+  if (isEmpty?.(state.data)) return <Empty>{empty}</Empty>;
   return <>{children(state.data)}</>;
 }

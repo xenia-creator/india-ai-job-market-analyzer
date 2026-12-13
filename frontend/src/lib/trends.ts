@@ -40,9 +40,44 @@ export function axisTooltip(
 ) {
   return (ps: AxisParam[]) => {
     const quarter = axis[ps[0].dataIndex];
-    const lines = ps.map((p) => `${p.marker}${p.seriesName} <b>${fmt(p.value)}</b>`);
+    // A series drawn in two parts (solid + faded sparse) appears twice: keep one value.
+    const bySeries = new Map<string, AxisParam>();
+    for (const p of ps) {
+      const seen = bySeries.get(p.seriesName);
+      if (!seen || (seen.value === null && p.value !== null)) bySeries.set(p.seriesName, p);
+    }
+    const lines = [...bySeries.values()].map(
+      (p) => `${p.marker}${p.seriesName} <b>${fmt(p.value)}</b>`,
+    );
     const flag = note(quarter);
     const footer = flag ? `<br/><span style="color:#b54708">${flag}</span>` : "";
     return `${quarter}<br/>${lines.join("<br/>")}${footer}`;
   };
+}
+
+/**
+ * One line series drawn in two parts: solid where the quarter has enough postings, and a
+ * faded dashed segment into and out of each sparse ("few") quarter, so sparse points do
+ * not read as normal ones. Both parts share the series name, so the legend toggles both.
+ */
+export function lineWithSparse(
+  base: Record<string, unknown> & { lineStyle?: Record<string, unknown> },
+  values: (number | null)[],
+  sparse: boolean[],
+): Record<string, unknown>[] {
+  const solid = values.map((v, i) => (sparse[i] ? null : v));
+  const faded = values.map((v, i) => (sparse[i] || sparse[i - 1] || sparse[i + 1] ? v : null));
+  return [
+    { ...base, type: "line", data: solid, connectNulls: false },
+    {
+      ...base,
+      type: "line",
+      data: faded,
+      connectNulls: false,
+      symbol: "emptyCircle",
+      lineStyle: { ...(base.lineStyle ?? {}), type: "dashed", opacity: 0.4 },
+      itemStyle: { opacity: 0.4 },
+      z: 1,
+    },
+  ];
 }

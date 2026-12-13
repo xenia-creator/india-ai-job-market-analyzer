@@ -134,7 +134,7 @@ function WhyTable({ matches }: { matches: RoleMatch[] }) {
   return (
     <Card
       title="Why these skills"
-      subtitle="Association rules from job postings: skills you already have that usually come with a skill you are missing"
+      subtitle="Association rules from job postings that point to this role's skills to add: postings with the skills you have usually also ask for these. Ranked by confidence."
       actions={
         <SegmentedControl
           label="Role"
@@ -147,8 +147,8 @@ function WhyTable({ matches }: { matches: RoleMatch[] }) {
     >
       {match.rules.length === 0 ? (
         <Empty>
-          No mined rule links your skills to the missing ones for this role. The suggestions above
-          come from how often postings ask for each skill.
+          No strong co-occurrence rule for these gaps. The skills to add above are ranked by how
+          often this role's postings ask for them.
         </Empty>
       ) : (
         <div className="table-wrap">
@@ -223,11 +223,26 @@ function Results({ result }: { result: ResumeAnalysis }) {
   );
 }
 
+/** Fictional one-page resume in frontend/public (no real person's data). */
+const SAMPLE_URL = "/sample-resume.pdf";
+
 export function ResumePage() {
   const [fileName, setFileName] = useState<string | null>(null);
   const [result, setResult] = useState<ResumeAnalysis | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  async function trySample() {
+    setError(null);
+    try {
+      const response = await fetch(SAMPLE_URL);
+      if (!response.ok) throw new Error("Could not load the sample resume.");
+      const blob = await response.blob();
+      await analyse(new File([blob], "sample-resume.pdf", { type: "application/pdf" }));
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
 
   async function analyse(file: File) {
     setError(null);
@@ -261,11 +276,23 @@ export function ResumePage() {
         <Card title="Upload resume">
           <div className="stack">
             <DropZone onFile={analyse} busy={busy} />
-            {fileName && !error && (
-              <div className="row small secondary">
-                <Icon name="file" /> {fileName}
+            <div className="spread">
+              {fileName && !error ? (
+                <div className="row small secondary">
+                  <Icon name="file" /> {fileName}
+                </div>
+              ) : (
+                <span className="xs muted">No resume handy? Use a fictional sample.</span>
+              )}
+              <div className="row">
+                <a className="btn sm" href={SAMPLE_URL} target="_blank" rel="noreferrer">
+                  View sample
+                </a>
+                <button type="button" className="btn primary sm" onClick={trySample} disabled={busy}>
+                  Try a sample resume
+                </button>
               </div>
-            )}
+            </div>
           </div>
         </Card>
         <Callout tone="info">

@@ -7,6 +7,7 @@ import { fmtInt, titleCase } from "../lib/format";
 import {
   axisTooltip,
   fewNote,
+  lineWithSparse,
   MIN_QUARTER_POSTINGS,
   quarters,
   SEARCHED_NOTE,
@@ -86,6 +87,8 @@ function Penetration() {
                     share === null ? null : Number((share * 100).toFixed(1)),
                   ];
                 });
+              const shown = values.map((v) => v[2]).filter((v): v is number => v !== null);
+              const maxShare = Math.ceil(Math.max(0, ...shown));
               const option = {
                 tooltip: {
                   formatter: (p: { value: [number, number, number | null] }) => {
@@ -112,14 +115,15 @@ function Penetration() {
                 },
                 visualMap: {
                   min: 0,
-                  max: 100,
+                  max: maxShare,
                   calculable: false,
+                  hoverLink: false,
                   orient: "horizontal",
                   left: "center",
                   bottom: 0,
                   itemWidth: 10,
                   itemHeight: 160,
-                  text: ["100%", "0%"],
+                  text: [`${maxShare}%`, "0%"],
                   textStyle: { color: CHART.textSecondary, fontSize: 11 },
                   inRange: { color: ["#f5f7ff", CHART.accent3, CHART.accent] },
                 },
@@ -161,30 +165,38 @@ function Penetration() {
             const rows = data.rows.filter((r) => r.skill_category === category);
             if (rows.length === 0) return <Empty>No postings for this selection.</Empty>;
             const axis = quarters(rows);
+            const sparse = axis.map(
+              (q) => (rows.find((r) => r.quarter === q)?.postings ?? 0) < MIN_QUARTER_POSTINGS,
+            );
             const option = {
               tooltip: {
                 trigger: "axis",
                 formatter: (ps: { dataIndex: number; value: number | null }[]) => {
                   const row = rows.find((r) => r.quarter === axis[ps[0].dataIndex])!;
-                  return `${row.quarter}<br/><b>${ps[0].value ?? "–"}%</b> · ${fmtInt(row.mentioning)} of ${fmtInt(row.postings)} postings<br/>source: ${row.dominant_source}${row.is_query_biased ? " (targeted searches)" : ""}`;
+                  const value = ps.find((p) => p.value !== null)?.value ?? null;
+                  const few = sparse[ps[0].dataIndex]
+                    ? `<br/><span style="color:#b54708">${fewNote(row.postings)}</span>`
+                    : "";
+                  return `${row.quarter}<br/><b>${value ?? "–"}%</b> · ${fmtInt(row.mentioning)} of ${fmtInt(row.postings)} postings<br/>source: ${row.dominant_source}${row.is_query_biased ? " (targeted searches)" : ""}${few}`;
                 },
               },
-              xAxis: { type: "category", data: axis, ...axisStyle, splitLine: { show: false } },
+              grid: { left: 8, right: 16, top: 16, bottom: 8, containLabel: true },
+              xAxis: {
+                type: "category",
+                data: axis.map((q, i) => (sparse[i] ? `${q}\n(few)` : q)),
+                ...axisStyle,
+                splitLine: { show: false },
+              },
               yAxis: {
                 type: "value",
                 ...axisStyle,
                 axisLabel: { ...axisStyle.axisLabel, formatter: "{value}%" },
               },
-              series: [
-                {
-                  type: "line",
-                  data: seriesByQuarter(rows, axis, exclGenai),
-                  connectNulls: true,
-                  symbolSize: 6,
-                  lineStyle: { width: 2 },
-                  areaStyle: { color: "rgba(47,91,234,0.06)" },
-                },
-              ],
+              series: lineWithSparse(
+                { name: titleCase(category), symbolSize: 6, lineStyle: { width: 2 } },
+                seriesByQuarter(rows, axis, exclGenai),
+                sparse,
+              ),
             };
             return <Chart option={option} height={260} ariaLabel={`${category} share by quarter`} />;
           }}
@@ -219,7 +231,7 @@ function RoleShare() {
         />
       }
     >
-      <Async state={state} rows={6}>
+      <Async state={state} isEmpty={(d) => d.rows.length === 0} empty="No postings for this selection." rows={6}>
         {(data) => {
           const axis = quarters(data.rows);
           const roles = [...new Set(data.rows.map((r) => r.role))].sort();
@@ -234,6 +246,21 @@ function RoleShare() {
             "#667085",
             "#e4e7ec",
           ];
+          // Shares rounded to 0.1 can add up to 100.2; the last role takes the remainder so
+          // each stack ends exactly at 100% and stays inside the plot area.
+          const shares = roles.map((role) =>
+            axis.map((q) => {
+              const row = data.rows.find((r) => r.quarter === q && r.role === role);
+              return row ? Number((row.share * 100).toFixed(1)) : 0;
+            }),
+          );
+          axis.forEach((_, qi) => {
+            const column = shares.map((col) => col[qi]);
+            const last = column.length - 1 - [...column].reverse().findIndex((v) => v > 0);
+            if (last >= column.length) return;
+            const others = shares.reduce((sum, col, ri) => (ri === last ? sum : sum + col[qi]), 0);
+            shares[last][qi] = Number(Math.max(0, 100 - others).toFixed(1));
+          });
           const option = {
             tooltip: {
               trigger: "axis",
@@ -260,10 +287,7 @@ function RoleShare() {
               stack: "share",
               barWidth: "55%",
               color: palette[i % palette.length],
-              data: axis.map((q) => {
-                const row = data.rows.find((r) => r.quarter === q && r.role === role);
-                return row ? Number((row.share * 100).toFixed(1)) : 0;
-              }),
+              data: axis.map((_, qi) => shares[i][qi]),
             })),
           };
           return (

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./api/client";
+import { PageBoundary } from "./components/PageBoundary";
 import { Sidebar } from "./components/Sidebar";
 import { ClustersPage } from "./pages/Clusters";
 import { CubeExplorerPage } from "./pages/CubeExplorer";
@@ -58,12 +59,14 @@ export function App() {
           {stamp.data && (
             <div className="xs muted num">
               {fmtInt(stamp.data.warehouse.fact_job_posting)} postings ·{" "}
-              {stamp.data.sources.length} sources · warehouse loaded
+              {stamp.data.sources.length} sources
             </div>
           )}
         </div>
         <main className="content">
-          <Page key={path} />
+          <PageBoundary key={path}>
+            <Page />
+          </PageBoundary>
         </main>
       </div>
     </div>
