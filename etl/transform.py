@@ -125,9 +125,9 @@ def _is_missing(value: object) -> bool:
 
 
 def experience_bucket(min_years: float | None) -> str | None:
-    """Bucket by minimum years: fresher 0-1, mid 2-5, senior 6+ (None if unknown)."""
+    """Bucket by minimum years: fresher 0-1, mid 2-5, senior 6+ ('unknown' if no years)."""
     if _is_missing(min_years):
-        return None
+        return "unknown"
     if min_years <= 1:
         return "fresher"
     if min_years <= 5:
@@ -143,6 +143,67 @@ def _pick_work_mode(modes: list[str]) -> str:
 
 
 # --------------------------------------------------------------------------- steps
+
+
+# "3-5 years", "3 to 5 yrs", "5+ years", "at least 4 years" ... (numbers up to 2 digits)
+YEARS_IN_TEXT = re.compile(
+    r"(?<!\d)(\d{1,2})\s*(?:(?:-|–|to)\s*(\d{1,2})\s*)?(\+)?\s*(?:years?|yrs?)\b"
+)
+EXPERIENCE_WORD = re.compile(r"\bexp(?:erience|\.)?\b")
+EXPERIENCE_CONTEXT_CHARS = 40  # "experience" must appear this close to the years
+MAX_PLAUSIBLE_YEARS = 30  # "over 50 years of history" is about the company, not the job
+
+
+def extract_experience_from_text(df: pd.DataFrame) -> pd.DataFrame:
+    """KDD data transformation (feature construction): derive required experience for
+    sources without an experience field (Adzuna) from the job description.
+
+    Only rows with no experience text and no numeric minimum are touched. The first
+    "N years" / "N-M years" / "N+ years" with the word "experience" nearby is written to
+    `experience` in the seed's format ("3-5 Yrs", "5 Yrs", "5+ Yrs"), so parse_experience
+    then handles every source the same way.
+    """
+    out = df.copy()
+    for col in ("experience", "minimum_experience", "job_description"):
+        if col not in out:
+            out[col] = None
+    candidates = found = 0
+    for idx, row in out.iterrows():
+        if not _is_missing(row["experience"]) or not _is_missing(row["minimum_experience"]):
+            continue
+        candidates += 1
+        if _is_missing(row["job_description"]):
+            continue
+        text_ = _years_text(str(row["job_description"]).lower())
+        if text_:
+            out.at[idx, "experience"] = text_
+            found += 1
+    _log_step(
+        "extract_experience_from_text",
+        len(df),
+        len(out),
+        rows_without_experience=candidates,
+        years_found=found,
+        still_unknown=candidates - found,
+    )
+    return out
+
+
+def _years_text(description: str) -> str | None:
+    """First plausible experience mention in a description, in seed format, or None."""
+    for match in YEARS_IN_TEXT.finditer(description):
+        lo, hi, plus = match.group(1), match.group(2), match.group(3)
+        lo_i, hi_i = int(lo), int(hi) if hi else int(lo)
+        if hi_i > MAX_PLAUSIBLE_YEARS or lo_i > hi_i:
+            continue
+        start = max(0, match.start() - EXPERIENCE_CONTEXT_CHARS)
+        window = description[start : match.end() + EXPERIENCE_CONTEXT_CHARS]
+        if not EXPERIENCE_WORD.search(window):
+            continue
+        if hi:
+            return f"{lo}-{hi} Yrs"
+        return f"{lo}+ Yrs" if plus else f"{lo} Yrs"
+    return None
 
 
 def parse_experience(df: pd.DataFrame, patterns=None) -> pd.DataFrame:
@@ -467,6 +528,7 @@ def run_transform(df: pd.DataFrame) -> pd.DataFrame:
     """Run all preprocessing steps in order and return the cleaned postings."""
     df = filter_recent_postings(df)
     df = extract_skills_from_text(df)
+    df = extract_experience_from_text(df)
     df = parse_experience(df)
     df = clean_locations(df)
     df = normalise_skills(df)

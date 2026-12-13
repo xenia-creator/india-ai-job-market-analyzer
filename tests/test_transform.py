@@ -4,6 +4,7 @@ import pandas as pd
 
 from etl.transform import (
     clean_locations,
+    extract_experience_from_text,
     extract_skills_from_text,
     filter_recent_postings,
     normalise_skills,
@@ -27,7 +28,7 @@ def test_parse_experience_recovers_years_and_rebuilds_bucket():
     assert out["max_experience"].tolist()[:4] == [7, 5, 1, 13]
     assert pd.isna(out["min_experience"].iloc[4])
     assert out["experience_bucket"].tolist()[:4] == ["mid", "mid", "fresher", "senior"]
-    assert pd.isna(out["experience_bucket"].iloc[4])
+    assert out["experience_bucket"].iloc[4] == "unknown"
 
 
 def test_clean_locations_resolves_aliases_and_work_mode():
@@ -165,3 +166,26 @@ def test_clean_locations_adzuna_state_tokens_and_single_place():
         [("Noida", "Uttar Pradesh")],
         [("Delhi", "Delhi")],
     ]
+
+
+def test_extract_experience_from_text_needs_experience_context():
+    df = pd.DataFrame(
+        {
+            "experience": [None, None, None, "2-4 Yrs", None],
+            "minimum_experience": [None] * 5,
+            "maximum_experience": [None] * 5,
+            "job_description": [
+                "Need 3 to 5 years of experience in Python.",
+                "Experience: 7+ yrs building ML systems.",
+                "A company with 50 years of history. Hiring now.",
+                "Seed row, 9 years experience in text.",
+                "Freshers welcome.",
+            ],
+        }
+    )
+    out = parse_experience(extract_experience_from_text(df))
+    assert out["experience"].tolist()[:2] == ["3-5 Yrs", "7+ Yrs"]
+    assert pd.isna(out["experience"].iloc[2])
+    assert out["experience"].iloc[3] == "2-4 Yrs"
+    assert out["experience_bucket"].tolist() == ["mid", "senior", "unknown", "mid", "unknown"]
+    assert pd.isna(out["max_experience"].iloc[1])  # "7+" has no upper bound

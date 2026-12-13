@@ -10,16 +10,19 @@
 - S2 Step 3: new steps filter_recent_postings, extract_skills_from_text (seed skills >=5 +
   emerging_skills.csv - text_noise.csv); `python -m etl.transform` runs both sources.
   Adzuna 1,135 -> 1,106 (29 > 365 days) -> 1,038 after dedup; seed unchanged at 1,276.
-  pytest 9 pass, ruff clean
+  extract_experience_from_text: years found for 275/1,106 Adzuna postings, rest bucket 'unknown'.
+  pytest 10 pass, ruff clean
 
 ## Next (session 3)
 - Warehouse DDL in warehouse/sql/ (star schema, bridge_job_skill, bridge_job_location, dim_source)
 - etl/load.py: both sources -> dimensions, fact, bridges; seed dates used at quarter level only
 - Time trends as share of postings per quarter, not raw counts
-- Optional: one Kaggle dataset with posted_date as third source (licence check first)
+- FIRST: user puts the CSV of Kaggle "AI and ML Job Postings (Weekly Updated)"
+  (mannacharya/ai-job-listings-bi-weekly-updated, CC0, v6) in data/seed/; count India rows
+  (country/location columns); > 100 -> add as 3rd source, else stay with two sources
 
 ## Open issues
-- Adzuna has no experience field: 313/1,135 descriptions mention years (regex step possible)
+- 831 Adzuna postings have experience bucket 'unknown' (no years in truncated description)
 - Adzuna descriptions truncated to ~500 chars: 92 postings with no skill found
 - 408 Adzuna postings have no city (397 say only "India") -> Unspecified
 - Adzuna dates skewed: 68% in 2026 Q4 (expired listings vanish)

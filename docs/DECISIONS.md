@@ -35,3 +35,6 @@ One line each: date | decision | reason
 2026-12-13 | Adzuna location is one place: keep first resolved city ("Noida, Ghaziabad" -> Noida) | Adzuna format is place, parent area
 2026-12-13 | Added 11 smaller cities to location_map.csv (occurrences 0 = from Adzuna) | resolve Adzuna places missing from seed map
 2026-12-13 | Adzuna postings listed only as "India" -> dim_location Unspecified | 397 rows give no city or state
+2026-12-13 | extract_experience_from_text: first "N / N-M / N+ years" within 40 chars of "experience", max 30 years, written as seed text ("3-5 Yrs") | Adzuna has no experience field
+2026-12-13 | experience_bucket 'unknown' when no years (was NULL) | explicit category in cubes
+2026-12-13 | Kaggle "AI and ML Job Postings (Weekly Updated)" (mannacharya, CC0) as 3rd source only if > 100 India rows | 2023 Naukri set skipped: unknown licence, outside window

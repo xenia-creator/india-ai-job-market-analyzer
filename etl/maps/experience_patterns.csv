@@ -2,3 +2,4 @@ pattern_name,regex,min_years,max_years,example
 range,^\s*(\d+)\s*-\s*(\d+)\s*yrs?\s*$,group1,group2,3-7 Yrs
 single,^\s*(\d+)\s*yrs?\s*$,group1,group1,5 Yrs
 missing,^\s*$,null,null,(empty)
+open,^\s*(\d+)\s*\+\s*yrs?\s*$,group1,null,5+ Yrs
