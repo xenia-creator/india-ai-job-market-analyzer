@@ -80,3 +80,10 @@ One line each: date | decision | reason
 2026-12-13 | Bare title "Analyst" (113) left as 'other' and dropped | mostly finance/operations analysts in this data
 2026-12-13 | load removes dim_role rows no fact uses | dropped roles must not stay in the dimension
 2026-12-13 | Approved: software engineering and bare "Analyst" titles stay out of scope (dropped by select_in_scope_roles) | user confirmed at end of session 3b
+2026-12-13 | Cubes in warehouse/sql/010_cubes.sql (migration 0006): mv_cube_full, mv_cube_iceberg, mv_cube_skill, refresh via warehouse.refresh_cubes() called at end of etl/load.py | precomputed cuboids served to the API
+2026-12-13 | Rolled-up dimension stored as 'ALL' plus grouping_id = GROUPING() bitmask | Gray et al. cube notation; unique index on dimension columns
+2026-12-13 | employer_type (agency/direct) is a 5th cube dimension: 32 cuboids; "exclude agencies" = slice employer_type='direct' | keeps COUNT DISTINCT and iceberg HAVING exact without summing partitions
+2026-12-13 | Cube base grain is (job, state); avg salary/rating weighted 1/n_states when state is rolled up | 18% of jobs are in >1 state; plain AVG would count them several times (verified: apex equals per-job average)
+2026-12-13 | Salary measure = midpoint of advertised min/max, INR/yr; rating = posting-weighted AmbitionBox rating | one number per posting
+2026-12-13 | Iceberg threshold k = 10 postings: 6,198 -> 2,378 cells | averages over < 10 postings are unreliable; base cuboid keeps 256 of 1,176 cells
+2026-12-13 | Skill-category share denominator = all postings of that role and quarter (from mv_cube_full) | "share of postings asking for X", including postings without skills

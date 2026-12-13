@@ -430,6 +430,16 @@ def load_bridges(conn: Connection, postings: pd.DataFrame, job_keys: dict, keys:
     )
 
 
+def refresh_cubes(conn: Connection) -> None:
+    """Recompute the OLAP materialized views (warehouse/sql/010_cubes.sql) after a load.
+
+    Syllabus: materialized views are precomputed cuboids and must be refreshed when the
+    fact table changes.
+    """
+    conn.execute(text("SELECT warehouse.refresh_cubes()"))
+    logger.info("refreshed OLAP materialized views")
+
+
 def run_load() -> None:
     """Full warehouse load in one transaction."""
     postings = build_clean_postings()
@@ -445,6 +455,7 @@ def run_load() -> None:
         }
         job_keys = load_fact(conn, postings, keys)
         load_bridges(conn, postings, job_keys, keys)
+        refresh_cubes(conn)
 
 
 if __name__ == "__main__":
