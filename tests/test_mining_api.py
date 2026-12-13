@@ -1,10 +1,12 @@
 """Mining API tests against stored results (run `python -m mining.run` first)."""
 
+import pandas as pd
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
 from backend.app.services.mining import pick_terms
 from etl.transform import load_umbrella_skills
+from mining.clustering import choose_k, representative_seed
 
 client = TestClient(app)
 
@@ -52,8 +54,15 @@ def test_clusters_report_chosen_k():
     assert len(body["clusters"]) == body["k"]
     chosen = [s for s in body["k_selection"] if s["is_chosen"]]
     assert chosen[0]["k"] == body["k"]
-    assert body["k"] == 9  # fixed choice (silhouette is flat), see mining/run.py
     assert len(body["k_selection"]) == 9  # k = 4..12 all evaluated
+    assert all(s["n_seeds"] == 5 and s["ari_std"] >= 0 for s in body["k_selection"])
+    # k rule: preferred k unless its mean ARI is more than the tolerance below the best
+    by_k = {s["k"]: s["ari_vs_role"] for s in body["k_selection"]}
+    best_k = max(by_k, key=by_k.get)
+    preferred, tol = body["preferred_k"], body["ari_tolerance"]
+    expected = preferred if by_k[preferred] >= by_k[best_k] - tol else best_k
+    assert body["k"] == expected
+    assert body["random_state"] in body["seeds"]
 
 
 def test_cluster_cards_have_names_and_no_fragment_terms():
@@ -69,3 +78,14 @@ def test_cluster_cards_have_names_and_no_fragment_terms():
 def test_pick_terms_drops_fragments():
     ranked = ["azure", "azure data factory", "data", "pyspark", "spark"]
     assert pick_terms(ranked, 3) == ["azure data factory", "pyspark", "spark"]
+
+
+def test_choose_k_rule_and_median_seed():
+    scores = pd.DataFrame({"k": [4, 9], "ari_vs_role": [0.40, 0.39]})
+    assert choose_k(scores, preferred=9, tolerance=0.02) == 9
+    scores = pd.DataFrame({"k": [4, 9], "ari_vs_role": [0.40, 0.30]})
+    assert choose_k(scores, preferred=9, tolerance=0.02) == 4
+    runs = pd.DataFrame(
+        {"k": [4] * 5, "seed": [1, 2, 3, 4, 5], "ari_vs_role": [0.2, 0.4, 0.3, 0.5, 0.1]}
+    )
+    assert representative_seed(runs, 4) == 3  # ARI 0.3 is the median

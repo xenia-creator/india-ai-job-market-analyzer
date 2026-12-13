@@ -1,5 +1,5 @@
 import { api } from "../api/client";
-import { axisStyle, Chart, CHART } from "../components/Chart";
+import { axisStyle, Chart, CHART, errorBarSeries } from "../components/Chart";
 import { Async, Callout, Card, Chip, KpiCard, PageHeader, ProgressBar } from "../components/ui";
 import { useApi } from "../hooks/useApi";
 import { fmtInt, fmtNum, fmtPct, titleCase } from "../lib/format";
@@ -20,14 +20,25 @@ export function ClustersPage() {
       >
         {(data) => {
           const total = data.clusters.reduce((sum, c) => sum + c.size, 0);
-          const sil = data.k_selection.map((s) => s.silhouette);
-          const bestAri = data.k_selection.reduce((a, b) => (b.ari_vs_role > a.ari_vs_role ? b : a));
-          const bestSil = data.k_selection.reduce((a, b) => (b.silhouette > a.silhouette ? b : a));
-          const aris = [...data.k_selection].sort((a, b) => b.ari_vs_role - a.ari_vs_role);
-          const chosenRank = aris.findIndex((s) => s.k === data.k) + 1;
-          const ks = data.k_selection.map((s) => String(s.k));
+          const ksel = data.k_selection;
+          const nSeeds = ksel[0]?.n_seeds ?? 1;
+          const sil = ksel.map((s) => s.silhouette);
+          const bestAri = ksel.reduce((a, b) => (b.ari_vs_role > a.ari_vs_role ? b : a));
+          const bestSil = ksel.reduce((a, b) => (b.silhouette > a.silhouette ? b : a));
+          const chosen = ksel.find((s) => s.k === data.k)!;
+          const preferred = ksel.find((s) => s.k === data.preferred_k);
+          const tol = data.ari_tolerance ?? 0;
+          const ks = ksel.map((s) => String(s.k));
+          const pm = (mean: number, std: number, digits: number) =>
+            `${fmtNum(mean, digits)} ± ${fmtNum(std, digits)}`;
           const option = {
-            tooltip: { trigger: "axis" },
+            tooltip: {
+              trigger: "axis",
+              formatter: (ps: { dataIndex: number }[]) => {
+                const s = ksel[ps[0].dataIndex];
+                return `k = ${s.k} (mean ± std over ${s.n_seeds} seeds)<br/>Silhouette <b>${pm(s.silhouette, s.silhouette_std, 3)}</b><br/>ARI <b>${pm(s.ari_vs_role, s.ari_std, 2)}</b>`;
+              },
+            },
             legend: { data: ["Silhouette (cosine)", "Agreement with role labels (ARI)"] },
             grid: { left: 8, right: 8, top: 36, bottom: 8, containLabel: true },
             xAxis: {
@@ -40,14 +51,14 @@ export function ClustersPage() {
               splitLine: { show: false },
             },
             yAxis: [
-              { type: "value", ...axisStyle, scale: true },
-              { type: "value", ...axisStyle, scale: true, splitLine: { show: false } },
+              { type: "value", ...axisStyle, scale: true, name: "Silhouette", nameTextStyle: { color: CHART.textSecondary, fontSize: 11 } },
+              { type: "value", ...axisStyle, scale: true, splitLine: { show: false }, name: "ARI", nameTextStyle: { color: CHART.textSecondary, fontSize: 11 } },
             ],
             series: [
               {
                 name: "Silhouette (cosine)",
                 type: "line",
-                data: data.k_selection.map((s) => s.silhouette),
+                data: sil,
                 color: CHART.accent,
                 symbolSize: 6,
                 markLine: {
@@ -58,41 +69,63 @@ export function ClustersPage() {
                   data: [{ xAxis: String(data.k) }],
                 },
               },
+              errorBarSeries(
+                ksel.map((s, i) => [i, s.silhouette - s.silhouette_std, s.silhouette + s.silhouette_std]),
+                CHART.accent,
+              ),
               {
                 name: "Agreement with role labels (ARI)",
                 type: "line",
                 yAxisIndex: 1,
-                data: data.k_selection.map((s) => s.ari_vs_role),
-                color: CHART.grey,
+                data: ksel.map((s) => s.ari_vs_role),
+                color: CHART.muted,
                 lineStyle: { type: "dashed" },
                 symbolSize: 5,
               },
+              errorBarSeries(
+                ksel.map((s, i) => [i, s.ari_vs_role - s.ari_std, s.ari_vs_role + s.ari_std]),
+                CHART.muted,
+                1,
+              ),
             ],
           };
+          const keptPreferred = data.preferred_k === data.k;
           return (
             <>
               <div className="grid grid-4">
-                <KpiCard label="Clusters (k)" value={data.k} note="fixed choice, see below" />
+                <KpiCard label="Clusters (k)" value={data.k} note={`chosen by mean ARI over ${nSeeds} seeds`} />
                 <KpiCard label="Postings clustered" value={fmtInt(total)} note="postings with skills" />
-                <KpiCard label="Silhouette at k" value={fmtNum(data.silhouette, 3)} note="−1 to 1, higher = better separated" />
-                <KpiCard label="Agreement with roles (ARI)" value={fmtNum(data.ari_vs_role, 2)} note="0 = random, 1 = identical" />
+                <KpiCard
+                  label="Silhouette at k"
+                  value={fmtNum(data.silhouette, 3)}
+                  note={`final model (random_state ${data.random_state}); −1 to 1`}
+                />
+                <KpiCard
+                  label="Agreement with roles (ARI)"
+                  value={fmtNum(data.ari_vs_role, 2)}
+                  note="final model; 0 = random, 1 = identical"
+                />
               </div>
               <div className="grid grid-main-side" style={{ alignItems: "start" }}>
-                <Card title="Choosing k" subtitle="Silhouette and ARI for k = 4 to 12">
-                  <Chart option={option} height={260} ariaLabel="Silhouette and ARI by k" />
+                <Card
+                  title="Choosing k"
+                  subtitle={`Mean of ${nSeeds} k-means runs (random_state ${data.seeds.join(", ")}) for k = 4 to 12; bars show ± 1 std`}
+                >
+                  <Chart option={option} height={280} ariaLabel="Silhouette and ARI by k, mean and std over seeds" />
                 </Card>
                 <Callout tone="info">
-                  <strong>Why k = {data.k}.</strong> Silhouette is low and almost flat on text data (
+                  <strong>Why k = {data.k}.</strong> k-means depends on its random start, so every k
+                  was run with {nSeeds} seeds. Silhouette is low and almost flat (
                   {fmtNum(Math.min(...sil), 3)} to {fmtNum(Math.max(...sil), 3)}) and rises slightly
-                  with k, highest at k = {bestSil.k}, so silhouette alone does not pick a k.
-                  Agreement with our role labels (ARI) is highest at k = {bestAri.k} (
-                  {fmtNum(bestAri.ari_vs_role, 2)});{" "}
-                  {bestAri.k === data.k
-                    ? "that is our k."
-                    : `k = ${data.k} is ${chosenRank === 2 ? "second" : `number ${chosenRank}`} (${fmtNum(data.ari_vs_role, 2)}).`}{" "}
-                  We keep k = {data.k}, fixed before this run: it gives separate clusters for vision,
-                  NLP and GenAI, and splits data engineering by tech stack, which the role rules do
-                  not.
+                  with k, highest at k = {bestSil.k}, so it does not pick a k. Mean agreement with
+                  our role labels (ARI) is highest at k = {bestAri.k} (
+                  {pm(bestAri.ari_vs_role, bestAri.ari_std, 2)}).{" "}
+                  {preferred &&
+                    (keptPreferred
+                      ? `Rule: keep k = ${preferred.k} while its mean ARI is within ${tol} of the best; it is (${pm(preferred.ari_vs_role, preferred.ari_std, 2)}), so we keep it for its readable split.`
+                      : `Rule: keep the more readable k = ${preferred.k} only if its mean ARI is within ${tol} of the best. It is ${pm(preferred.ari_vs_role, preferred.ari_std, 2)}, ${fmtNum(chosen.ari_vs_role - preferred.ari_vs_role, 2)} lower, so we use k = ${data.k}.`)}{" "}
+                  The final model uses random_state {data.random_state}, the run with the median ARI
+                  at k = {data.k}.
                 </Callout>
               </div>
               <div className="grid grid-3">

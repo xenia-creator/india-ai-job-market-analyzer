@@ -10,15 +10,21 @@ import logging
 import time
 
 import pandas as pd
+from sklearn.metrics import adjusted_rand_score, silhouette_score
 from sqlalchemy import Connection, text
 
 from backend.app.core.logging import setup_logging
 from backend.app.db.engine import get_engine
 from mining.apriori import apriori, association_rules
 from mining.clustering import (
+    RANDOM_STATE,
+    SEEDS,
+    SILHOUETTE_SAMPLE,
     build_documents,
+    choose_k,
     describe_clusters,
     fit_clusters,
+    representative_seed,
     select_k,
     vectorise,
 )
@@ -33,10 +39,12 @@ MIN_CONFIDENCE = 0.4
 MIN_LIFT = 1.5  # keep only clearly positive correlation
 VALIDATION_SUPPORTS = (0.02, 0.01, 0.005)  # lower support = more itemsets = harder test
 K_VALUES = range(4, 13)  # silhouette and ARI reported for each k (evaluation)
-# Silhouette is flat on this text data (about 0.05-0.06 for k = 4..12, differences within
-# sampling noise), so k is a fixed, explained choice: 9 clusters, readable, and the best
-# agreement with our role labels (ARI) in the range. User decision, session 4.
-CHOSEN_K = 9
+# k rule (user decision, session 5): silhouette is flat on this text data, so k is chosen
+# on mean ARI over 5 seeds. Keep the readable k = 9 (separate Azure data engineering,
+# vision and NLP clusters) while its mean ARI is within 0.02 of the best k; otherwise
+# switch to the best k.
+PREFERRED_K = 9
+ARI_TOLERANCE = 0.02
 SCOPES = ("ALL", "AI & ML", "Data")
 
 
@@ -157,24 +165,39 @@ def mine_scope(conn: Connection, scope: str, transactions: list[set[str]]) -> No
 
 
 def cluster_roles(conn: Connection, postings: pd.DataFrame) -> None:
-    """TF-IDF + k-means with CHOSEN_K clusters; silhouette and ARI for every k in K_VALUES."""
+    """TF-IDF + k-means: mean/std of silhouette and ARI over 5 seeds for every k in
+    K_VALUES, k by the ARI rule, then the final model with the median-ARI seed (stored)."""
     matrix, vectoriser = vectorise(build_documents(postings))
-    scores = select_k(matrix, K_VALUES, postings["role"])
-    k = CHOSEN_K
-    best = scores[scores["k"] == k].iloc[0]
+    scores, runs = select_k(matrix, K_VALUES, postings["role"])
+    k = choose_k(scores, PREFERRED_K, ARI_TOLERANCE)
+    seed = representative_seed(runs, k)
     start = time.perf_counter()
-    model = fit_clusters(matrix, k)
+    model = fit_clusters(matrix, k, random_state=seed)
     runtime_ms = (time.perf_counter() - start) * 1000
     clusters = describe_clusters(model, vectoriser, postings)
+    final = {
+        "silhouette": silhouette_score(
+            matrix,
+            model.labels_,
+            metric="cosine",
+            sample_size=min(SILHOUETTE_SAMPLE, matrix.shape[0]),
+            random_state=RANDOM_STATE,
+        ),
+        "ari_vs_role": adjusted_rand_score(postings["role"], model.labels_),
+    }
 
     conn.execute(
-        text("""INSERT INTO warehouse.mining_k_selection (k, silhouette, ari_vs_role, is_chosen)
-                VALUES (:k, :silhouette, :ari, :chosen)"""),
+        text("""INSERT INTO warehouse.mining_k_selection
+                (k, silhouette, silhouette_std, ari_vs_role, ari_std, n_seeds, is_chosen)
+                VALUES (:k, :silhouette, :silhouette_std, :ari, :ari_std, :n_seeds, :chosen)"""),
         [
             {
                 "k": int(r.k),
                 "silhouette": round(r.silhouette, 4),
+                "silhouette_std": round(r.silhouette_std, 4),
                 "ari": round(r.ari_vs_role, 4),
+                "ari_std": round(r.ari_std, 4),
+                "n_seeds": int(r.n_seeds),
                 "chosen": int(r.k) == k,
             }
             for r in scores.itertuples()
@@ -202,8 +225,12 @@ def cluster_roles(conn: Connection, postings: pd.DataFrame) -> None:
             "k": k,
             "k_values": list(K_VALUES),
             "features": matrix.shape[1],
-            "silhouette": round(float(best["silhouette"]), 4),
-            "ari_vs_role": round(float(best["ari_vs_role"]), 4),
+            "random_state": seed,
+            "seeds": list(SEEDS),
+            "preferred_k": PREFERRED_K,
+            "ari_tolerance": ARI_TOLERANCE,
+            "silhouette": round(float(final["silhouette"]), 4),
+            "ari_vs_role": round(float(final["ari_vs_role"]), 4),
         },
         n_transactions=len(postings),
         result_count=k,
@@ -212,8 +239,8 @@ def cluster_roles(conn: Connection, postings: pd.DataFrame) -> None:
     logger.info(
         "cluster: k=%d silhouette=%.4f ari=%.3f, %d features",
         k,
-        best["silhouette"],
-        best["ari_vs_role"],
+        final["silhouette"],
+        final["ari_vs_role"],
         matrix.shape[1],
     )
 

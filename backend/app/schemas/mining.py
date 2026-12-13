@@ -42,8 +42,11 @@ class RulesResult(BaseModel):
 
 class KScore(BaseModel):
     k: int
-    silhouette: float
-    ari_vs_role: float
+    silhouette: float  # mean over n_seeds k-means starts
+    silhouette_std: float
+    ari_vs_role: float  # mean over n_seeds k-means starts
+    ari_std: float
+    n_seeds: int
     is_chosen: bool
 
 
@@ -67,7 +70,11 @@ class Cluster(BaseModel):
 
 class ClusteringResult(BaseModel):
     k: int
-    silhouette: float
+    silhouette: float  # final model (random_state below)
     ari_vs_role: float
+    random_state: int | None
+    seeds: list[int]
+    preferred_k: int | None
+    ari_tolerance: float | None
     k_selection: list[KScore]
     clusters: list[Cluster]

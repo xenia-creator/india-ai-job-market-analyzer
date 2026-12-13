@@ -110,7 +110,10 @@ export interface RulesResult {
 export interface KScore {
   k: number;
   silhouette: number;
+  silhouette_std: number;
   ari_vs_role: number;
+  ari_std: number;
+  n_seeds: number;
   is_chosen: boolean;
 }
 
@@ -136,6 +139,10 @@ export interface ClusteringResult {
   k: number;
   silhouette: number;
   ari_vs_role: number;
+  random_state: number | null;
+  seeds: number[];
+  preferred_k: number | null;
+  ari_tolerance: number | null;
   k_selection: KScore[];
   clusters: Cluster[];
 }

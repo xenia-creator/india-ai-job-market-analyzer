@@ -16,7 +16,7 @@ def test_two_clear_groups_are_found():
     rows += [{"title": "NLP Scientist", "skills": {"pytorch", "transformers"}, "role": "nlp"}] * 15
     postings = pd.DataFrame(rows)
     matrix, vectoriser = vectorise(build_documents(postings))
-    scores = select_k(matrix, range(2, 4), postings["role"])
+    scores, _ = select_k(matrix, range(2, 4), postings["role"])
     assert scores.loc[scores["silhouette"].idxmax(), "k"] == 2
     clusters = describe_clusters(fit_clusters(matrix, 2), vectoriser, postings)
     assert sorted(clusters["size"]) == [15, 15]

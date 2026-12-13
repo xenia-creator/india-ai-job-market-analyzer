@@ -132,3 +132,7 @@ One line each: date | decision | reason
 2026-12-14 | Sparse "(few)" quarters drawn as faded dashed segments; stacked role shares forced to sum to 100; heatmap legend 0..max with hover label off; bias callout moved above the GenAI chart | visual review fixes
 2026-12-14 | PageBoundary per page + Async isEmpty/empty props for consistent loading, empty and error states | an empty API response blanked the whole app (no error boundary)
 2026-12-14 | Fictional sample resume at frontend/public/sample-resume.pdf ("Alex Example", generated with tests/sample_resumes.make_pdf) | demo without a real person's data
+2026-12-14 | k chosen from 5 k-means seeds per k (random_state 42-46), mean ± std of silhouette and ARI stored (migration 0011, 022_k_selection_seeds.sql) | one run per k ranked k by luck (S5 step 3 run had ARI peak at 7, seed spread up to 0.12)
+2026-12-14 | k rule: keep k=9 if its mean ARI is within 0.02 of the best k, else take the best k -> k = 4 (mean ARI 0.39 ± 0.08 vs k=9 0.30 ± 0.03); supersedes "k fixed at 9" | user decision
+2026-12-14 | Final k-means model uses the seed with the median ARI at the chosen k (46 at k=4: silhouette 0.050, ARI 0.42), stored in mining_run params | seed 42 was an outlier at k=4 (ARI 0.25); a fixed 42 would not represent the k that was chosen
+2026-12-14 | "Choosing k" chart shows means with ± 1 std error bars (ECharts custom series); KPI silhouette/ARI are the final model's | the chart compares k values, the KPIs describe the clusters shown

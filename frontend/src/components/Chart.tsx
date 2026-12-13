@@ -1,5 +1,5 @@
 // ECharts wrapper: registers only the chart types we use and applies the design tokens.
-import { BarChart, HeatmapChart, LineChart, ScatterChart } from "echarts/charts";
+import { BarChart, CustomChart, HeatmapChart, LineChart, ScatterChart } from "echarts/charts";
 import {
   GridComponent,
   LegendComponent,
@@ -14,6 +14,7 @@ import { useEffect, useRef } from "react";
 
 echarts.use([
   BarChart,
+  CustomChart,
   HeatmapChart,
   LineChart,
   ScatterChart,
@@ -104,4 +105,44 @@ export function Chart({
   }, [option]);
 
   return <div ref={ref} style={{ width: "100%", height }} role="img" aria-label={ariaLabel} />;
+}
+
+/**
+ * Vertical error bars (mean ± std) drawn as a custom series on a category x axis.
+ * data: [categoryIndex, low, high] per point.
+ */
+export function errorBarSeries(
+  data: [number, number, number][],
+  color: string,
+  yAxisIndex = 0,
+): Record<string, unknown> {
+  return {
+    type: "custom",
+    yAxisIndex,
+    silent: true,
+    z: 3,
+    data,
+    renderItem: (
+      _params: unknown,
+      api: {
+        value: (i: number) => number;
+        coord: (p: [number, number]) => [number, number];
+        size: (p: [number, number]) => [number, number];
+      },
+    ) => {
+      const x = api.value(0);
+      const [cx, low] = api.coord([x, api.value(1)]);
+      const [, high] = api.coord([x, api.value(2)]);
+      const half = Math.min(6, api.size([1, 0])[0] * 0.12);
+      const style = { stroke: color, lineWidth: 1.5 };
+      return {
+        type: "group",
+        children: [
+          { type: "line", shape: { x1: cx, y1: low, x2: cx, y2: high }, style },
+          { type: "line", shape: { x1: cx - half, y1: low, x2: cx + half, y2: low }, style },
+          { type: "line", shape: { x1: cx - half, y1: high, x2: cx + half, y2: high }, style },
+        ],
+      };
+    },
+  };
 }

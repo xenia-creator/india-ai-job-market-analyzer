@@ -187,6 +187,10 @@ def clustering(conn: Connection) -> dict:
         "k": params["k"],
         "silhouette": params["silhouette"],
         "ari_vs_role": params["ari_vs_role"],
+        "random_state": params.get("random_state"),
+        "seeds": params.get("seeds", []),
+        "preferred_k": params.get("preferred_k"),
+        "ari_tolerance": params.get("ari_tolerance"),
         "k_selection": _rows(conn, "SELECT * FROM warehouse.mining_k_selection ORDER BY k"),
         "clusters": [
             describe_cluster(c, [t for t in contrast if t["cluster_id"] == c["cluster_id"]])
