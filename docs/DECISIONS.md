@@ -79,3 +79,4 @@ One line each: date | decision | reason
 2026-12-13 | New selection step select_in_scope_roles: keep role families AI & ML and Data; drop 'other' and 'software engineering' (3,021 rows) | user decision: outside project scope; generic software roles are not data/AI/ML
 2026-12-13 | Bare title "Analyst" (113) left as 'other' and dropped | mostly finance/operations analysts in this data
 2026-12-13 | load removes dim_role rows no fact uses | dropped roles must not stay in the dimension
+2026-12-13 | Approved: software engineering and bare "Analyst" titles stay out of scope (dropped by select_in_scope_roles) | user confirmed at end of session 3b
