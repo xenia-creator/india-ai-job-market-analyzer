@@ -50,3 +50,9 @@ One line each: date | decision | reason
 2026-12-13 | Missing company -> dim_company "Unknown" | fact company_key stays NOT NULL
 2026-12-13 | etl/maps/company_overrides.csv pins entities before fuzzy matching (Wissen Infotech, The Career Next kept separate) | 2 wrong merges out of 24; manual fixes stay explainable
 2026-12-13 | dim_company.is_staffing_agency from etl/maps/staffing_agencies.csv (19 recruiters from top-50 review + seen names) | "top hiring companies" can exclude recruiters
+2026-12-13 | role_family: AI & ML (ml, generative ai, computer vision, nlp, ai engineering), Data (data science, data engineering, data analytics), Other | two meaningful families for roll-up
+2026-12-13 | state -> region map (North/South/West/East/Central) in etl/maps/state_region.csv | location hierarchy city -> state -> region
+2026-12-13 | skill_category by ordered regex rules in etl/maps/skill_category.csv, default 'other' | 1,558 skills too many to label by hand
+2026-12-13 | clean_salary: bounds outside 50k-2Cr INR/yr and predicted salaries set NULL | 0 / 1,440 / 3,000 are not yearly pay; all 1,200 raw Adzuna salaries are advertised (predicted = 0)
+2026-12-13 | load.py: dimensions and fact upserted on natural keys, stale facts deleted, bridges truncated and rebuilt, one transaction | re-runnable without duplicates
+2026-12-13 | dim_date spans oldest to newest posting, one row per day | complete calendar for roll-up

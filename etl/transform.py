@@ -37,6 +37,8 @@ MAPS_DIR = Path(__file__).parent / "maps"
 # Sources whose location is one place written "most specific, parent area".
 SINGLE_PLACE_SOURCES = {"adzuna"}
 MAX_POSTING_AGE_DAYS = 365  # same window as the Adzuna max_days_old filter
+MIN_ANNUAL_SALARY = 50_000  # INR per year; below this the figure is not yearly pay
+MAX_ANNUAL_SALARY = 20_000_000
 TEXT_MIN_OCCURRENCES = 5  # seed frequency for a skill to be matched in free text
 WORK_MODE_PRIORITY = ("hybrid", "remote", "unspecified")  # first one present wins
 DEDUP_KEY = ["title", "company_name", "job_description"]
@@ -508,6 +510,35 @@ def filter_recent_postings(df: pd.DataFrame, max_days: int = MAX_POSTING_AGE_DAY
     return out
 
 
+def clean_salary(df: pd.DataFrame, low: float = MIN_ANNUAL_SALARY, high: float = MAX_ANNUAL_SALARY):
+    """KDD data cleaning: keep only plausible, advertised annual INR salaries.
+
+    A bound outside [low, high] is set to NULL (0, 1,440 or 3,000 are not yearly pay).
+    Salaries Adzuna predicted itself are set to NULL so averages use real offers only;
+    salary_is_predicted keeps the flag. Sources without salary columns pass through.
+    """
+    if "salary_min" not in df.columns:
+        _log_step("clean_salary", len(df), len(df), skipped="no salary columns")
+        return df
+    out = df.copy()
+    predicted = out["salary_is_predicted"].fillna(False).astype(bool)
+    nulled = {}
+    for col in ("salary_min", "salary_max"):
+        value = pd.to_numeric(out[col], errors="coerce")
+        bad = value.notna() & ((value < low) | (value > high) | predicted)
+        nulled[col] = int(bad.sum())
+        out[col] = value.mask(bad)
+    _log_step(
+        "clean_salary",
+        len(df),
+        len(out),
+        predicted=int(predicted.sum()),
+        nulled=nulled,
+        with_salary=int(out["salary_max"].notna().sum()),
+    )
+    return out
+
+
 # --------------------------------------------------------------------------- pipeline
 
 
@@ -533,6 +564,7 @@ def run_transform(df: pd.DataFrame) -> pd.DataFrame:
     df = clean_locations(df)
     df = normalise_skills(df)
     df = reclassify_roles(df)
+    df = clean_salary(df)
     return remove_duplicates(df)
 
 

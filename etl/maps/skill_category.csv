@@ -1,0 +1,10 @@
+category,pattern
+generative ai,^(generative ai|large language models|rag|langchain|langgraph|agentic ai|prompt engineering|fine tuning|vector databases?|transformers|huggingface|llamaindex|openai|gpt.*|ai agents?|multi agent.*|crewai|autogen|diffusion models?|semantic search|embeddings)$
+programming language,^(python|java|scala|r|c|c\+\+|c#|go|golang|rust|javascript|typescript|sql|plsql|pl/sql|sas|matlab|bash|shell scripting|julia|kotlin)$
+ml and deep learning,(machine learning|deep learning|tensorflow|pytorch|keras|scikit-learn|xgboost|lightgbm|neural network|\bcnn\b|\brnn\b|lstm|computer vision|natural language processing|opencv|object detection|image processing|mlops|mlflow|kubeflow|feature engineering|predictive model|forecasting|statistical model|reinforcement learning|recommendation|time series|model development|artificial intelligence|aiml|\bnlp\b|speech|ocr|yolo|model deployment|anomaly detection)
+cloud and platform,(^aws|amazon|azure|^gcp$|google cloud|bigquery|databricks|^s3$|^glue$|aws glue|redshift|synapse|data factory|^adf$|sagemaker|vertex ai|kubernetes|docker|cloud|lambda|ec2)
+data engineering,(^etl|^elt$|spark|hadoop|hive|kafka|airflow|snowflake|data warehous|data lake|data pipeline|informatica|data model|data ingestion|data integration|big data|dbt|data engineering|data architecture|data governance|data quality|data management|delta lake|talend|ssis|nifi|flink|orchestration|data processing)
+analytics and bi,(power bi|tableau|excel|business intelligence|^bi$|data visuali|data analy|analytics|^eda$|looker|qlik|statistics|data mining|reporting|dashboard|data science|data manipulation|pandas|numpy|a/b testing)
+database,(mysql|postgres|oracle|nosql|mongodb|cassandra|sql server|dynamodb|elasticsearch|redis|neo4j|database|^dbms$)
+engineering tools,(^git$|github|ci/cd|linux|unix|jira|devops|jenkins|terraform|^api|apis$|rest|fastapi|flask|django|microservices|system design|software development|debugging|testing|backend|front end|react|node)
+soft skill,(communication|presentation|analytical skills|problem solving|project management|agile|scrum|stakeholder|leadership|teamwork)

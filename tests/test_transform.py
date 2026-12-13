@@ -189,3 +189,21 @@ def test_extract_experience_from_text_needs_experience_context():
     assert out["experience"].iloc[3] == "2-4 Yrs"
     assert out["experience_bucket"].tolist() == ["mid", "senior", "unknown", "mid", "unknown"]
     assert pd.isna(out["max_experience"].iloc[1])  # "7+" has no upper bound
+
+
+def test_clean_salary_nulls_implausible_and_predicted():
+    import pandas as pd
+
+    from etl.transform import clean_salary
+
+    df = pd.DataFrame(
+        {
+            "salary_min": [0.0, 600000.0, 3000.0],
+            "salary_max": [1200000.0, 900000.0, 4000.0],
+            "salary_is_predicted": [False, True, False],
+        }
+    )
+    out = clean_salary(df)
+    assert out["salary_min"].isna().tolist() == [True, True, True]
+    assert out["salary_max"].tolist()[0] == 1200000.0
+    assert out["salary_max"].isna().tolist() == [False, True, True]
