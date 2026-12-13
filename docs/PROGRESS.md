@@ -1,22 +1,29 @@
 # Progress
 
 ## Done
-- Step 1: dependencies pinned (Python 3.14), config, layout (decisions logged)
-- Step 2: FastAPI GET /health (DB check), Alembic 0001 schemas + 0002 staging.naukri_seed,
-  seed loaded (1,301 rows) via `python -m etl.extract`, docs/data_profile.md,
-  cleaning maps in etl/maps/ (drafted by `python -m etl.maps.build_draft_maps`)
-- Step 3: etl/transform.py with 5 logged KDD steps (`python -m etl.transform`):
-  parse_experience, clean_locations, normalise_skills, reclassify_roles, remove_duplicates.
-  Seed result: 1,301 -> 1,276 postings, 33 cities, 1,563 canonical skills, 'other' 416 -> 20.
-  pytest: /health + one test per step (6 pass); ruff clean
+- S1 Step 1-3: deps, config, layout; FastAPI /health; Alembic schemas; seed in staging.naukri_seed;
+  etl/transform.py KDD steps; seed 1,301 -> 1,276 postings, 33 cities
+- S2 Step 1: Naukri and AmbitionBox both block Claude agents in robots.txt -> not scraped
+- S2 Step 2: etl/scrapers/adzuna.py (Adzuna API, country in); 24/25 calls used, 25th spare,
+  all pages cached in data/raw/adzuna/ with call ledger; staging.adzuna_jobs 1,135 unique rows;
+  migration 0003 adds posted/scrape date + date_is_approximate (seed = 2026-04-10, approximate)
+- S2 Step 3: new steps filter_recent_postings, extract_skills_from_text (seed skills >=5 +
+  emerging_skills.csv - text_noise.csv); `python -m etl.transform` runs both sources.
+  Adzuna 1,135 -> 1,106 (29 > 365 days) -> 1,038 after dedup; seed unchanged at 1,276.
+  pytest 9 pass, ruff clean
 
-## Next (session 2)
-- Warehouse DDL in warehouse/sql/ (star schema + bridge_job_skill + bridge_job_location)
-- etl/load.py: clean postings -> warehouse dimensions, fact, bridges
-- Scrapers for further sources
+## Next (session 3)
+- Warehouse DDL in warehouse/sql/ (star schema, bridge_job_skill, bridge_job_location, dim_source)
+- etl/load.py: both sources -> dimensions, fact, bridges; seed dates used at quarter level only
+- Time trends as share of postings per quarter, not raw counts
+- Optional: one Kaggle dataset with posted_date as third source (licence check first)
 
 ## Open issues
-- 6 postings with no city -> map to dim_location "Unspecified" in load.py (decided)
-- 2 postings have no experience at all (bucket NULL)
-- Starlette httpx TestClient deprecation warning: ignored for now (decided)
-- Postgres password appeared once in session tool output; consider rotating
+- Adzuna has no experience field: 313/1,135 descriptions mention years (regex step possible)
+- Adzuna descriptions truncated to ~500 chars: 92 postings with no skill found
+- 408 Adzuna postings have no city (397 say only "India") -> Unspecified
+- Adzuna dates skewed: 68% in 2026 Q4 (expired listings vanish)
+- Cross-source duplicates (same job on seed and Adzuna) not checked yet
+- Only 26% of Adzuna postings have salary
+- 6 seed postings with no city; 2 with no experience
+- Postgres password appeared once in session 1 tool output; consider rotating

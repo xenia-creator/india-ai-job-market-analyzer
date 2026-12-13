@@ -30,3 +30,8 @@ One line each: date | decision | reason
 2026-12-13 | emerging_skills.csv aliases also override skill_map (e.g. large language model -> large language models) | same canonical names across seed and Adzuna
 2026-12-13 | 25th Adzuna call kept spare (24/25 used) | user budget rule
 2026-12-13 | Time trends shown as each quarter's share of postings, not raw counts | Adzuna drops expired listings, so recent quarters dominate raw counts
+2026-12-13 | filter_recent_postings: drop postings > 365 days old at scrape time (undated kept) | one-year time window, same as Adzuna max_days_old
+2026-12-13 | clean_locations skips country/state tokens (except city-states like Delhi) | Adzuna writes "Bangalore, Karnataka"
+2026-12-13 | Adzuna location is one place: keep first resolved city ("Noida, Ghaziabad" -> Noida) | Adzuna format is place, parent area
+2026-12-13 | Added 11 smaller cities to location_map.csv (occurrences 0 = from Adzuna) | resolve Adzuna places missing from seed map
+2026-12-13 | Adzuna postings listed only as "India" -> dim_location Unspecified | 397 rows give no city or state

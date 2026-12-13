@@ -34,6 +34,9 @@ from etl.parsing import (
 logger = logging.getLogger(__name__)
 
 MAPS_DIR = Path(__file__).parent / "maps"
+# Sources whose location is one place written "most specific, parent area".
+SINGLE_PLACE_SOURCES = {"adzuna"}
+MAX_POSTING_AGE_DAYS = 365  # same window as the Adzuna max_days_old filter
 TEXT_MIN_OCCURRENCES = 5  # seed frequency for a skill to be matched in free text
 WORK_MODE_PRIORITY = ("hybrid", "remote", "unspecified")  # first one present wins
 DEDUP_KEY = ["title", "company_name", "job_description"]
@@ -200,17 +203,27 @@ def clean_locations(df: pd.DataFrame, location_map=None) -> pd.DataFrame:
 
     Adds `locations` (list of unique (city, state) pairs, one per city the job is listed in)
     and `work_mode` (hybrid / remote / unspecified, hybrid if any token says so).
-    Tokens not in the map fall back to a lookup by base city name.
+    Tokens not in the map fall back to a lookup by base city name. Country and state
+    names (Adzuna writes "Bangalore, Karnataka") are skipped: they name no city.
     """
     location_map = location_map or load_location_map()
     by_base = {location_base_name(tok): (c, s) for tok, (c, s, _) in location_map.items() if c}
+    # Country/state-level tokens ("India", "Karnataka" in "Bangalore, Karnataka") name no city.
+    # Delhi and Chandigarh are both a state and a city, so city names are never skipped.
+    city_names = {c.lower() for c, _, _ in location_map.values() if c}
+    states = {s.lower() for _, s, _ in location_map.values() if s}
+    region_tokens = ({"india"} | states) - city_names
     out = df.copy()
     all_locations, all_modes = [], []
-    unknown, tokens_seen = Counter(), 0
-    for raw in out["location"]:
+    unknown, tokens_seen, region_only = Counter(), 0, 0
+    sources = out["source"] if "source" in out else pd.Series([None] * len(out))
+    for raw, source in zip(out["location"], sources, strict=True):
         pairs, modes = [], []
         for token in split_location_tokens(None if _is_missing(raw) else raw):
             tokens_seen += 1
+            if token in region_tokens:
+                region_only += 1
+                continue
             if token in location_map:
                 city, state, mode = location_map[token]
             else:
@@ -221,6 +234,8 @@ def clean_locations(df: pd.DataFrame, location_map=None) -> pd.DataFrame:
             modes.append(mode)
             if city and (city, state) not in pairs:
                 pairs.append((city, state))
+        if source in SINGLE_PLACE_SOURCES:
+            pairs = pairs[:1]  # "Noida, Ghaziabad" is one place (place, parent area)
         all_locations.append(pairs)
         all_modes.append(_pick_work_mode(modes))
     out["locations"] = all_locations
@@ -231,6 +246,7 @@ def clean_locations(df: pd.DataFrame, location_map=None) -> pd.DataFrame:
         len(df),
         len(out),
         tokens=tokens_seen,
+        region_tokens_skipped=region_only,
         unique_raw_tokens=out["location"].nunique(),
         unique_cities=len({p for pairs in all_locations for p in pairs}),
         multi_city_rows=sum(len(p) > 1 for p in all_locations),
@@ -408,6 +424,29 @@ def _union(lists: pd.Series) -> list:
     return merged
 
 
+def filter_recent_postings(df: pd.DataFrame, max_days: int = MAX_POSTING_AGE_DAYS) -> pd.DataFrame:
+    """KDD data selection: keep postings at most `max_days` old on the day they were scraped.
+
+    Rows with no posted_date are kept (nothing to judge them by). Matches the Adzuna
+    max_days_old filter, so the time dimension covers one year.
+    """
+    if "posted_date" not in df.columns:
+        _log_step("filter_recent_postings", len(df), len(df), skipped="no posted_date column")
+        return df
+    age_days = (pd.to_datetime(df["scrape_date"]) - pd.to_datetime(df["posted_date"])).dt.days
+    keep = age_days.isna() | (age_days <= max_days)
+    out = df[keep].reset_index(drop=True)
+    _log_step(
+        "filter_recent_postings",
+        len(df),
+        len(out),
+        max_days=max_days,
+        dropped_too_old=int((~keep).sum()),
+        oldest_kept=str(pd.to_datetime(out["posted_date"]).min().date()) if len(out) else None,
+    )
+    return out
+
+
 # --------------------------------------------------------------------------- pipeline
 
 
@@ -416,8 +455,17 @@ def read_staging_seed() -> pd.DataFrame:
     return pd.read_sql("SELECT * FROM staging.naukri_seed ORDER BY staging_id", get_engine())
 
 
+def read_staging_adzuna() -> pd.DataFrame:
+    """Read staging.adzuna_jobs (KDD: selection of the raw data to preprocess)."""
+    return pd.read_sql("SELECT * FROM staging.adzuna_jobs ORDER BY staging_id", get_engine())
+
+
+STAGING_READERS = {"naukri_seed": read_staging_seed, "adzuna": read_staging_adzuna}
+
+
 def run_transform(df: pd.DataFrame) -> pd.DataFrame:
     """Run all preprocessing steps in order and return the cleaned postings."""
+    df = filter_recent_postings(df)
     df = extract_skills_from_text(df)
     df = parse_experience(df)
     df = clean_locations(df)
@@ -428,5 +476,7 @@ def run_transform(df: pd.DataFrame) -> pd.DataFrame:
 
 if __name__ == "__main__":
     setup_logging()
-    cleaned = run_transform(read_staging_seed())
-    logger.info("Transform finished: %d clean postings", len(cleaned))
+    for source, read in STAGING_READERS.items():
+        logger.info("=== Transform source: %s ===", source)
+        cleaned = run_transform(read())
+        logger.info("Transform finished for %s: %d clean postings", source, len(cleaned))

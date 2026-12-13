@@ -5,6 +5,7 @@ import pandas as pd
 from etl.transform import (
     clean_locations,
     extract_skills_from_text,
+    filter_recent_postings,
     normalise_skills,
     parse_experience,
     reclassify_roles,
@@ -129,3 +130,38 @@ def test_extract_skills_from_text_matches_whole_words_only():
     assert set(first) == {"ml", "python", "pytorch", "c++"}  # "html" does not yield "ml"
     assert eval(out["skills_list"].iloc[1]) == ["sql"]  # noise word "data" skipped
     assert out["skills_list"].iloc[2] == "['tableau']"  # rows with skills untouched
+
+
+def test_filter_recent_postings_drops_old_keeps_undated():
+    df = pd.DataFrame(
+        {
+            "posted_date": ["2026-12-01", "2025-01-01", None],
+            "scrape_date": ["2026-12-13", "2026-12-13", "2026-12-13"],
+        }
+    )
+    out = filter_recent_postings(df, max_days=365)
+    assert len(out) == 2
+    assert out["posted_date"].iloc[0] == "2026-12-01"
+    assert pd.isna(out["posted_date"].iloc[1])
+
+
+def test_clean_locations_adzuna_state_tokens_and_single_place():
+    location_map = {
+        "bangalore": ("Bengaluru", "Karnataka", "unspecified"),
+        "delhi": ("Delhi", "Delhi", "unspecified"),
+        "noida": ("Noida", "Uttar Pradesh", "unspecified"),
+        "ghaziabad": ("Ghaziabad", "Uttar Pradesh", "unspecified"),
+    }
+    df = pd.DataFrame(
+        {
+            "location": ["Bangalore, Karnataka", "India", "Noida, Ghaziabad", "Delhi"],
+            "source": ["adzuna"] * 4,
+        }
+    )
+    out = clean_locations(df, location_map=location_map)
+    assert out["locations"].tolist() == [
+        [("Bengaluru", "Karnataka")],
+        [],
+        [("Noida", "Uttar Pradesh")],
+        [("Delhi", "Delhi")],
+    ]
