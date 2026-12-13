@@ -18,6 +18,7 @@ import csv
 import logging
 import re
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -37,6 +38,8 @@ MAPS_DIR = Path(__file__).parent / "maps"
 # Sources whose location is one place written "most specific, parent area".
 SINGLE_PLACE_SOURCES = {"adzuna"}
 MAX_POSTING_AGE_DAYS = 365  # same window as the Adzuna max_days_old filter
+RECENCY_FILTER_SOURCES = {"adzuna"}  # the 365-day rule applies to these sources only
+POSTING_WINDOW_START = {"naukri_hf": date(2024, 7, 1)}  # older postings (and 1970 dates) dropped
 MIN_ANNUAL_SALARY = 50_000  # INR per year; below this the figure is not yearly pay
 MAX_ANNUAL_SALARY = 20_000_000
 TEXT_MIN_OCCURRENCES = 5  # seed frequency for a skill to be matched in free text
@@ -335,6 +338,35 @@ def build_skill_pattern(skill_map: dict[str, str], noise: set[str]) -> re.Patter
     return re.compile(rf"(?<![\w+#])(?:{alternation})(?![\w+#])")
 
 
+def skills_from_tags(df: pd.DataFrame) -> pd.DataFrame:
+    """KDD data integration: use the comma-separated `tags_and_skills` field as the raw
+    skill list where `skills_list` is empty (Naukri HF has tags but no skills_list).
+
+    Written to `skills_list` in the seed's list format, so normalise_skills then cleans
+    every source the same way. Rows with no tags are left for extract_skills_from_text.
+    """
+    out = df.copy()
+    if "skills_list" not in out:
+        out["skills_list"] = None
+    if "tags_and_skills" not in out:
+        _log_step("skills_from_tags", len(df), len(out), skipped="no tags_and_skills column")
+        return out
+    empty = out["skills_list"].map(_is_missing)
+    has_tags = ~out["tags_and_skills"].map(_is_missing)
+    fill = empty & has_tags
+    out.loc[fill, "skills_list"] = out.loc[fill, "tags_and_skills"].map(
+        lambda tags: repr([t.strip() for t in str(tags).split(",") if t.strip()])
+    )
+    _log_step(
+        "skills_from_tags",
+        len(df),
+        len(out),
+        rows_filled=int(fill.sum()),
+        rows_without_tags=int((empty & ~has_tags).sum()),
+    )
+    return out
+
+
 def extract_skills_from_text(df: pd.DataFrame, skill_map=None, noise=None) -> pd.DataFrame:
     """KDD data transformation (feature construction): derive skills for sources without a
     skills field (Adzuna) by word-boundary matching a skill vocabulary against title +
@@ -487,17 +519,53 @@ def _union(lists: pd.Series) -> list:
     return merged
 
 
-def filter_recent_postings(df: pd.DataFrame, max_days: int = MAX_POSTING_AGE_DAYS) -> pd.DataFrame:
+def select_posting_window(df: pd.DataFrame, window_start=None) -> pd.DataFrame:
+    """KDD data selection: keep postings on or after a fixed start date, per source.
+
+    Used for the Naukri HF dataset, which mixes 2024 postings with years-old ones and
+    placeholder dates (1970-01-01). Rows with no posted_date are dropped for these
+    sources; sources without a start date pass through.
+    """
+    window_start = POSTING_WINDOW_START if window_start is None else window_start
+    if "source" not in df.columns or not set(df["source"]) & set(window_start):
+        _log_step("select_posting_window", len(df), len(df), skipped="no windowed source")
+        return df
+    posted = pd.to_datetime(df["posted_date"])
+    start = pd.to_datetime(df["source"].map(window_start))
+    windowed = start.notna()
+    keep = ~windowed | (posted.notna() & (posted >= start))
+    dropped = posted[~keep]
+    out = df[keep].reset_index(drop=True)
+    _log_step(
+        "select_posting_window",
+        len(df),
+        len(out),
+        window_start={k: str(v) for k, v in window_start.items()},
+        dropped=int((~keep).sum()),
+        dropped_by_year=dropped.dt.year.value_counts().sort_index().to_dict(),
+        dropped_no_date=int((windowed & posted.isna()).sum()),
+    )
+    return out
+
+
+def filter_recent_postings(
+    df: pd.DataFrame, max_days: int = MAX_POSTING_AGE_DAYS, sources=None
+) -> pd.DataFrame:
     """KDD data selection: keep postings at most `max_days` old on the day they were scraped.
 
-    Rows with no posted_date are kept (nothing to judge them by). Matches the Adzuna
-    max_days_old filter, so the time dimension covers one year.
+    Applies only to `sources` (default: Adzuna, matching its max_days_old API filter, so
+    its time dimension covers one year). Rows with no posted_date are kept.
     """
+    sources = RECENCY_FILTER_SOURCES if sources is None else sources
     if "posted_date" not in df.columns:
         _log_step("filter_recent_postings", len(df), len(df), skipped="no posted_date column")
         return df
+    if "source" in df.columns:
+        applies = df["source"].isin(sources)
+    else:
+        applies = pd.Series(True, index=df.index)
     age_days = (pd.to_datetime(df["scrape_date"]) - pd.to_datetime(df["posted_date"])).dt.days
-    keep = age_days.isna() | (age_days <= max_days)
+    keep = ~applies | age_days.isna() | (age_days <= max_days)
     out = df[keep].reset_index(drop=True)
     _log_step(
         "filter_recent_postings",
@@ -552,12 +620,23 @@ def read_staging_adzuna() -> pd.DataFrame:
     return pd.read_sql("SELECT * FROM staging.adzuna_jobs ORDER BY staging_id", get_engine())
 
 
-STAGING_READERS = {"naukri_seed": read_staging_seed, "adzuna": read_staging_adzuna}
+def read_staging_naukri_hf() -> pd.DataFrame:
+    """Read staging.naukri_hf (KDD: selection of the raw data to preprocess)."""
+    return pd.read_sql("SELECT * FROM staging.naukri_hf ORDER BY staging_id", get_engine())
+
+
+STAGING_READERS = {
+    "naukri_seed": read_staging_seed,
+    "adzuna": read_staging_adzuna,
+    "naukri_hf": read_staging_naukri_hf,
+}
 
 
 def run_transform(df: pd.DataFrame) -> pd.DataFrame:
     """Run all preprocessing steps in order and return the cleaned postings."""
+    df = select_posting_window(df)
     df = filter_recent_postings(df)
+    df = skills_from_tags(df)
     df = extract_skills_from_text(df)
     df = extract_experience_from_text(df)
     df = parse_experience(df)

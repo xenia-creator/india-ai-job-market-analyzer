@@ -62,3 +62,13 @@ One line each: date | decision | reason
 2026-12-13 | Skill categories extended, new 'business and domain'; 'other' 21% -> 7.7% of job-skill links | target < 10% for readable category cubes
 2026-12-13 | load removes dim_skill rows no posting uses | newly marked noise must not stay in the dimension
 2026-12-13 | Map CSVs keep CRLF line endings when rewritten | avoids whole-file diffs
+2026-12-13 | Third source naukri_hf (Hugging Face muhammetakkurt/naukri-jobs-dataset, CC BY-NC 4.0) in staging.naukri_hf, all 13,691 rows landed | staging stays raw; selection happens in transform
+2026-12-13 | naukri_hf job descriptions: HTML stripped to text at extract | seed and Adzuna descriptions are plain text; skill/experience regexes need the same format
+2026-12-13 | naukri_hf scrape_date = newest createdDate (2024-12-23), date_is_approximate = false | createdDate is an exact posting time; dataset has no collection date
+2026-12-13 | New transform step select_posting_window: naukri_hf keeps posted_date >= 2024-07-01 (3,255 dropped, 56 of them 1970) | old and placeholder dates would distort time cubes
+2026-12-13 | filter_recent_postings (365 days) applies to Adzuna only | user rule; seed and naukri_hf have their own windows
+2026-12-13 | New transform step skills_from_tags: tagsAndSkills -> skills_list where empty | naukri_hf has tags but no skills_list; same format as seed
+2026-12-13 | dim_company.rating, review_count from AmbitionBox (warehouse/sql/002_company_rating.sql); per entity the rating with most reviews wins | several raw names can resolve to one entity
+2026-12-13 | Fuzzy company threshold 92 -> 95; L&T pinned by override | at 4,300 names, 92-94 merged different firms (Neuron7/Neuron, Zensark/Zensar, Insight Global/Nsight)
+2026-12-13 | load removes dim_company rows no fact uses | entity changes must not leave orphan companies
+2026-12-13 | 31 city aliases added to location_map.csv (delhi ncr, trivandrum, mohali, ...); foreign countries stay unmapped | top unknown tokens in naukri_hf

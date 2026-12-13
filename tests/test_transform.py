@@ -1,5 +1,7 @@
 """One test per KDD preprocessing step, on tiny hand-made frames and the real maps."""
 
+from datetime import date
+
 import pandas as pd
 
 from etl.transform import (
@@ -11,6 +13,8 @@ from etl.transform import (
     parse_experience,
     reclassify_roles,
     remove_duplicates,
+    select_posting_window,
+    skills_from_tags,
 )
 
 
@@ -217,3 +221,38 @@ def test_noise_is_checked_after_alias_mapping():
     df = pd.DataFrame({"skills_list": ["['ML', 'Senior Tag']"]})
     out = normalise_skills(df, skill_map={"senior tag": "senior"}, noise={"senior"})
     assert out["skills"].iloc[0] == ["ml"]
+
+
+def test_filter_recent_postings_only_applies_to_listed_sources():
+    df = pd.DataFrame(
+        {
+            "source": ["adzuna", "naukri_hf"],
+            "posted_date": ["2024-01-01", "2024-01-01"],
+            "scrape_date": ["2026-12-13", "2026-12-13"],
+        }
+    )
+    out = filter_recent_postings(df, max_days=365, sources={"adzuna"})
+    assert out["source"].tolist() == ["naukri_hf"]
+
+
+def test_select_posting_window_drops_old_and_placeholder_dates():
+    df = pd.DataFrame(
+        {
+            "source": ["naukri_hf", "naukri_hf", "naukri_hf", "naukri_hf", "adzuna"],
+            "posted_date": ["2024-07-01", "2024-06-30", "1970-01-01", None, "2020-01-01"],
+        }
+    )
+    out = select_posting_window(df, window_start={"naukri_hf": date(2024, 7, 1)})
+    assert out["posted_date"].tolist() == ["2024-07-01", "2020-01-01"]
+
+
+def test_skills_from_tags_fills_only_empty_skill_lists():
+    df = pd.DataFrame(
+        {
+            "skills_list": [None, "['sql']", None],
+            "tags_and_skills": ["Deep Learning, Python ,", "Excel", None],
+        }
+    )
+    out = skills_from_tags(df)
+    assert out["skills_list"].tolist()[:2] == ["['Deep Learning', 'Python']", "['sql']"]
+    assert pd.isna(out["skills_list"].iloc[2])

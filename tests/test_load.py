@@ -1,4 +1,12 @@
-from etl.load import load_role_families, load_skill_category_rules, posting_hash, skill_category
+import pandas as pd
+
+from etl.load import (
+    company_ratings,
+    load_role_families,
+    load_skill_category_rules,
+    posting_hash,
+    skill_category,
+)
 
 
 def test_posting_hash_is_stable_and_source_specific():
@@ -21,3 +29,17 @@ def test_every_role_has_a_family():
     families = load_role_families()
     assert families["generative ai"] == "AI & ML"
     assert families["data engineering"] == "Data"
+
+
+def test_company_ratings_prefers_rating_with_most_reviews():
+    postings = pd.DataFrame(
+        {
+            "company_entity": ["acme", "acme", "beta", "gamma"],
+            "ambitionbox_rating": [3.1, 4.2, None, 3.9],
+            "ambitionbox_reviews": [10, 500, None, 7],
+        }
+    )
+    ratings = company_ratings(postings).set_index("entity")
+    assert ratings.loc["acme", "rating"] == 4.2
+    assert ratings.loc["acme", "review_count"] == 500
+    assert "beta" not in ratings.index

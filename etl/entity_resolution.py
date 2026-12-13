@@ -30,7 +30,7 @@ from rapidfuzz import fuzz, process
 
 logger = logging.getLogger(__name__)
 
-FUZZY_THRESHOLD = 92  # rapidfuzz ratio on core names, 0-100; 90-91 gave false merges
+FUZZY_THRESHOLD = 95  # rapidfuzz ratio on core names; 92-94 gave false merges at 4k names
 MIN_FUZZY_LENGTH = 5  # shorter cores (ibm, exl, asm) only match exactly
 UNKNOWN_COMPANY = "Unknown"
 MAPS_DIR = Path(__file__).parent / "maps"

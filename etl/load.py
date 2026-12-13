@@ -34,6 +34,7 @@ UNSPECIFIED = "Unspecified"
 SOURCES = {  # dim_source rows
     "naukri_seed": ("csv snapshot", "course seed file (Naukri scrape)"),
     "adzuna": ("api", "Adzuna API terms of use"),
+    "naukri_hf": ("dataset", "Hugging Face muhammetakkurt/naukri-jobs-dataset, CC BY-NC 4.0"),
 }
 
 EXPERIENCE_BUCKETS = [  # bucket, min_years_from, min_years_to, sort_order
@@ -180,19 +181,55 @@ def load_dim_location(conn: Connection, postings: pd.DataFrame) -> dict[tuple[st
     return {(city, state): key for city, state, key in result}
 
 
+def company_ratings(postings: pd.DataFrame) -> pd.DataFrame:
+    """AmbitionBox rating per resolved company entity (descriptive attribute of dim_company).
+
+    Several raw names can resolve to one entity, each with its own AmbitionBox page; the
+    rating backed by the most reviews wins. Entities with no rating get NULL.
+    """
+    columns = ["entity", "rating", "review_count"]
+    if "ambitionbox_rating" not in postings.columns:
+        return pd.DataFrame(columns=columns)
+    rated = postings[postings["ambitionbox_rating"].notna()]
+    rated = rated.sort_values("ambitionbox_reviews", ascending=False, na_position="last")
+    best = rated.drop_duplicates("company_entity")
+    result = pd.DataFrame(
+        {
+            "entity": best["company_entity"],
+            "rating": best["ambitionbox_rating"].astype(float),
+            "review_count": best["ambitionbox_reviews"],
+        }
+    )
+    logger.info("company_ratings: %d company entities get an AmbitionBox rating", len(result))
+    return result
+
+
 def load_dim_company(conn: Connection, postings: pd.DataFrame) -> dict[str, int]:
-    """Company dimension: one row per resolved entity (see etl.entity_resolution)."""
+    """Company dimension: one row per resolved entity (see etl.entity_resolution),
+    with AmbitionBox rating and review count where a source provides them."""
     resolved: pd.DataFrame = postings.attrs["companies"]
-    entities = resolved.drop_duplicates("entity")
+    entities = resolved.drop_duplicates("entity")[["company_name", "entity", "is_staffing_agency"]]
+    entities = entities.merge(company_ratings(postings), on="entity", how="left")
+    records = [
+        {
+            **row,
+            "rating": _num(row["rating"]),
+            "review_count": None if pd.isna(row["review_count"]) else int(row["review_count"]),
+        }
+        for row in entities.to_dict("records")
+    ]
     conn.execute(
         text("""
-            INSERT INTO warehouse.dim_company (company_name, name_normalised, is_staffing_agency)
-            VALUES (:company_name, :entity, :is_staffing_agency)
+            INSERT INTO warehouse.dim_company
+                (company_name, name_normalised, is_staffing_agency, rating, review_count)
+            VALUES (:company_name, :entity, :is_staffing_agency, :rating, :review_count)
             ON CONFLICT (name_normalised) DO UPDATE
             SET company_name = EXCLUDED.company_name,
-                is_staffing_agency = EXCLUDED.is_staffing_agency
+                is_staffing_agency = EXCLUDED.is_staffing_agency,
+                rating = EXCLUDED.rating,
+                review_count = EXCLUDED.review_count
         """),
-        entities[["company_name", "entity", "is_staffing_agency"]].to_dict("records"),
+        records,
     )
     result = conn.execute(text("SELECT name_normalised, company_key FROM warehouse.dim_company"))
     return dict(result.all())
@@ -319,7 +356,18 @@ def load_fact(conn: Connection, postings: pd.DataFrame, keys: dict) -> dict[str,
         text("DELETE FROM warehouse.fact_job_posting WHERE NOT (posting_hash = ANY(:hashes))"),
         {"hashes": list(postings["posting_hash"])},
     ).rowcount
-    logger.info("load_fact: %d rows upserted, %d stale rows deleted", len(rows), stale)
+    unused = conn.execute(
+        text("""
+            DELETE FROM warehouse.dim_company d WHERE NOT EXISTS
+            (SELECT 1 FROM warehouse.fact_job_posting f WHERE f.company_key = d.company_key)
+        """)
+    ).rowcount
+    logger.info(
+        "load_fact: %d rows upserted, %d stale rows deleted, %d unused companies removed",
+        len(rows),
+        stale,
+        unused,
+    )
     result = conn.execute(text("SELECT posting_hash, job_key FROM warehouse.fact_job_posting"))
     return dict(result.all())
 
