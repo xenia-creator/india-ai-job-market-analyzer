@@ -4,6 +4,7 @@ import pandas as pd
 
 from etl.transform import (
     clean_locations,
+    extract_skills_from_text,
     normalise_skills,
     parse_experience,
     reclassify_roles,
@@ -104,3 +105,27 @@ def test_remove_duplicates_merges_same_job_across_cities():
     assert merged["locations"] == [("Pune", "Maharashtra"), ("Chennai", "Tamil Nadu")]
     assert merged["skills"] == ["azure", "sql"]
     assert merged["work_mode"] == "hybrid"
+
+
+def test_extract_skills_from_text_matches_whole_words_only():
+    df = pd.DataFrame(
+        {
+            "title": ["ML Engineer", "Data Analyst", "Seed job"],
+            "job_description": ["Python, PyTorch and C++; html is not ml.", "SQL only", None],
+            "skills_list": [None, None, "['tableau']"],
+        }
+    )
+    skill_map = {
+        "ml": "machine learning",
+        "python": "python",
+        "c++": "c++",
+        "pytorch": "pytorch",
+        "sql": "sql",
+        "c": "c",
+        "data": "data",
+    }
+    out = extract_skills_from_text(df, skill_map=skill_map, noise={"data"})
+    first = eval(out["skills_list"].iloc[0])
+    assert set(first) == {"ml", "python", "pytorch", "c++"}  # "html" does not yield "ml"
+    assert eval(out["skills_list"].iloc[1]) == ["sql"]  # noise word "data" skipped
+    assert out["skills_list"].iloc[2] == "['tableau']"  # rows with skills untouched

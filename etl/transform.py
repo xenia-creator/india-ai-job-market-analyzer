@@ -34,6 +34,7 @@ from etl.parsing import (
 logger = logging.getLogger(__name__)
 
 MAPS_DIR = Path(__file__).parent / "maps"
+TEXT_MIN_OCCURRENCES = 5  # seed frequency for a skill to be matched in free text
 WORK_MODE_PRIORITY = ("hybrid", "remote", "unspecified")  # first one present wins
 DEDUP_KEY = ["title", "company_name", "job_description"]
 
@@ -55,8 +56,38 @@ def load_location_map() -> dict[str, tuple[str, str, str]]:
 
 
 def load_skill_map() -> dict[str, str]:
-    """raw skill -> canonical skill."""
-    return {r["raw_skill"]: r["canonical_skill"] for r in _read_map("skill_map.csv")}
+    """raw skill -> canonical skill. Emerging AI skill aliases override the drafted map."""
+    skill_map = {r["raw_skill"]: r["canonical_skill"] for r in _read_map("skill_map.csv")}
+    skill_map.update(load_emerging_skills())
+    return skill_map
+
+
+def load_emerging_skills() -> dict[str, str]:
+    """Curated emerging AI skills (llm, rag, langchain, ...), raw term -> canonical skill.
+
+    Always matchable in free text even if rare in the seed: they are the trend we study.
+    """
+    return {r["raw_term"]: r["canonical_skill"] for r in _read_map("emerging_skills.csv")}
+
+
+def load_text_noise() -> set[str]:
+    """Words that are skills as tags but generic in prose ("production", "senior", ...)."""
+    return {r["noise_term"] for r in _read_map("text_noise.csv")}
+
+
+def build_text_skill_vocab(min_occurrences: int = TEXT_MIN_OCCURRENCES) -> dict[str, str]:
+    """Vocabulary for matching skills in free text: raw term -> canonical skill.
+
+    = skill-map terms seen >= min_occurrences times in the seed (and their canonical
+    names) + the curated emerging AI skills. Noise is removed when the pattern is built.
+    """
+    vocab: dict[str, str] = {}
+    for r in _read_map("skill_map.csv"):
+        if int(r["occurrences"]) >= min_occurrences:
+            vocab[r["raw_skill"]] = r["canonical_skill"]
+            vocab.setdefault(r["canonical_skill"], r["canonical_skill"])
+    vocab.update(load_emerging_skills())
+    return vocab
 
 
 def load_skill_noise() -> set[str]:
@@ -210,6 +241,58 @@ def clean_locations(df: pd.DataFrame, location_map=None) -> pd.DataFrame:
     return out
 
 
+# Skill-map terms too ambiguous to match in free text ("C" grade, "sr" = senior, "sub" ...).
+TEXT_AMBIGUOUS_TERMS = {"c", "r", "cd", "sr", "gen", "sub", "mis", "qc"}
+
+
+def build_skill_pattern(skill_map: dict[str, str], noise: set[str]) -> re.Pattern[str]:
+    """One regex matching any known raw skill as a whole word (longest term first).
+
+    Boundaries also treat + and # as word characters, so "c++" and "c#" match exactly.
+    """
+    terms = [t for t in skill_map if t and t not in noise and t not in TEXT_AMBIGUOUS_TERMS]
+    terms.sort(key=len, reverse=True)
+    alternation = "|".join(re.escape(t) for t in terms)
+    return re.compile(rf"(?<![\w+#])(?:{alternation})(?![\w+#])")
+
+
+def extract_skills_from_text(df: pd.DataFrame, skill_map=None, noise=None) -> pd.DataFrame:
+    """KDD data transformation (feature construction): derive skills for sources without a
+    skills field (Adzuna) by word-boundary matching a skill vocabulary against title +
+    description. Vocabulary: frequent seed skills + emerging AI skills, minus noise.
+
+    Only rows whose `skills_list` is empty are touched; the result is written to
+    `skills_list` as raw terms, so normalise_skills then cleans every source the same way.
+    """
+    skill_map = skill_map or build_text_skill_vocab()
+    noise = noise if noise is not None else load_skill_noise() | load_text_noise()
+    pattern = build_skill_pattern(skill_map, noise)
+    out = df.copy()
+    if "skills_list" not in out:
+        out["skills_list"] = None
+    filled = 0
+    found_counts = []
+    for idx, row in out.iterrows():
+        if not _is_missing(row["skills_list"]):
+            continue
+        parts = [row.get(c) for c in ("title", "job_description")]
+        text_ = " ".join(str(p) for p in parts if not _is_missing(p)).lower()
+        terms = list(dict.fromkeys(pattern.findall(text_)))
+        out.at[idx, "skills_list"] = repr(terms)
+        filled += 1
+        found_counts.append(len(terms))
+
+    _log_step(
+        "extract_skills_from_text",
+        len(df),
+        len(out),
+        rows_filled=filled,
+        rows_with_no_skill_found=sum(n == 0 for n in found_counts),
+        mean_skills_per_row=round(sum(found_counts) / filled, 2) if filled else 0,
+    )
+    return out
+
+
 def normalise_skills(df: pd.DataFrame, skill_map=None, noise=None) -> pd.DataFrame:
     """KDD data cleaning + transformation: drop noise words, map aliases to canonical skills.
 
@@ -335,6 +418,7 @@ def read_staging_seed() -> pd.DataFrame:
 
 def run_transform(df: pd.DataFrame) -> pd.DataFrame:
     """Run all preprocessing steps in order and return the cleaned postings."""
+    df = extract_skills_from_text(df)
     df = parse_experience(df)
     df = clean_locations(df)
     df = normalise_skills(df)

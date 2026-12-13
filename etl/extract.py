@@ -4,7 +4,7 @@ Run: python -m etl.extract
 """
 
 import logging
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -17,6 +17,7 @@ logger = logging.getLogger(__name__)
 
 SEED_PATH = Path("data/seed/indian_jobs.csv")
 SEED_SOURCE = "naukri_seed"
+SEED_SCRAPE_DATE = date(2026, 4, 10)  # seed file creation date
 
 # Original CSV header -> staging column name (see migration 0002).
 SEED_COLUMN_MAP = {
@@ -55,6 +56,10 @@ def load_seed_to_staging(path: Path = SEED_PATH) -> int:
     df = read_seed_csv(path)
     df["source"] = SEED_SOURCE
     df["loaded_at"] = datetime.now(UTC)
+    # No posting date in the seed: use the scrape day, flagged approximate (quarter level only).
+    df["posted_date"] = SEED_SCRAPE_DATE
+    df["scrape_date"] = SEED_SCRAPE_DATE
+    df["date_is_approximate"] = True
     with get_engine().begin() as conn:
         conn.execute(text("TRUNCATE staging.naukri_seed RESTART IDENTITY"))
         df.to_sql("naukri_seed", conn, schema="staging", if_exists="append", index=False)

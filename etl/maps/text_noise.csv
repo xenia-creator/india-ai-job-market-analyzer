@@ -1,0 +1,49 @@
+noise_term,reason
+machine,generic word in prose
+senior,seniority not skill
+production,generic word in prose
+processing,generic word in prose
+deployment,generic word in prose
+intelligence,generic word in prose
+hiring,generic word in prose
+science,generic word in prose
+architecture,generic word in prose
+training,generic word in prose
+vision,generic word in prose
+computer,generic word in prose
+modeling,generic word in prose
+monitoring,generic word in prose
+backend,generic word in prose
+pipeline,generic word in prose
+workflow,generic word in prose
+rest,generic word in prose
+apache,vendor name without product
+warehouse,generic word in prose
+database,generic word in prose
+microsoft,vendor name without product
+scalability,generic word in prose
+languages,generic word in prose
+prototype,generic word in prose
+simulation,generic word in prose
+orchestration,generic word in prose
+segmentation,generic word in prose
+predictive,generic word in prose
+compliance,domain not skill
+healthcare,domain not skill
+automotive,domain not skill
+pharma,domain not skill
+pharmaceutical,domain not skill
+supply chain,domain not skill
+financial services,domain not skill
+it services,domain not skill
+information technology,domain not skill
+research and development,domain not skill
+product engineering,domain not skill
+data scientist,job title not skill
+data engineer,job title not skill
+data analyst,job title not skill
+software engineer,job title not skill
+machine learning engineer,job title not skill
+ai solutions,generic phrase
+cloud platform,generic phrase
+cloud platforms,generic phrase

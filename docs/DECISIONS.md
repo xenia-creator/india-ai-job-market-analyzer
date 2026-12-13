@@ -20,3 +20,13 @@ One line each: date | decision | reason
 2026-12-13 | Role rules: specialised roles (computer vision, generative ai, nlp) before ml / data science | sharper taxonomy for clustering
 2026-12-13 | Postings with no city get one dim_location row "Unspecified"/"Unspecified" | keeps location cube totals equal to fact totals
 2026-12-13 | Ignore Starlette httpx TestClient deprecation warning for now | harmless; switch to httpx2 when required
+2026-12-13 | New postings from Adzuna API (country in), not Naukri; AmbitionBox dropped | both sites block Claude agents in robots.txt
+2026-12-13 | Adzuna hard budget 25 calls ever: call ledger in data/raw/adzuna/, client refuses past 25, cached pages never re-requested | free-tier limit set by user
+2026-12-13 | staging.adzuna_jobs = seed columns + Adzuna fields (category, salary, posted_date, scrape_date, search_query) | one transform pipeline for both sources
+2026-12-13 | Seed posted_date = scrape_date = 2026-04-10, date_is_approximate = true, quarter level only | seed has no dates; file creation date
+2026-12-13 | Adzuna skills via extract_skills_from_text (word-boundary match of skill map on title + description), skip ambiguous short terms (c, r, sr, ...) | Adzuna has no skills field
+2026-12-13 | Adzuna calls use max_days_old=365 (test page fetched without it; 29 older rows dropped in transform by the same rule) | time dimension spans the last year
+2026-12-13 | Text skill vocabulary = seed skills with >=5 occurrences + emerging_skills.csv, minus skill_noise + text_noise.csv | tags vocabulary is too noisy for prose; emerging AI skills are the trend we show
+2026-12-13 | emerging_skills.csv aliases also override skill_map (e.g. large language model -> large language models) | same canonical names across seed and Adzuna
+2026-12-13 | 25th Adzuna call kept spare (24/25 used) | user budget rule
+2026-12-13 | Time trends shown as each quarter's share of postings, not raw counts | Adzuna drops expired listings, so recent quarters dominate raw counts
