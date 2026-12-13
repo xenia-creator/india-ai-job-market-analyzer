@@ -22,3 +22,27 @@ export function seriesByQuarter(
     return value === null ? null : Number((value * 100).toFixed(1));
   });
 }
+
+/** Tooltip explanations for the "(few)" and "(searched)" axis flags. */
+export function fewNote(postings: number): string {
+  return `(few) only ${postings} postings this quarter, below ${MIN_QUARTER_POSTINGS}: read with care`;
+}
+export const SEARCHED_NOTE =
+  "(searched) most postings this quarter came from our own targeted search queries, so role shares are biased";
+
+type AxisParam = { marker: string; seriesName: string; value: number | null; dataIndex: number };
+
+/** Axis tooltip: quarter, one line per series, then an optional flag note. */
+export function axisTooltip(
+  axis: string[],
+  note: (quarter: string) => string | null,
+  fmt: (v: number | null) => string = (v) => (v === null ? "–" : `${v}%`),
+) {
+  return (ps: AxisParam[]) => {
+    const quarter = axis[ps[0].dataIndex];
+    const lines = ps.map((p) => `${p.marker}${p.seriesName} <b>${fmt(p.value)}</b>`);
+    const flag = note(quarter);
+    const footer = flag ? `<br/><span style="color:#b54708">${flag}</span>` : "";
+    return `${quarter}<br/>${lines.join("<br/>")}${footer}`;
+  };
+}

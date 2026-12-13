@@ -118,3 +118,5 @@ One line each: date | decision | reason
 2026-12-13 | app.pipeline_step (ORM model, migration 0010): before/after counts of every transform step per source, written by etl/load.py; served at GET /pipeline | KDD Pipeline page needs persisted step counts, not logs
 2026-12-13 | Frontend: hash router (no router library), Vite proxy /api -> :8000 (no CORS), Inter self-hosted via @fontsource-variable/inter, ECharts core with only used charts registered, npm versions pinned with --save-exact | fewer dependencies; no requests to Google Fonts
 2026-12-13 | Small quarters (< 30 postings) flagged "(few)" on chart axes; role-share quarters from targeted searches flagged "(searched)" | bias and low-n visible on every trend chart
+2026-12-14 | Keep "(few)"/"(searched)" flags on chart axes and explain them in the tooltip | user decision: visible at a glance, explained on hover
+2026-12-14 | No per-page bundle splitting (about 1 MB JS) | user decision: local app, load time is not a concern

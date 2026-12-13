@@ -4,7 +4,14 @@ import { axisStyle, Chart, CHART } from "../components/Chart";
 import { Async, Callout, Card, Empty, PageHeader, Select, Toggle } from "../components/ui";
 import { useApi } from "../hooks/useApi";
 import { fmtInt, titleCase } from "../lib/format";
-import { MIN_QUARTER_POSTINGS, quarters, seriesByQuarter } from "../lib/trends";
+import {
+  axisTooltip,
+  fewNote,
+  MIN_QUARTER_POSTINGS,
+  quarters,
+  SEARCHED_NOTE,
+  seriesByQuarter,
+} from "../lib/trends";
 
 const ROLE_OPTIONS = [
   { value: "ALL", label: "All roles" },
@@ -84,7 +91,8 @@ function Penetration() {
                   formatter: (p: { value: [number, number, number | null] }) => {
                     const [x, y, v] = p.value;
                     const n = totals.get(axis[x]) ?? 0;
-                    return `${categories[y]}<br/>${axis[x]}: <b>${v ?? "–"}%</b> of ${fmtInt(n)} postings`;
+                    const few = n < MIN_QUARTER_POSTINGS ? `<br/><span style="color:#b54708">${fewNote(n)}</span>` : "";
+                    return `${categories[y]}<br/>${axis[x]}: <b>${v ?? "–"}%</b> of ${fmtInt(n)} postings${few}`;
                   },
                 },
                 grid: { left: 8, right: 16, top: 8, bottom: 56, containLabel: true },
@@ -230,7 +238,7 @@ function RoleShare() {
             tooltip: {
               trigger: "axis",
               axisPointer: { type: "shadow" },
-              valueFormatter: (v: number) => `${v}%`,
+              formatter: axisTooltip(axis, (q) => (biased.get(q) ? SEARCHED_NOTE : null)),
             },
             legend: { data: roles.map(titleCase), type: "scroll" },
             grid: { left: 8, right: 16, top: 36, bottom: 8, containLabel: true },

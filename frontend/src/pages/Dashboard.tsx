@@ -13,7 +13,13 @@ import {
 } from "../components/ui";
 import { useApi } from "../hooks/useApi";
 import { fmtInt, fmtLakh, fmtNum, fmtPct } from "../lib/format";
-import { MIN_QUARTER_POSTINGS, quarters, seriesByQuarter } from "../lib/trends";
+import {
+  axisTooltip,
+  fewNote,
+  MIN_QUARTER_POSTINGS,
+  quarters,
+  seriesByQuarter,
+} from "../lib/trends";
 
 const GENAI = "generative ai";
 const SERIES = [
@@ -94,7 +100,9 @@ function GenAiTrend() {
           const option = {
             tooltip: {
               trigger: "axis",
-              valueFormatter: (v: number | null) => (v === null ? "–" : `${v}%`),
+              formatter: axisTooltip(axis, (q) =>
+                small.includes(q) ? fewNote(totals.get(q) ?? 0) : null,
+              ),
             },
             legend: { data: SERIES.map((s) => s.label) },
             xAxis: {
