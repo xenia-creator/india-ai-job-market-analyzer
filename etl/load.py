@@ -7,7 +7,8 @@ Flow: staging -> etl.transform.run_transform (cleaning, per source) -> this modu
 2. Facts are upserted on posting_hash = md5(source|title|company|description). Rows whose
    hash is no longer produced by the transform are deleted (the warehouse mirrors the
    current clean data).
-3. Bridges (job-skill, job-location) are emptied and rebuilt from the clean data.
+3. Bridges (job-skill, job-location) are emptied and rebuilt from the clean data;
+   skills no posting uses any more (e.g. newly marked noise) are removed from dim_skill.
 
 Everything runs in one transaction: a failed load leaves the warehouse unchanged.
 Run: python -m etl.load
@@ -344,7 +345,18 @@ def load_bridges(conn: Connection, postings: pd.DataFrame, job_keys: dict, keys:
         ),
         location_rows,
     )
-    logger.info("load_bridges: %d job-skill, %d job-location", len(skill_rows), len(location_rows))
+    unused = conn.execute(
+        text("""
+            DELETE FROM warehouse.dim_skill d WHERE NOT EXISTS
+            (SELECT 1 FROM warehouse.bridge_job_skill b WHERE b.skill_key = d.skill_key)
+        """)
+    ).rowcount
+    logger.info(
+        "load_bridges: %d job-skill, %d job-location; %d unused skills removed",
+        len(skill_rows),
+        len(location_rows),
+        unused,
+    )
 
 
 def run_load() -> None:

@@ -207,3 +207,13 @@ def test_clean_salary_nulls_implausible_and_predicted():
     assert out["salary_min"].isna().tolist() == [True, True, True]
     assert out["salary_max"].tolist()[0] == 1200000.0
     assert out["salary_max"].isna().tolist() == [False, True, True]
+
+
+def test_noise_is_checked_after_alias_mapping():
+    import pandas as pd
+
+    from etl.transform import normalise_skills
+
+    df = pd.DataFrame({"skills_list": ["['ML', 'Senior Tag']"]})
+    out = normalise_skills(df, skill_map={"senior tag": "senior"}, noise={"senior"})
+    assert out["skills"].iloc[0] == ["ml"]

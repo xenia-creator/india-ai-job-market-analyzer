@@ -161,7 +161,7 @@ time series analysis,time series analysis,identity,10
 forecasting,forecasting,identity,10
 data migration,data migration,identity,10
 macros,macros,identity,10
-sas programming,sas programming,identity,10
+sas programming,sas,alias,10
 factory,factory,identity,10
 etl pipelines,etl pipelines,identity,10
 aws sagemaker,aws sagemaker,identity,9
@@ -199,7 +199,7 @@ career development,career development,identity,7
 salesforce,salesforce,identity,7
 product management,product management,identity,7
 query,query,identity,7
-datafactory,datafactory,identity,7
+datafactory,azure data factory,alias,7
 vba,vba,identity,7
 etl process,etl process,identity,7
 sas macros,sas macros,identity,7
@@ -275,8 +275,8 @@ operational excellence,operational excellence,identity,5
 continuous improvement,continuous improvement,identity,5
 scheduling,scheduling,identity,5
 scrum,scrum,identity,5
-ci cd pipeline,ci cd pipeline,identity,5
-ml algorithms,ml algorithms,identity,5
+ci cd pipeline,ci/cd,alias,5
+ml algorithms,machine learning algorithms,alias,5
 hiring,hiring,identity,5
 hdfs,hdfs,identity,5
 power query,power query,identity,5
@@ -346,7 +346,7 @@ excellent verbal and written communication skills,excellent verbal and written c
 written communication,written communication,identity,4
 aws lambda,aws lambda,identity,4
 process automation,process automation,identity,3
-ai/ml,ai/ml,identity,3
+ai/ml,aiml,alias,3
 publishing,publishing,identity,3
 medical insurance,medical insurance,identity,3
 customer support,customer support,identity,3
@@ -401,10 +401,10 @@ unix shell scripting,unix shell scripting,identity,3
 gitlab,gitlab,identity,3
 looker,looker,identity,3
 pdf,pdf,identity,3
-sql development,sql development,identity,3
+sql development,sql,alias,3
 aws iam,aws iam,identity,3
-elastic search,elastic search,identity,3
-adls,adls,identity,3
+elastic search,elasticsearch,alias,3
+adls,azure data lake,alias,3
 apache spark,apache spark,identity,3
 lstm,lstm,identity,3
 root cause analysis,root cause analysis,identity,3
@@ -425,7 +425,7 @@ business data analysis,business data analysis,identity,3
 data cleansing,data cleansing,identity,3
 bloomberg,bloomberg,identity,3
 solution design,solution design,identity,3
-advance sql,advance sql,identity,3
+advance sql,sql,alias,3
 dbt,dbt,identity,3
 cosmos,cosmos,identity,3
 flask,flask,identity,3
@@ -446,7 +446,7 @@ biotechnology,biotechnology,identity,3
 snowpipe,snowpipe,identity,3
 excellent communication in english,excellent communication in english,identity,3
 data life cycle management,data life cycle management,identity,3
-fullstack development,fullstack development,identity,3
+fullstack development,full stack development,alias,3
 fastapi,fastapi,identity,3
 streaming,streaming,identity,3
 arima,arima,identity,3

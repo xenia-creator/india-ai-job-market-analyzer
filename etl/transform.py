@@ -389,10 +389,10 @@ def normalise_skills(df: pd.DataFrame, skill_map=None, noise=None) -> pd.DataFra
         for skill in parse_list_literal(None if _is_missing(raw) else raw):
             skill = skill.strip().lower()
             before[skill] += 1
-            if skill in noise:
+            canonical = skill_map.get(skill, skill)
+            if skill in noise or canonical in noise:
                 noise_removed += 1
                 continue
-            canonical = skill_map.get(skill, skill)
             aliased += canonical != skill
             if canonical not in skills:
                 skills.append(canonical)

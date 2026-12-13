@@ -12,8 +12,10 @@
   staffing_agencies.csv (19 recruiters, dim_company.is_staffing_agency)
 - S3 Step 3: new transform step clean_salary; etl/load.py (`python -m etl.load`), re-runnable.
   Rows: fact 2,314 (seed 1,276 + Adzuna 1,038, matches clean counts), dim_company 1,213,
-  dim_skill 1,558, dim_location 44, dim_date 360, bridge_job_skill 12,924,
-  bridge_job_location 3,163. pytest 18 pass, ruff clean
+  dim_skill 1,487, dim_location 44, dim_date 360, bridge_job_skill 12,408,
+  bridge_job_location 3,163. Bridges rebuilt each load; unused skills removed
+- S3 Step 4: 64 noise terms + 10 aliases; category rules extended: 'other' 21% -> 7.7% of
+  job-skill links (787 of 1,487 skills, all rare). pytest 19 pass, ruff clean
 
 ## Next (session 4)
 - OLAP: cube SQL in warehouse/sql/ (roll up, drill down, slice, dice, pivot), always
@@ -22,9 +24,8 @@
 - FastAPI endpoints for cubes
 
 ## Open issues
-- 1,137 of 1,558 skills are category 'other' (21% of job-skill links); noise skills left
-  ("senior", "computer", "usage", "bricks") - clean before pattern mining
-- 85 postings have no skills; 831 Adzuna postings experience 'unknown'
+- Long tail of rare 'other' skills (veeva, snowpipe, ...) - fine for mining with min support
+- 87 postings have no skills; 831 Adzuna postings experience 'unknown'
 - 380 postings with location Unspecified (mostly Adzuna "India" only)
 - Adzuna dates skewed: most in 2026 Q4 (expired listings vanish)
 - Cross-source duplicates (same job on seed and Adzuna) not checked

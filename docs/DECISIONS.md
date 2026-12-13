@@ -56,3 +56,9 @@ One line each: date | decision | reason
 2026-12-13 | clean_salary: bounds outside 50k-2Cr INR/yr and predicted salaries set NULL | 0 / 1,440 / 3,000 are not yearly pay; all 1,200 raw Adzuna salaries are advertised (predicted = 0)
 2026-12-13 | load.py: dimensions and fact upserted on natural keys, stale facts deleted, bridges truncated and rebuilt, one transaction | re-runnable without duplicates
 2026-12-13 | dim_date spans oldest to newest posting, one row per day | complete calendar for roll-up
+2026-12-13 | Bridges truncated and rebuilt on every load | simpler than per-row diffing, same result at this size
+2026-12-13 | 64 more noise terms (job titles, fragments: senior, computer, bricks, data scientist, ...) and 10 aliases (datafactory -> azure data factory, ...) | minimum support would not remove frequent junk
+2026-12-13 | normalise_skills checks noise on raw and canonical name | an alias could map into a noise word
+2026-12-13 | Skill categories extended, new 'business and domain'; 'other' 21% -> 7.7% of job-skill links | target < 10% for readable category cubes
+2026-12-13 | load removes dim_skill rows no posting uses | newly marked noise must not stay in the dimension
+2026-12-13 | Map CSVs keep CRLF line endings when rewritten | avoids whole-file diffs

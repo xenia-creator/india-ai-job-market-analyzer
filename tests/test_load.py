@@ -13,7 +13,8 @@ def test_skill_category_rules():
     assert skill_category("large language models", rules) == "generative ai"
     assert skill_category("python", rules) == "programming language"
     assert skill_category("pyspark", rules) == "data engineering"
-    assert skill_category("healthcare", rules) == "other"
+    assert skill_category("healthcare", rules) == "business and domain"
+    assert skill_category("veeva", rules) == "other"
 
 
 def test_every_role_has_a_family():
