@@ -17,6 +17,7 @@ from backend.app.db.engine import get_engine
 from mining.apriori import apriori, association_rules
 from mining.clustering import (
     build_documents,
+    choose_k,
     describe_clusters,
     fit_clusters,
     select_k,
@@ -153,11 +154,11 @@ def mine_scope(conn: Connection, scope: str, transactions: list[set[str]]) -> No
 
 
 def cluster_roles(conn: Connection, postings: pd.DataFrame) -> None:
-    """TF-IDF + k-means; k with the best silhouette in K_VALUES; store clusters."""
+    """TF-IDF + k-means; k = silhouette peak with best ARI in K_VALUES; store clusters."""
     matrix, vectoriser = vectorise(build_documents(postings))
     scores = select_k(matrix, K_VALUES, postings["role"])
-    best = scores.loc[scores["silhouette"].idxmax()]
-    k = int(best["k"])
+    k = choose_k(scores)
+    best = scores[scores["k"] == k].iloc[0]
     start = time.perf_counter()
     model = fit_clusters(matrix, k)
     runtime_ms = (time.perf_counter() - start) * 1000

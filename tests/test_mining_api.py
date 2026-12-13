@@ -36,4 +36,6 @@ def test_clusters_report_chosen_k():
     assert len(body["clusters"]) == body["k"]
     chosen = [s for s in body["k_selection"] if s["is_chosen"]]
     assert chosen[0]["k"] == body["k"]
-    assert chosen[0]["silhouette"] == max(s["silhouette"] for s in body["k_selection"])
+    scores = {s["k"]: s["silhouette"] for s in body["k_selection"]}
+    k = body["k"]
+    assert scores[k] > scores[k - 1] and scores[k] > scores[k + 1]  # a local peak

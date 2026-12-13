@@ -15,8 +15,9 @@
   cubes, trends (exclude_agencies everywhere)
 - S4 mining: own Apriori = mlxtend apriori = fpgrowth at 3 support levels; rules overall and
   per role family (sup 0.02, conf 0.4, lift 1.5: 34 / 136 / 25 rules); k-means on TF-IDF,
-  k=12 (silhouette 0.065, ARI 0.23). Run: python -m mining.run. API /mining: validation,
-  itemsets, rules, clusters. pytest 63 pass
+  k=9 = silhouette peak with best ARI
+  (silhouette 0.057, ARI 0.36; 9 clusters incl. GenAI, NLP, Azure data eng). Run: python -m mining.run. API /mining: validation,
+  itemsets, rules (by lift, limit), clusters. pytest 65 pass
 
 ## Next (session 5)
 - Resume matching: extract skills in memory, compare with role skill profiles
@@ -27,7 +28,7 @@
   is_query_biased flag. 2025-Q4 / 2026-Q1 have < 30 postings
 - GenAI skill penetration: data science 0.6% -> 19.8%, ML 1.0% -> 31.0% (2024-Q3 -> 2026-Q4)
 - naukri_hf is 77% of facts, so 'ALL' rules lean towards data science
-- Silhouette has no peak (text data); k=12 is the top of the searched range
+- Silhouette rises with k on text data; peaks at k=5 and 9, k=9 picked by ARI
 - mlxtend fpgrowth slower than apriori here (pure-Python tree, short transactions)
 - Seed has no salary; ~1,000 postings without city; cross-source duplicates not checked
 - Postgres password appeared once in session 1 tool output; consider rotating

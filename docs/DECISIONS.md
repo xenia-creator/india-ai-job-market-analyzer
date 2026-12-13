@@ -104,3 +104,5 @@ One line each: date | decision | reason
 2026-12-13 | Mining thresholds: min_support 0.02, min_confidence 0.4, min_lift 1.5, same for ALL and per role family | 54 frequent skills overall, 50 in AI & ML; 34 / 136 / 25 rules
 2026-12-13 | Clustering: TF-IDF (words + bigrams, min_df 10, sublinear tf) of title + skills, k-means, k = best cosine silhouette in 4..12, ARI vs role labels stored | silhouette rises with k without a peak, so the range is fixed around our 8 roles
 2026-12-13 | Mining results in warehouse.mining_* tables (warehouse/sql/020, migration 0008), rebuilt by python -m mining.run | same rebuild pattern as bridges
+2026-12-13 | Approved: thresholds support 0.02, confidence 0.4, lift 1.5 for all scopes; /mining/rules sorted by lift with limit (top N) | user decision at step 3
+2026-12-13 | k = 9 chosen by rule "among local silhouette peaks in 4..12 (k = 5, 9), the one with the best ARI vs role labels" (silhouette 0.057, ARI 0.36); replaces best-silhouette k = 12 | user chose k = 9; the step 3 report wrongly called 9 the first peak (it is 5), so the rule states the real reason
