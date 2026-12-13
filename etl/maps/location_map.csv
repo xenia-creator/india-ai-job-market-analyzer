@@ -1,0 +1,107 @@
+raw_token,city,state,work_mode,occurrences
+hyderabad,Hyderabad,Telangana,unspecified,319
+pune,Pune,Maharashtra,unspecified,299
+bengaluru,Bengaluru,Karnataka,unspecified,282
+chennai,Chennai,Tamil Nadu,unspecified,244
+mumbai,Mumbai,Maharashtra,unspecified,107
+hybrid - hyderabad,Hyderabad,Telangana,hybrid,88
+noida,Noida,Uttar Pradesh,unspecified,83
+hybrid - pune,Pune,Maharashtra,hybrid,73
+bangalore,Bengaluru,Karnataka,unspecified,65
+gurugram,Gurugram,Haryana,unspecified,59
+new delhi,Delhi,Delhi,unspecified,58
+kolkata,Kolkata,West Bengal,unspecified,53
+mumbai (all areas),Mumbai,Maharashtra,unspecified,45
+gurgaon,Gurugram,Haryana,unspecified,45
+ahmedabad,Ahmedabad,Gujarat,unspecified,39
+delhi / ncr,Delhi,Delhi,unspecified,34
+navi mumbai,Navi Mumbai,Maharashtra,unspecified,20
+kochi,Kochi,Kerala,unspecified,16
+hybrid - noida,Noida,Uttar Pradesh,hybrid,15
+hybrid - chennai,Chennai,Tamil Nadu,hybrid,13
+hybrid - kolkata,Kolkata,West Bengal,hybrid,10
+coimbatore,Coimbatore,Tamil Nadu,unspecified,10
+hybrid - mumbai,Mumbai,Maharashtra,hybrid,8
+greater noida,Greater Noida,Uttar Pradesh,unspecified,7
+hybrid - bengaluru,Bengaluru,Karnataka,hybrid,6
+thane,Thane,Maharashtra,unspecified,6
+hybrid - gurugram,Gurugram,Haryana,hybrid,6
+mumbai suburban,Mumbai,Maharashtra,unspecified,6
+thiruvananthapuram,Thiruvananthapuram,Kerala,unspecified,5
+hybrid - mumbai (all areas),Mumbai,Maharashtra,hybrid,5
+hyderabad/secunderabad,Hyderabad,Telangana,unspecified,4
+remote,,,remote,4
+visakhapatnam,Visakhapatnam,Andhra Pradesh,unspecified,4
+bangalore rural,Bengaluru,Karnataka,unspecified,4
+aurangabad,Aurangabad,Maharashtra,unspecified,3
+bhubaneswar,Bhubaneswar,Odisha,unspecified,3
+hybrid - mumbai(vikhroli),Mumbai,Maharashtra,hybrid,3
+hybrid - indore,Indore,Madhya Pradesh,hybrid,2
+nagpur,Nagpur,Maharashtra,unspecified,2
+salem,Salem,Tamil Nadu,unspecified,2
+vellore,Vellore,Tamil Nadu,unspecified,2
+indore,Indore,Madhya Pradesh,unspecified,2
+pune(hinjewadi),Pune,Maharashtra,unspecified,2
+hybrid - ahmedabad,Ahmedabad,Gujarat,hybrid,2
+chennai(thoraipakkam),Chennai,Tamil Nadu,unspecified,2
+hybrid - kochi,Kochi,Kerala,hybrid,2
+hybrid - pune(kharadi),Pune,Maharashtra,hybrid,2
+mumbai(powai),Mumbai,Maharashtra,unspecified,2
+hyderabad(madhapur),Hyderabad,Telangana,unspecified,2
+hybrid - hyderabad(gachibowli),Hyderabad,Telangana,hybrid,2
+pune(kharadi),Pune,Maharashtra,unspecified,2
+vadodara,Vadodara,Gujarat,unspecified,2
+hybrid - greater noida,Greater Noida,Uttar Pradesh,hybrid,2
+gurgaon/gurugram,Gurugram,Haryana,unspecified,2
+hybrid - bangalore rural,Bengaluru,Karnataka,hybrid,2
+kharadi,Pune,Maharashtra,unspecified,1
+ahmedabad(navrangpura),Ahmedabad,Gujarat,unspecified,1
+hybrid - bhubaneswar,Bhubaneswar,Odisha,hybrid,1
+nashik,Nashik,Maharashtra,unspecified,1
+pune(mundhwa),Pune,Maharashtra,unspecified,1
+chennai(pallavaram),Chennai,Tamil Nadu,unspecified,1
+chennai(sriperumbudur ),Chennai,Tamil Nadu,unspecified,1
+ahmedabad(gota),Ahmedabad,Gujarat,unspecified,1
+thrissur,Thrissur,Kerala,unspecified,1
+kozhikode,Kozhikode,Kerala,unspecified,1
+bengaluru(bidadi),Bengaluru,Karnataka,unspecified,1
+india,,,unspecified,1
+delhi,Delhi,Delhi,unspecified,1
+noida(sector 6),Noida,Uttar Pradesh,unspecified,1
+hybrid - pune(kalyani nagar),Pune,Maharashtra,hybrid,1
+pune(hinjewadi phase 1),Pune,Maharashtra,unspecified,1
+hybrid - gandhinagar,Gandhinagar,Gujarat,hybrid,1
+mumbai (all areas)(matunga +15),Mumbai,Maharashtra,unspecified,1
+hybrid - mumbai(bandra kurla complex),Mumbai,Maharashtra,hybrid,1
+bengaluru(bangalore hyderabad road ),Bengaluru,Karnataka,unspecified,1
+chennai(egmore),Chennai,Tamil Nadu,unspecified,1
+chandigarh,Chandigarh,Chandigarh,unspecified,1
+pune(magarpatta +1),Pune,Maharashtra,unspecified,1
+pune(viman nagar),Pune,Maharashtra,unspecified,1
+hybrid - pune(kharadi +1),Pune,Maharashtra,hybrid,1
+hybrid - pune(kharadi +2),Pune,Maharashtra,hybrid,1
+pune(baner),Pune,Maharashtra,unspecified,1
+pune(pune nashik highway),Pune,Maharashtra,unspecified,1
+mumbai(andheri east),Mumbai,Maharashtra,unspecified,1
+hybrid - mumbai(andheri east),Mumbai,Maharashtra,hybrid,1
+hybrid - hyderabad(kondapur),Hyderabad,Telangana,hybrid,1
+bengaluru(electronics city phase 1),Bengaluru,Karnataka,unspecified,1
+gurugaon,Gurugram,Haryana,unspecified,1
+ghansoli,Navi Mumbai,Maharashtra,unspecified,1
+hyderabad(raidurgam),Hyderabad,Telangana,unspecified,1
+chennai(nungambakkam),Chennai,Tamil Nadu,unspecified,1
+"hybrid - chennai(sidco industrial estate, guindy)",Chennai,Tamil Nadu,hybrid,1
+hyderabad(kukatpally),Hyderabad,Telangana,unspecified,1
+hybrid - coimbatore,Coimbatore,Tamil Nadu,hybrid,1
+gurgaon/ gurugram,Gurugram,Haryana,unspecified,1
+ernakulam,Kochi,Kerala,unspecified,1
+hybrid - kolhapur,Kolhapur,Maharashtra,hybrid,1
+warangal,Warangal,Telangana,unspecified,1
+hyderabad(ida uppal),Hyderabad,Telangana,unspecified,1
+jaipur,Jaipur,Rajasthan,unspecified,1
+pune(hinjewadi phase 2),Pune,Maharashtra,unspecified,1
+hybrid - nashik,Nashik,Maharashtra,hybrid,1
+tirodi,Tirodi,Madhya Pradesh,unspecified,1
+mumbai(parel),Mumbai,Maharashtra,unspecified,1
+kandivali east,Mumbai,Maharashtra,unspecified,1
+singh agri estate,Mumbai,Maharashtra,unspecified,1

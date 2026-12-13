@@ -1,0 +1,1606 @@
+raw_skill,canonical_skill,method,occurrences
+python,python,identity,580
+ml,machine learning,alias,423
+sql,sql,identity,308
+nlp,natural language processing,alias,175
+data analysis,data analysis,identity,158
+pyspark,pyspark,identity,156
+artificial intelligence,artificial intelligence,identity,142
+data engineering,data engineering,identity,136
+computer vision,computer vision,identity,129
+dl,deep learning,alias,126
+aws,aws,identity,112
+data science,data science,identity,104
+gcp,gcp,identity,100
+scala,scala,identity,87
+etl,etl,identity,87
+data modeling,data modeling,identity,84
+c++,c++,identity,83
+tensorflow,tensorflow,identity,81
+hive,hive,identity,75
+snowflake,snowflake,identity,69
+microsoft azure,azure,alias,68
+power bi,power bi,identity,67
+data warehousing,data warehousing,identity,65
+machine,machine learning,alias,63
+analytics,data analysis,alias,62
+spark,spark,identity,62
+pytorch,pytorch,identity,59
+data management,data management,identity,57
+image processing,image processing,identity,54
+data analytics,data analysis,alias,54
+generative ai,generative ai,identity,53
+git,git,identity,53
+azure data factory,azure data factory,identity,52
+algorithms,algorithms,identity,51
+data quality,data quality,identity,50
+data bricks,databricks,alias,48
+airflow,airflow,identity,47
+data processing,data processing,identity,46
+azure databricks,azure databricks,identity,44
+agile,agile,identity,43
+hadoop,hadoop,identity,42
+neural networks,deep learning,alias,41
+kubernetes,kubernetes,identity,41
+azure,azure,identity,41
+java,java,identity,41
+big data,big data,identity,41
+data structures,data structures,identity,40
+tableau,tableau,identity,39
+continuous integration,ci/cd,alias,38
+github,git,alias,35
+version control,git,alias,34
+bigquery,bigquery,identity,34
+scikit-learn,scikit-learn,identity,34
+ci/cd,ci/cd,identity,32
+business intelligence,business intelligence,identity,32
+deployment,deployment,identity,31
+llm,large language models,alias,31
+linux,linux,identity,31
+opencv,opencv,identity,31
+backend,backend,identity,30
+data visualization,data visualization,identity,29
+oracle,oracle,identity,27
+javascript,javascript,identity,27
+project management,project management,identity,27
+debugging,debugging,identity,27
+performance tuning,performance tuning,identity,27
+ai,artificial intelligence,alias,25
+devops,devops,identity,25
+databricks,databricks,identity,25
+healthcare,healthcare,identity,23
+langchain,langchain,identity,23
+open source,open source,identity,22
+aiml,aiml,identity,22
+docker,docker,identity,22
+mlops,mlops,identity,21
+azure data lake,azure data lake,identity,21
+orchestration,orchestration,identity,20
+monitoring,monitoring,identity,20
+pandas,pandas,identity,20
+azure synapse,azure synapse,identity,20
+data analyst,data analyst,identity,20
+intelligence,intelligence,identity,19
+sas,sas,identity,19
+mysql,mysql,identity,18
+senior,senior,identity,18
+numpy,numpy,identity,18
+bi,bi,identity,18
+r,r,identity,18
+excel,excel,identity,17
+computer,computer,identity,17
+data mining,data mining,identity,17
+kafka,kafka,identity,17
+glue,glue,identity,17
+c,c,identity,16
+training,training,identity,16
+data scientist,data scientist,identity,16
+amazon redshift,amazon redshift,identity,16
+data pipeline,data pipeline,identity,16
+supply chain,supply chain,identity,15
+processing,processing,identity,15
+microsoft,microsoft,identity,15
+software development,software development,identity,15
+predictive modeling,predictive modeling,identity,15
+networking,networking,identity,15
+data engineer,data engineer,identity,15
+data lake,data lake,identity,15
+gen ai,generative ai,alias,14
+workflow,workflow,identity,14
+apache,apache,identity,14
+system design,system design,identity,14
+front end,front end,identity,14
+software engineering,software engineering,identity,14
+keras,keras,identity,14
+object detection,object detection,identity,14
+data collection,data collection,identity,14
+software testing,software testing,identity,14
+bricks,bricks,identity,14
+aws glue,aws glue,identity,14
+warehouse,warehouse,identity,14
+advanced excel,advanced excel,identity,14
+science,science,identity,13
+machine learning algorithms,machine learning algorithms,identity,13
+languages,languages,identity,13
+unix,unix,identity,13
+software engineer,software engineer,identity,13
+postgresql,postgresql,identity,13
+cloud platforms,cloud platforms,identity,13
+azure cloud,azure cloud,identity,13
+prototype,prototype,identity,13
+communication skills,communication skills,identity,13
+retrieval augmented generation,retrieval augmented generation,identity,13
+cd,cd,identity,13
+application development,application development,identity,13
+sap,sap,identity,13
+gcp cloud,gcp,alias,13
+informatica,informatica,identity,13
+cnn,cnn,identity,12
+vision,vision,identity,12
+sql queries,sql queries,identity,12
+schema,schema,identity,12
+plsql,plsql,identity,11
+analytical skills,analytical skills,identity,11
+s3,s3,identity,11
+cloud computing,cloud computing,identity,11
+jira,jira,identity,11
+agentic ai,agentic ai,identity,11
+model development,model development,identity,11
+data manipulation,data manipulation,identity,11
+architecture,architecture,identity,11
+advanced analytics,advanced analytics,identity,11
+presentation skills,presentation skills,identity,11
+nosql,nosql,identity,11
+data governance,data governance,identity,11
+software design,software design,identity,10
+usage,usage,identity,10
+data security,data security,identity,10
+cloud services,cloud services,identity,10
+modeling,modeling,identity,10
+time series analysis,time series analysis,identity,10
+forecasting,forecasting,identity,10
+data migration,data migration,identity,10
+macros,macros,identity,10
+sas programming,sas programming,identity,10
+factory,factory,identity,10
+etl pipelines,etl pipelines,identity,10
+aws sagemaker,aws sagemaker,identity,9
+rest,rest,identity,9
+html,html,identity,9
+compliance,compliance,identity,9
+rag,rag,identity,9
+cuda,cuda,identity,9
+jenkins,jenkins,identity,9
+sdlc,sdlc,identity,9
+big data technologies,big data technologies,identity,9
+database design,database design,identity,9
+data flow,data flow,identity,9
+business analytics,business analytics,identity,9
+adf,adf,identity,9
+data architecture,data architecture,identity,9
+rdbms,rdbms,identity,9
+transformers,transformers,identity,8
+microservices,microservices,identity,8
+automotive,automotive,identity,8
+distribution system,distribution system,identity,8
+ssis,ssis,identity,8
+data validation,data validation,identity,8
+elt,elt,identity,8
+dashboards,dashboards,identity,8
+langgraph,langgraph,identity,7
+llms,large language models,alias,7
+programming languages,programming languages,identity,7
+algorithm development,algorithm development,identity,7
+pharma,pharma,identity,7
+packaging,packaging,identity,7
+predictive,predictive,identity,7
+large language model,large language model,identity,7
+career development,career development,identity,7
+salesforce,salesforce,identity,7
+product management,product management,identity,7
+query,query,identity,7
+datafactory,datafactory,identity,7
+vba,vba,identity,7
+etl process,etl process,identity,7
+sas macros,sas macros,identity,7
+pipeline,pipeline,identity,7
+synapse,synapse,identity,7
+data integration,data integration,identity,7
+information technology,information technology,identity,7
+dataproc,dataproc,identity,7
+cloudera,cloudera,identity,7
+azure devops,azure devops,identity,7
+gen,gen,identity,6
+sharepoint,sharepoint,identity,6
+json,json,identity,6
+unit testing,unit testing,identity,6
+wellness,wellness,identity,6
+apis,apis,identity,6
+api,api,identity,6
+matlab,matlab,identity,6
+electrical engineering,electrical engineering,identity,6
+teradata,teradata,identity,6
+hypothesis testing,hypothesis testing,identity,6
+huggingface,huggingface,identity,6
+manager quality assurance,manager quality assurance,identity,6
+cloud platform,cloud platforms,fuzzy_96,6
+eda,eda,identity,6
+interpersonal skills,interpersonal skills,identity,6
+stakeholder management,stakeholder management,identity,6
+adobe acrobat,adobe acrobat,identity,6
+windows,windows,identity,6
+css,css,identity,6
+mis,mis,identity,6
+flow,flow,identity,6
+azure data engineer,azure data engineer,identity,6
+statistical programming,statistical programming,identity,6
+data transformation,data transformation,identity,6
+customer service,customer service,identity,6
+risk management,risk management,identity,6
+pubsub,pubsub,identity,6
+dbms,dbms,identity,6
+predictive analytics,predictive analytics,identity,6
+geometry,geometry,identity,5
+chatbot,chatbot,identity,5
+genai,generative ai,alias,5
+prompt engineering,prompt engineering,identity,5
+performance management,performance management,identity,5
+confluence,confluence,identity,5
+it services,it services,identity,5
+information retrieval,information retrieval,identity,5
+production,production,identity,5
+ai solutions,ai solutions,identity,5
+financial services,financial services,identity,5
+health insurance,health insurance,identity,5
+sr,sr,identity,5
+product engineering,product engineering,identity,5
+c#,c#,identity,5
+rtsp,rtsp,identity,5
+pattern recognition,pattern recognition,identity,5
+deep learning frameworks,deep learning frameworks,identity,5
+segmentation,segmentation,identity,5
+performance optimization,performance optimization,identity,5
+simulation,simulation,identity,5
+marketing analytics,marketing analytics,identity,5
+bfsi,bfsi,identity,5
+mongodb,mongodb,identity,5
+business analysis,business analysis,identity,5
+scalability,scalability,identity,5
+http,http,identity,5
+crm,crm,identity,5
+database,database,identity,5
+feature engineering,feature engineering,identity,5
+social media,social media,identity,5
+operational excellence,operational excellence,identity,5
+continuous improvement,continuous improvement,identity,5
+scheduling,scheduling,identity,5
+scrum,scrum,identity,5
+ci cd pipeline,ci cd pipeline,identity,5
+ml algorithms,ml algorithms,identity,5
+hiring,hiring,identity,5
+hdfs,hdfs,identity,5
+power query,power query,identity,5
+team handling,team handling,identity,5
+aws cloud,aws cloud,identity,5
+data extraction,data extraction,identity,5
+oracle adf,oracle adf,identity,5
+pharmaceutical,pharmaceutical,identity,5
+research and development,research and development,identity,5
+data integrity,data integrity,identity,5
+google cloud platforms,google cloud platforms,identity,5
+solution architecture,solution architecture,identity,5
+data ingestion,data ingestion,identity,5
+olap,olap,identity,5
+snowflake sql,snowflake sql,identity,5
+sql azure,sql azure,identity,5
+asset management,asset management,identity,5
+azure machine learning,azure machine learning,identity,5
+sql server,sql server,identity,5
+cassandra,cassandra,identity,5
+transcription,transcription,identity,4
+hugging face,huggingface,fuzzy_95,4
+administration,administration,identity,4
+manual testing,manual testing,identity,4
+software architecture,software architecture,identity,4
+openai,openai,identity,4
+basic,basic,identity,4
+infrastructure,infrastructure,identity,4
+mlflow,mlflow,identity,4
+program,program,identity,4
+information management,information management,identity,4
+metadata,metadata,identity,4
+hardware,hardware,identity,4
+system architecture,system architecture,identity,4
+video processing,video processing,identity,4
+data pipelines,data pipeline,fuzzy_96,4
+logistic regression,logistic regression,identity,4
+data preprocessing,data preprocessing,identity,4
+retail analytics,retail analytics,identity,4
+system integration,system integration,identity,4
+sdk,sdk,identity,4
+internship,internship,identity,4
+demand forecasting,demand forecasting,identity,4
+medical imaging,medical imaging,identity,4
+fabric,fabric,identity,4
+regression,regression,identity,4
+use cases,use cases,identity,4
+adb,adb,identity,4
+ml pipelines,ml pipelines,identity,4
+tools,tools,identity,4
+shell scripting,shell scripting,identity,4
+generation,generation,identity,4
+clinical data management,clinical data management,identity,4
+saas,saas,identity,4
+terraform,terraform,identity,4
+azure data warehouse,azure data warehouse,identity,4
+vertex ai,vertex ai,identity,4
+inform,inform,identity,4
+adam,adam,identity,4
+technical leadership,technical leadership,identity,4
+cloud storage,cloud storage,identity,4
+t-sql,t-sql,identity,4
+stored procedures,stored procedures,identity,4
+data services,data services,identity,4
+statistical modeling,statistical modeling,identity,4
+excellent verbal and written communication skills,excellent verbal and written communication skills,identity,4
+written communication,written communication,identity,4
+aws lambda,aws lambda,identity,4
+process automation,process automation,identity,3
+ai/ml,ai/ml,identity,3
+publishing,publishing,identity,3
+medical insurance,medical insurance,identity,3
+customer support,customer support,identity,3
+technology solutions,technology solutions,identity,3
+statistical analysis,statistical analysis,identity,3
+ux,ux,identity,3
+xml,xml,identity,3
+communication and interpersonal skills,communication and interpersonal skills,identity,3
+finance,finance,identity,3
+equity,equity,identity,3
+agile scrum,agile scrum,identity,3
+side,side,identity,3
+data privacy,data privacy,identity,3
+yolo,yolo,identity,3
+robotics,robotics,identity,3
+data modelling,data modeling,fuzzy_96,3
+embedded systems,embedded systems,identity,3
+opengl,opengl,identity,3
+gaming,gaming,identity,3
+risk analytics,risk analytics,identity,3
+django,django,identity,3
+business solutions,business solutions,identity,3
+qc,qc,identity,3
+manager quality control,manager quality control,identity,3
+training and development,training and development,identity,3
+api integration,api integration,identity,3
+gps,gps,identity,3
+system software,system software,identity,3
+scale,scale,identity,3
+php,php,identity,3
+microsoft flow,microsoft flow,identity,3
+asr,asr,identity,3
+oops,oops,identity,3
+ai engineer,ai engineer,identity,3
+talent acquisition,talent acquisition,identity,3
+query optimization,query optimization,identity,3
+api gateway,api gateway,identity,3
+hibernate,hibernate,identity,3
+redis,redis,identity,3
+performance testing,performance testing,identity,3
+project planning,project planning,identity,3
+senior analyst,senior analyst,identity,3
+operating systems,operating systems,identity,3
+agile development,agile development,identity,3
+software development life cycle,software development life cycle,identity,3
+react.js,react.js,identity,3
+splunk,splunk,identity,3
+web services,web services,identity,3
+openshift,openshift,identity,3
+sub,sub,identity,3
+unix shell scripting,unix shell scripting,identity,3
+gitlab,gitlab,identity,3
+looker,looker,identity,3
+pdf,pdf,identity,3
+sql development,sql development,identity,3
+aws iam,aws iam,identity,3
+elastic search,elastic search,identity,3
+adls,adls,identity,3
+apache spark,apache spark,identity,3
+lstm,lstm,identity,3
+root cause analysis,root cause analysis,identity,3
+generative artificial intelligence,generative artificial intelligence,identity,3
+governance,governance,identity,3
+investment banking,investment banking,identity,3
+ms office suite,ms office suite,identity,3
+procurement,procurement,identity,3
+business strategy,business strategy,identity,3
+life sciences,life sciences,identity,3
+storage,storage,identity,3
+solid orals,solid orals,identity,3
+formulation development,formulation development,identity,3
+diversity and inclusion,diversity and inclusion,identity,3
+google,google,identity,3
+database maintenance,database maintenance,identity,3
+business data analysis,business data analysis,identity,3
+data cleansing,data cleansing,identity,3
+bloomberg,bloomberg,identity,3
+solution design,solution design,identity,3
+advance sql,advance sql,identity,3
+dbt,dbt,identity,3
+cosmos,cosmos,identity,3
+flask,flask,identity,3
+cicd,ci/cd,alias,3
+big data engineer,big data engineer,identity,3
+oracle sql,oracle sql,identity,3
+pharmaceutics,pharmaceutics,identity,3
+clinical research,clinical research,identity,3
+ab initio,ab initio,identity,3
+lamda,lamda,identity,3
+design principles,design principles,identity,3
+perl,perl,identity,3
+redshift aws,redshift aws,identity,3
+dashboarding,dashboarding,identity,3
+cloud technologies,cloud technologies,identity,3
+cloud architecture,cloud architecture,identity,3
+biotechnology,biotechnology,identity,3
+snowpipe,snowpipe,identity,3
+excellent communication in english,excellent communication in english,identity,3
+data life cycle management,data life cycle management,identity,3
+fullstack development,fullstack development,identity,3
+fastapi,fastapi,identity,3
+streaming,streaming,identity,3
+arima,arima,identity,3
+azure openai,azure openai,identity,2
+rest api,rest api,identity,2
+ml flow,ml flow,identity,2
+billing,billing,identity,2
+bitbucket,bitbucket,identity,2
+design development,design development,identity,2
+vector databases,vector databases,identity,2
+skill development,skill development,identity,2
+aks,aks,identity,2
+emerging technologies,emerging technologies,identity,2
+containerization,containerization,identity,2
+kubeflow,kubeflow,identity,2
+python coding,python coding,identity,2
+code review,code review,identity,2
+apache pig,apache pig,identity,2
+lambda,lambda,identity,2
+lead software,lead software,identity,2
+fine tuning,fine tuning,identity,2
+image recognition,image recognition,identity,2
+3d,3d,identity,2
+cv,computer vision,alias,2
+automation systems,automation systems,identity,2
+sensors,sensors,identity,2
+configuration management,configuration management,identity,2
+model monitoring,model monitoring,identity,2
+merchandising,merchandising,identity,2
+video analytics,video analytics,identity,2
+test cases,test cases,identity,2
+android,android,identity,2
+media,media,identity,2
+telematics,telematics,identity,2
+gis,gis,identity,2
+vector database,vector database,identity,2
+fast api,fast api,identity,2
+analytics cloud,analytics cloud,identity,2
+german,german,identity,2
+large,large,identity,2
+multithreading,multithreading,identity,2
+hp data protector,hp data protector,identity,2
+product innovation,product innovation,identity,2
+text mining,text mining,identity,2
+gpu programming,gpu programming,identity,2
+ai algorithms,ai algorithms,identity,2
+edge,edge,identity,2
+fpga,fpga,identity,2
+process control,process control,identity,2
+soc,soc,identity,2
+digital media,digital media,identity,2
+core,core,identity,2
+iac tools,iac tools,identity,2
+ansible,ansible,identity,2
+dms,dms,identity,2
+remediation,remediation,identity,2
+project delivery,project delivery,identity,2
+sql database,sql database,identity,2
+scripting,scripting,identity,2
+iot,iot,identity,2
+enterprise applications,enterprise applications,identity,2
+ml engineer,ml engineer,identity,2
+sqlite,sqlite,identity,2
+technical,technical,identity,2
+react,react,identity,2
+vpc,vpc,identity,2
+e-commerce,e-commerce,identity,2
+rds,rds,identity,2
+iam,iam,identity,2
+engineering services,engineering services,identity,2
+time series,time series,identity,2
+time,time,identity,2
+application developer,application developer,identity,2
+medical,medical,identity,2
+information security,information security,identity,2
+testing tools,testing tools,identity,2
+regulatory compliance,regulatory compliance,identity,2
+healthcare analytics,healthcare analytics,identity,2
+restful,restful,identity,2
+full stack,full stack,identity,2
+job scheduling,job scheduling,identity,2
+autosys,autosys,identity,2
+pega,pega,identity,2
+tomcat,tomcat,identity,2
+aerospace,aerospace,identity,2
+code quality,code quality,identity,2
+web technologies,web technologies,identity,2
+technical writing,technical writing,identity,2
+sas sql,sas sql,identity,2
+tdd,tdd,identity,2
+functional testing,functional testing,identity,2
+maven,maven,identity,2
+application support,application support,identity,2
+spring,spring,identity,2
+endpoint security,endpoint security,identity,2
+mining,mining,identity,2
+powershell,powershell,identity,2
+automation tools,automation tools,identity,2
+software solutions,software solutions,identity,2
+engineering projects,engineering projects,identity,2
+talend,talend,identity,2
+datastage,datastage,identity,2
+contracts,contracts,identity,2
+api design and development,api design and development,identity,2
+business operations,business operations,identity,2
+msp,msp,identity,2
+verbal communication,verbal communication,identity,2
+data conversion,data conversion,identity,2
+design documents,design documents,identity,2
+erp,erp,identity,2
+architecting,architecting,identity,2
+bpo,bpo,identity,2
+staffing,staffing,identity,2
+focus,focus,identity,2
+al,al,identity,2
+or-tools,or-tools,identity,2
+pyomo,pyomo,identity,2
+business rules,business rules,identity,2
+qlikview,qlikview,identity,2
+clinical operations,clinical operations,identity,2
+veeva,veeva,identity,2
+sales operations,sales operations,identity,2
+apache airflow,apache airflow,identity,2
+big query,bigquery,fuzzy_94,2
+sdtm,sdtm,identity,2
+clinical programming,clinical programming,identity,2
+data platform,data platform,identity,2
+kpi,kpi,identity,2
+data controls,data controls,identity,2
+snowflake data engineer,snowflake data engineer,identity,2
+dwh,dwh,identity,2
+aws emr,aws emr,identity,2
+architect,architect,identity,2
+sagemaker,sagemaker,identity,2
+cloudwatch,cloudwatch,identity,2
+python development,python development,identity,2
+market research,market research,identity,2
+public speaking,public speaking,identity,2
+osd,osd,identity,2
+usfda,usfda,identity,2
+qbd,qbd,identity,2
+visualization,visualization,identity,2
+charts,charts,identity,2
+gcp bigquery,gcp bigquery,identity,2
+synapse analytics,synapse analytics,identity,2
+change management,change management,identity,2
+powerpoint,powerpoint,identity,2
+client interaction,client interaction,identity,2
+model deployment,model deployment,identity,2
+data mapping,data mapping,identity,2
+star schema,star schema,identity,2
+er model,er model,identity,2
+azure ai,azure ai,identity,2
+adobe analytics,adobe analytics,identity,2
+azure analysis services,azure analysis services,identity,2
+azure sql dw,azure sql dw,identity,2
+investment management,investment management,identity,2
+control system,control system,identity,2
+ifs,ifs,identity,2
+building,building,identity,2
+classification,classification,identity,2
+test,test,identity,2
+transformation,transformation,identity,2
+conditional formatting,conditional formatting,identity,2
+formulas,formulas,identity,2
+framework,framework,identity,2
+vlookup,vlookup,identity,2
+calculus,calculus,identity,2
+data interpretation,data interpretation,identity,2
+presales,presales,identity,2
+claims,claims,identity,2
+oozie,oozie,identity,2
+public cloud,public cloud,identity,2
+end-to-end cv/ml pipelines,end-to-end cv/ml pipelines,identity,2
+nvidia edge platforms,nvidia edge platforms,identity,2
+python framework,python framework,identity,2
+generative ai models,generative ai models,identity,2
+pan,pan,identity,2
+assurance,assurance,identity,2
+microstrategy,microstrategy,identity,2
+production support,production support,identity,2
+bert,bert,identity,2
+database administration,database administration,identity,2
+data build tool,data build tool,identity,2
+build automation,build automation,identity,2
+impala,impala,identity,2
+learning agility & adaptability,learning agility & adaptability,identity,2
+bi testing,bi testing,identity,2
+gen2,gen2,identity,2
+blob storage,blob storage,identity,2
+ai techniques,ai techniques,identity,2
+payments,payments,identity,2
+pivot table,pivot table,identity,2
+gcp data engineer,gcp data engineer,identity,2
+cicd pipeline,ci cd pipeline,fuzzy_96,2
+onpremise,onpremise,identity,2
+data engineering manager,data engineering manager,identity,2
+hql,hql,identity,2
+ecs,ecs,identity,2
+toxicology,toxicology,identity,2
+chemistry,chemistry,identity,2
+drug discovery,drug discovery,identity,2
+organic chemistry,organic chemistry,identity,2
+molecular biology,molecular biology,identity,2
+crewai,crewai,identity,2
+ms word,ms word,identity,2
+bigdata frameworks,bigdata frameworks,identity,2
+google data studio,google data studio,identity,2
+qlik,qlik,identity,2
+reporting,reporting,identity,2
+maintenance,maintenance,identity,2
+data factory,datafactory,fuzzy_95,2
+ci,ci,identity,2
+lambda expressions,lambda expressions,identity,2
+athena,athena,identity,2
+mob,mob,identity,2
+sales,sales,identity,2
+ssrs,ssrs,identity,2
+snowsql,snowsql,identity,2
+databricks engineer,databricks engineer,identity,2
+operational risk,operational risk,identity,2
+fixed income,fixed income,identity,2
+ml ops,ml ops,identity,2
+beam,beam,identity,2
+spark streaming,spark streaming,identity,2
+microbiology,microbiology,identity,2
+pharmacology,pharmacology,identity,2
+individual contributor,individual contributor,identity,2
+credit risk,credit risk,identity,2
+matplotlib,matplotlib,identity,2
+agile methodologies,agile methodologies,identity,2
+web frameworks,web frameworks,identity,2
+automation testing,automation testing,identity,2
+container,container,identity,2
+emr,emr,identity,2
+embeddings,embeddings,identity,1
+ml models,ml models,identity,1
+project execution,project execution,identity,1
+prompt engineer,prompt engineer,identity,1
+ai interaction,ai interaction,identity,1
+open ai,open ai,identity,1
+aws bedrock,aws bedrock,identity,1
+llama,llama,identity,1
+anthropic,anthropic,identity,1
+falcon,falcon,identity,1
+production handling,production handling,identity,1
+j2ee,j2ee,identity,1
+back office,back office,identity,1
+jira / azure devops,jira / azure devops,identity,1
+integration & system testing,integration & system testing,identity,1
+sql & database validation,sql & database validation,identity,1
+test case design & test planning,test case design & test planning,identity,1
+cross-browser & cross-device testing,cross-browser & cross-device testing,identity,1
+functional & regression testing,functional & regression testing,identity,1
+nlp modeling,nlp modeling,identity,1
+econometrics,econometrics,identity,1
+domain knowledge,domain knowledge,identity,1
+financial data analysis,financial data analysis,identity,1
+batch llm,batch llm,identity,1
+ai architecture,ai architecture,identity,1
+genai engineer,genai engineer,identity,1
+semantic kernel,semantic kernel,identity,1
+vector search,vector search,identity,1
+oop,oop,identity,1
+api usage,api usage,identity,1
+generative ai & nlp basics,generative ai & nlp basics,identity,1
+quantitative research,quantitative research,identity,1
+investment research,investment research,identity,1
+investment strategies,investment strategies,identity,1
+innovation,innovation,identity,1
+insights,insights,identity,1
+gpt,gpt,identity,1
+ec2,ec2,identity,1
+mxnet,mxnet,identity,1
+spacy,spacy,identity,1
+medical affairs,medical affairs,identity,1
+pharmacovigilance,pharmacovigilance,identity,1
+time management,time management,identity,1
+hr,hr,identity,1
+speech recognition,speech recognition,identity,1
+corporate training,corporate training,identity,1
+corporate,corporate,identity,1
+trainnig,trainnig,identity,1
+fresher,fresher,identity,1
+intern,intern,identity,1
+annotation,annotation,identity,1
+dlib,dlib,identity,1
+business process,business process,identity,1
+principal,principal,identity,1
+san,san,identity,1
+network optimization,network optimization,identity,1
+cortex,cortex,identity,1
+failure analysis,failure analysis,identity,1
+cvs,cvs,identity,1
+c plus plus,c plus plus,identity,1
+onnx,onnx,identity,1
+iec,iec,identity,1
+retail,retail,identity,1
+ml algorithms & frameworks,ml algorithms & frameworks,identity,1
+automated testing,automated testing,identity,1
+concept development,concept development,identity,1
+signal processing,signal processing,identity,1
+sprint,sprint,identity,1
+business development,business development,identity,1
+qaqc,qaqc,identity,1
+conceptualization,conceptualization,identity,1
+usb,usb,identity,1
+vat,vat,identity,1
+nda,nda,identity,1
+outsourcing,outsourcing,identity,1
+deep learning models,deep learning models,identity,1
+image analysis,image analysis,identity,1
+ocr,ocr,identity,1
+cnns,cnns,identity,1
+documentation & colloboration,documentation & colloboration,identity,1
+model development & testing,model development & testing,identity,1
+cv pipeline implementation,cv pipeline implementation,identity,1
+hardware & deployment support,hardware & deployment support,identity,1
+testing & quality assurance,testing & quality assurance,identity,1
+dynamics,dynamics,identity,1
+microprocessors,microprocessors,identity,1
+cam,cam,identity,1
+electronics,electronics,identity,1
+electricals,electricals,identity,1
+webrtc,webrtc,identity,1
+network analysis,network analysis,identity,1
+fraud detection,fraud detection,identity,1
+genrative ai,generative ai,fuzzy_96,1
+retail banking,retail banking,identity,1
+nvidia,nvidia,identity,1
+model optimization,model optimization,identity,1
+ms fabric,ms fabric,identity,1
+roboti arm,roboti arm,identity,1
+ros2,ros2,identity,1
+moveit,moveit,identity,1
+anpr,anpr,identity,1
+deploying models,deploying models,identity,1
+continuous development,continuous development,identity,1
+engineer trainee,engineer trainee,identity,1
+vision system,vision system,identity,1
+industrial safety,industrial safety,identity,1
+qms,qms,identity,1
+subject matter expert,subject matter expert,identity,1
+rfp,rfp,identity,1
+biometrics,biometrics,identity,1
+parallel processing,parallel processing,identity,1
+optimization,optimization,identity,1
+ml deployment,ml deployment,identity,1
+quality inspection,quality inspection,identity,1
+mistral,mistral,identity,1
+communication protocols,communication protocols,identity,1
+freight,freight,identity,1
+logistics,logistics,identity,1
+semantic,semantic,identity,1
+c/c++,c/c++,identity,1
+manufacturing analytics,manufacturing analytics,identity,1
+cloud infrastructure,cloud infrastructure,identity,1
+infotainment,infotainment,identity,1
+computer graphics,computer graphics,identity,1
+strong analytical skills,strong analytical skills,identity,1
+software design and development,software design and development,identity,1
+user interface designing,user interface designing,identity,1
+technical lead,technical lead,identity,1
+mathematical modeling,mathematical modeling,identity,1
+data sourcing,data sourcing,identity,1
+sourcing,sourcing,identity,1
+sez,sez,identity,1
+devops ci cd,devops ci cd,identity,1
+devops/cicd,devops/cicd,identity,1
+javas,javas,identity,1
+architectural design,architectural design,identity,1
+test planning,test planning,identity,1
+resource allocation,resource allocation,identity,1
+user experience,user experience,identity,1
+web development frameworks,web development frameworks,identity,1
+web components,web components,identity,1
+development environments,development environments,identity,1
+consumer finance,consumer finance,identity,1
+software quality,software quality,identity,1
+banking,banking,identity,1
+stlc,stlc,identity,1
+payroll machine learning,payroll machine learning,identity,1
+azure ml,azure ml,identity,1
+selenium,selenium,identity,1
+bugzilla,bugzilla,identity,1
+spring boot,spring boot,identity,1
+boot,boot,identity,1
+gui development,gui development,identity,1
+hardware engineering,hardware engineering,identity,1
+vb,vb,identity,1
+circuit breakers,circuit breakers,identity,1
+production engineering,production engineering,identity,1
+high performance computing,high performance computing,identity,1
+ai ml,ai ml,identity,1
+ml architect,ml architect,identity,1
+ci/cd tools,ci/cd tools,identity,1
+ml lifecycle tools,ml lifecycle tools,identity,1
+gpu optimization and distributed training frameworks,gpu optimization and distributed training frameworks,identity,1
+helm,helm,identity,1
+data annotation,data annotation,identity,1
+mechanical engineering,mechanical engineering,identity,1
+deployment tools,deployment tools,identity,1
+embedded c++,embedded c++,identity,1
+embedded development,embedded development,identity,1
+system,system,identity,1
+deep,deep,identity,1
+illustrator,illustrator,identity,1
+animation,animation,identity,1
+network architecture,network architecture,identity,1
+telecommunication,telecommunication,identity,1
+developing,developing,identity,1
+ooad,ooad,identity,1
+management consulting,management consulting,identity,1
+visualization tools,visualization tools,identity,1
+application,application,identity,1
+prototyping,prototyping,identity,1
+machine learning operations,machine learning operations,identity,1
+rtos,rtos,identity,1
+iso,iso,identity,1
+security services,security services,identity,1
+saml,saml,identity,1
+salesforce lightning,salesforce lightning,identity,1
+apex,apex,identity,1
+b2b,b2b,identity,1
+api testing,api testing,identity,1
+manual,manual,identity,1
+dicom,dicom,identity,1
+hipaa,hipaa,identity,1
+load balancing,load balancing,identity,1
+software programming,software programming,identity,1
+mobile testing,mobile testing,identity,1
+autocad,autocad,identity,1
+ansys,ansys,identity,1
+solidworks,solidworks,identity,1
+solid works,solid works,identity,1
+batch monitoring,batch monitoring,identity,1
+pega developer,pega developer,identity,1
+pega development,pega development,identity,1
+engineer ii,engineer ii,identity,1
+liferay,liferay,identity,1
+liferay dxp,liferay dxp,identity,1
+lead generation,lead generation,identity,1
+sales support,sales support,identity,1
+it product,it product,identity,1
+csm,csm,identity,1
+product demonstrated,product demonstrated,identity,1
+it products,it products,identity,1
+uml,uml,identity,1
+model distillation,model distillation,identity,1
+zero-shot,zero-shot,identity,1
+vision language model,vision language model,identity,1
+r programming,r programming,identity,1
+fcc,fcc,identity,1
+boiler,boiler,identity,1
+content analysis,content analysis,identity,1
+eclipse,eclipse,identity,1
+verilog,verilog,identity,1
+aviation,aviation,identity,1
+object oriented design,object oriented design,identity,1
+application software,application software,identity,1
+unsupervised learning,unsupervised learning,identity,1
+supervised learning,supervised learning,identity,1
+mlo,mlo,identity,1
+business processes,business processes,identity,1
+react native,react native,identity,1
+android development,android development,identity,1
+software qa,software qa,identity,1
+systems design,system design,fuzzy_96,1
+project development,project development,identity,1
+credit cards,credit cards,identity,1
+sap analytics cloud,sap analytics cloud,identity,1
+sap hana,sap hana,identity,1
+s4 hana finance,s4 hana finance,identity,1
+cloud finance,cloud finance,identity,1
+storage solutions,storage solutions,identity,1
+jquery,jquery,identity,1
+virtualization,virtualization,identity,1
+service cloud,service cloud,identity,1
+cs,cs,identity,1
+jest,jest,identity,1
+e-learning,e-learning,identity,1
+peoplecode,peoplecode,identity,1
+peoplesoft,peoplesoft,identity,1
+jsp,jsp,identity,1
+jdbc,jdbc,identity,1
+core spring,core spring,identity,1
+head hunting,head hunting,identity,1
+screening,screening,identity,1
+hrsd,hrsd,identity,1
+geological data analytics,geological data analytics,identity,1
+geology,geology,identity,1
+ruby,ruby,identity,1
+iac,iac,identity,1
+programming principles,programming principles,identity,1
+front end technologies,front end technologies,identity,1
+continuous deployment,continuous deployment,identity,1
+medical data analyst,medical data analyst,identity,1
+medicos,medicos,identity,1
+clinical data,clinical data,identity,1
+international clients,international clients,identity,1
+client,client,identity,1
+international,international,identity,1
+machine learning engineer,machine learning engineer,identity,1
+azure kubernetes services,azure kubernetes services,identity,1
+data warehousing concepts,data warehousing concepts,identity,1
+google cloud services,google cloud services,identity,1
+groovy scripting,groovy scripting,identity,1
+databases,database,fuzzy_94,1
+app engine,app engine,identity,1
+domo,domo,identity,1
+open telemetry,open telemetry,identity,1
+otlp,otlp,identity,1
+cloud native,cloud native,identity,1
+elasticsearch,elasticsearch,identity,1
+ciena,ciena,identity,1
+security agent,security agent,identity,1
+product marketing,product marketing,identity,1
+sap crm,sap crm,identity,1
+business modeling,business modeling,identity,1
+genai workflows.,genai workflows.,identity,1
+langfuse,langfuse,identity,1
+workflow analysis,workflow analysis,identity,1
+ebs,ebs,identity,1
+recruitment,recruitment,identity,1
+nextjs,nextjs,identity,1
+searching,searching,identity,1
+azure data,azure data,identity,1
+data workflows,data workflows,identity,1
+powerbi,power bi,alias,1
+azure adf,azure adf,identity,1
+azure active directory,azure active directory,identity,1
+security compliance,security compliance,identity,1
+security,security,identity,1
+compute engine,compute engine,identity,1
+data fusion,data fusion,identity,1
+process improvement,process improvement,identity,1
+migration,migration,identity,1
+wholesale,wholesale,identity,1
+and validate data from various internal and external sources,and validate data from various internal and external sources,identity,1
+inventory levels,inventory levels,identity,1
+supply chain software,supply chain software,identity,1
+clean,clean,identity,1
+or looker to monitor kpis such as sales performance,or looker to monitor kpis such as sales performance,identity,1
+visionai,visionai,identity,1
+cloud functions,cloud functions,identity,1
+software services,software services,identity,1
+dimensional modeling,dimensional modeling,identity,1
+optimization techniques,optimization techniques,identity,1
+master data,master data,identity,1
+configuration,configuration,identity,1
+business insights,business insights,identity,1
+business acumen,business acumen,identity,1
+l1,l1,identity,1
+medidata rave,medidata rave,identity,1
+regression analysis,regression analysis,identity,1
+lms,lms,identity,1
+pentaho,pentaho,identity,1
+batch,batch,identity,1
+mssql,sql server,alias,1
+clinical sas programming,clinical sas programming,identity,1
+sas graph,sas graph,identity,1
+object oriented programming,object oriented programming,identity,1
+mlops engineer,mlops engineer,identity,1
+lambda aws,lambda aws,identity,1
+ai use cases,ai use cases,identity,1
+agentic,agentic,identity,1
+customer loyalty,customer loyalty,identity,1
+customer retention,customer retention,identity,1
+retention,retention,identity,1
+loyalty,loyalty,identity,1
+personal care,personal care,identity,1
+skin care,skin care,identity,1
+cosmetology,cosmetology,identity,1
+personal,personal,identity,1
+azure data engineering,azure data engineer,fuzzy_92,1
+adls gen 2,adls gen 2,identity,1
+event hub,event hub,identity,1
+data warehouse architecture,data warehouse architecture,identity,1
+cosmos db,cosmos db,identity,1
+mixpanel,mixpanel,identity,1
+kpi monitoring,kpi monitoring,identity,1
+quality,quality,identity,1
+control,control,identity,1
+ethical hacking,ethical hacking,identity,1
+phishing,phishing,identity,1
+spam,spam,identity,1
+ethics,ethics,identity,1
+hacking,hacking,identity,1
+service management,service management,identity,1
+ai & ml models,ai & ml models,identity,1
+dns,dns,identity,1
+retail projects,retail projects,identity,1
+github/gitlab,github/gitlab,identity,1
+a/b testing,a/b testing,identity,1
+lora,lora,identity,1
+anaconda,anaconda,identity,1
+presto,presto,identity,1
+data sources,data sources,identity,1
+configuring,configuring,identity,1
+ci/cd pipeline,ci cd pipeline,fuzzy_92,1
+global operations,global operations,identity,1
+tcae,tcae,identity,1
+retrieval-augmented generation,retrieval augmented generation,fuzzy_96,1
+apache nifi,apache nifi,identity,1
+apache iceberg,apache iceberg,identity,1
+debezium,debezium,identity,1
+minio,minio,identity,1
+snowflake cortex ai,snowflake cortex ai,identity,1
+generative ai frameworks,generative ai frameworks,identity,1
+parquet,parquet,identity,1
+avro,avro,identity,1
+llops,llops,identity,1
+python basics,python basics,identity,1
+python ide,python ide,identity,1
+vs code,vs code,identity,1
+bigquery fundamentals,bigquery fundamentals,identity,1
+carbon credits,carbon credits,identity,1
+agribusiness,agribusiness,identity,1
+agriculture,agriculture,identity,1
+google cloud platform,gcp,alias,1
+cloud run,cloud run,identity,1
+dataflow,data flow,fuzzy_94,1
+technology transfer,technology transfer,identity,1
+scale up,scale up,identity,1
+tablets,tablets,identity,1
+spss,spss,identity,1
+sap mdg,sap mdg,identity,1
+sap master data,sap master data,identity,1
+sap master data governance,sap master data governance,identity,1
+sap ariba,sap ariba,identity,1
+scm,scm,identity,1
+dsp,dsp,identity,1
+process development,process development,identity,1
+mabs,mabs,identity,1
+downstream processing,downstream processing,identity,1
+mlt,mlt,identity,1
+downstream,downstream,identity,1
+complex sql query,complex sql query,identity,1
+business analyst,business analyst,identity,1
+dashboard design,dashboard design,identity,1
+statistical analyst,statistical analyst,identity,1
+head business development,head business development,identity,1
+technical expert,technical expert,identity,1
+talent development,talent development,identity,1
+spark sql,spark sql,identity,1
+azure aws,azure aws,identity,1
+spark programming,spark programming,identity,1
+azure data services,azure data services,identity,1
+python/pyspark,python/pyspark,identity,1
+bayesian,bayesian,identity,1
+client management,client management,identity,1
+data studio,data studio,identity,1
+warehouse management,warehouse management,identity,1
+visio,visio,identity,1
+process flow diagram,process flow diagram,identity,1
+lending,lending,identity,1
+scientist ii,scientist ii,identity,1
+data lineage,data lineage,identity,1
+classical,classical,identity,1
+banking and finance,banking and finance,identity,1
+certified,certified,identity,1
+azure copilot studio,azure copilot studio,identity,1
+foundry,foundry,identity,1
+studio,studio,identity,1
+golang,golang,identity,1
+co,co,identity,1
+advance anaklytic,advance anaklytic,identity,1
+roi model,roi model,identity,1
+snowflake cortex,snowflake cortex,identity,1
+figma,figma,identity,1
+adams,adams,identity,1
+stress testing,stress testing,identity,1
+risk analyst,risk analyst,identity,1
+people management skills,people management skills,identity,1
+technical management,technical management,identity,1
+team building,team building,identity,1
+delivery management,delivery management,identity,1
+delivery,delivery,identity,1
+numpy pandas pyspark matplotlib mflask fastapi scikit-learn tensorflow pytorch,numpy pandas pyspark matplotlib mflask fastapi scikit-learn tensorflow pytorch,identity,1
+cti,cti,identity,1
+cdc,cdc,identity,1
+datastream,datastream,identity,1
+python data,python data,identity,1
+unix linux,unix linux,identity,1
+nextgen,nextgen,identity,1
+infrastructure management,infrastructure management,identity,1
+machine lerarning,machine lerarning,identity,1
+etl/elt pipeline development,etl/elt pipeline development,identity,1
+sql/nosql,sql/nosql,identity,1
+spark/kafka,spark/kafka,identity,1
+datawarehouse,datawarehouse,identity,1
+dag,dag,identity,1
+statistical analyses,statistical analyses,identity,1
+exp,exp,identity,1
+financial reporting,financial reporting,identity,1
+banking data models,banking data models,identity,1
+mcp,mcp,identity,1
+langsmith,langsmith,identity,1
+systems & reporting,systems & reporting,identity,1
+ml engineering,ml engineering,identity,1
+api development,api development,identity,1
+load processing,load processing,identity,1
+mis reporting,mis reporting,identity,1
+mis preparation,mis preparation,identity,1
+mis development,mis development,identity,1
+mis generation,mis generation,identity,1
+power bi development,power bi development,identity,1
+linguistics,linguistics,identity,1
+open api,open api,identity,1
+natural language understanding,natural language understanding,identity,1
+gemini,gemini,identity,1
+linear algebra,linear algebra,identity,1
+release management,release management,identity,1
+google adk,google adk,identity,1
+real time optimization,real time optimization,identity,1
+spanner,spanner,identity,1
+clinical development,clinical development,identity,1
+oncology,oncology,identity,1
+clinical pharmacology,clinical pharmacology,identity,1
+rss,rss,identity,1
+aix,aix,identity,1
+ms sql,sql server,alias,1
+edi,edi,identity,1
+aws dockers,aws dockers,identity,1
+llmops,llmops,identity,1
+nvidia gpu,nvidia gpu,identity,1
+custom model training,custom model training,identity,1
+design review,design review,identity,1
+core banking,core banking,identity,1
+source control management,source control management,identity,1
+flex,flex,identity,1
+access management,access management,identity,1
+financial instruments,financial instruments,identity,1
+team development,team development,identity,1
+team,team,identity,1
+ab testing,ab testing,identity,1
+container orchestration,container orchestration,identity,1
+fraud prevention,fraud prevention,identity,1
+product support,product support,identity,1
+technical support,technical support,identity,1
+conducting training,conducting training,identity,1
+product training,product training,identity,1
+ui development,ui development,identity,1
+nosql databases,nosql databases,identity,1
+cognitive services,cognitive services,identity,1
+microsoft power automate,microsoft power automate,identity,1
+ms fabrics,ms fabrics,identity,1
+aws data lake,aws data lake,identity,1
+python coding and automation,python coding and automation,identity,1
+iac-based cloud infrastructure,iac-based cloud infrastructure,identity,1
+model governance,model governance,identity,1
+risk control,risk control,identity,1
+model architecture,model architecture,identity,1
+generative ai applications,generative ai applications,identity,1
+ci/cd pipelines,ci/cd pipelines,identity,1
+rest apis,rest apis,identity,1
+big data analytics,big data analytics,identity,1
+informatica data quality,informatica data quality,identity,1
+mysql database administration,mysql database administration,identity,1
+network operations,network operations,identity,1
+client servicing,client servicing,identity,1
+professional services,professional services,identity,1
+six sigma,six sigma,identity,1
+operations management,operations management,identity,1
+process excellence,process excellence,identity,1
+business applications,business applications,identity,1
+dashboard development,dashboard development,identity,1
+us healthcare,us healthcare,identity,1
+business objects,business objects,identity,1
+cognos,cognos,identity,1
+azure sql database,azure sql database,identity,1
+network security,network security,identity,1
+threat modeling,threat modeling,identity,1
+risk assessments,risk assessments,identity,1
+cobol,cobol,identity,1
+simulink,simulink,identity,1
+business intelligence tools,business intelligence tools,identity,1
+gpm,gpm,identity,1
+informatica iics,informatica iics,identity,1
+jpeg,jpeg,identity,1
+mvc,mvc,identity,1
+developer tools,developer tools,identity,1
+story writing,story writing,identity,1
+data operations,data operations,identity,1
+tableau / power bi,tableau / power bi,identity,1
+lang chain,langchain,fuzzy_94,1
+fi,fi,identity,1
+protocols,protocols,identity,1
+networking protocols,networking protocols,identity,1
+microcontroller,microcontroller,identity,1
+switching,switching,identity,1
+bgp,bgp,identity,1
+ssl,ssl,identity,1
+enterprise structure,enterprise structure,identity,1
+redhat openshift,redhat openshift,identity,1
+operations research,operations research,identity,1
+pl-100,pl-100,identity,1
+power automate,power automate,identity,1
+workflow automation,workflow automation,identity,1
+dax queries,dax queries,identity,1
+pl-600,pl-600,identity,1
+pl-400,pl-400,identity,1
+pl-200,pl-200,identity,1
+reference data,reference data,identity,1
+bonds,bonds,identity,1
+reuters,reuters,identity,1
+trade settlements,trade settlements,identity,1
+pipeline tools,pipeline tools,identity,1
+lending domain,lending domain,identity,1
+data lake house,data lake house,identity,1
+data models,data models,identity,1
+analytical & problem-solving ability,analytical & problem-solving ability,identity,1
+knowledge of genai frameworks,knowledge of genai frameworks,identity,1
+understanding of llms & genai concepts,understanding of llms & genai concepts,identity,1
+problem-solving & innovation mindset,problem-solving & innovation mindset,identity,1
+agility,agility,identity,1
+bigdata testing,bigdata testing,identity,1
+etl testing,etl testing,identity,1
+amazon ec2,amazon ec2,identity,1
+cdk,cdk,identity,1
+analyzing information,analyzing information,identity,1
+information technology management,information technology management,identity,1
+regression testing,regression testing,identity,1
+redhat linux,redhat linux,identity,1
+decision making,decision making,identity,1
+hbase,hbase,identity,1
+computer architecture,computer architecture,identity,1
+medallion architecture,medallion architecture,identity,1
+mean and /median,mean and /median,identity,1
+data microservices,data microservices,identity,1
+cloud azure,cloud azure,identity,1
+big data hadoop solutions,big data hadoop solutions,identity,1
+requirements,requirements,identity,1
+driving,driving,identity,1
+toad,toad,identity,1
+sql*plus,sql*plus,identity,1
+selection process,selection process,identity,1
+bit bucket,bit bucket,identity,1
+amazon web services,aws,alias,1
+engineering leadership,engineering leadership,identity,1
+big data hadoop,big data hadoop,identity,1
+rdd,rdd,identity,1
+graphx,graphx,identity,1
+implementation and maintenance,implementation and maintenance,identity,1
+printers,printers,identity,1
+big data administration,big data administration,identity,1
+adls gen2,adls gen2,identity,1
+b2b marketing,b2b marketing,identity,1
+cro,cro,identity,1
+synthesis,synthesis,identity,1
+medicinal chemistry,medicinal chemistry,identity,1
+method validation,method validation,identity,1
+snowpark,snowpark,identity,1
+streamlit,streamlit,identity,1
+and azure data factory,and azure data factory,identity,1
+snaplogic,snaplogic,identity,1
+autonomous agent design,autonomous agent design,identity,1
+autogen,autogen,identity,1
+autogpt,autogpt,identity,1
+transaction management,transaction management,identity,1
+70721,70721,identity,1
+pidc23043401,pidc23043401,identity,1
+etl tool,etl tool,identity,1
+team leading skills,team leading skills,identity,1
+graphics,graphics,identity,1
+cad,cad,identity,1
+bim,bim,identity,1
+engineering design,engineering design,identity,1
+performance analysis,performance analysis,identity,1
+japanese,japanese,identity,1
+reconciliation,reconciliation,identity,1
+digital marketing,digital marketing,identity,1
+agile methodology,agile methodology,identity,1
+salesforce crm,salesforce crm,identity,1
+revenue analysis,revenue analysis,identity,1
+revenue operations,revenue operations,identity,1
+sfdc,sfdc,identity,1
+ai&ml,ai&ml,identity,1
+azure analytics,azure analytics,identity,1
+store procedures,store procedures,identity,1
+azure data bricks,azure databricks,fuzzy_96,1
+positioning,positioning,identity,1
+visualizations,visualizations,identity,1
+generative content applications,generative content applications,identity,1
+risk assessment,risk assessment,identity,1
+data pipeline development,data pipeline development,identity,1
+data warehouse,data warehouse,identity,1
+iics,iics,identity,1
+columns,columns,identity,1
+analytical programming,analytical programming,identity,1
+stakeholder,stakeholder,identity,1
+data anaysis,data analysis,fuzzy_96,1
+part time,part time,identity,1
+part,part,identity,1
+applied machine learning,applied machine learning,identity,1
+multilingual,multilingual,identity,1
+figma alteryx,figma alteryx,identity,1
+business reporting,business reporting,identity,1
+mflow,mflow,identity,1
+predictive maintenance,predictive maintenance,identity,1
+advanced ms excel,advanced ms excel,identity,1
+hr data analyst,hr data analyst,identity,1
+hr analytics,hr analytics,identity,1
+attrition analysis,attrition analysis,identity,1
+hr reporting,hr reporting,identity,1
+power bi dashboard development,power bi dashboard development,identity,1
+technical excellence,technical excellence,identity,1
+process improvment,process improvment,identity,1
+pipeline management,pipeline management,identity,1
+platform,platform,identity,1
+product strategy,product strategy,identity,1
+go-to-market strategy,go-to-market strategy,identity,1
+product roadmap,product roadmap,identity,1
+agglomerative clustering,agglomerative clustering,identity,1
+xgboost,xgboost,identity,1
+knn,knn,identity,1
+svm,svm,identity,1
+bigtable,bigtable,identity,1
+composing,composing,identity,1
+dataprep,dataprep,identity,1
+build,build,identity,1
+agent ai,agent ai,identity,1
+asic,asic,identity,1
+vlsi,vlsi,identity,1
+simulation tools,simulation tools,identity,1
+rtl,rtl,identity,1
+hdl,hdl,identity,1
+pytest,pytest,identity,1
+pgvector,pgvector,identity,1
+qdrant,qdrant,identity,1
+pinecone,pinecone,identity,1
+datadog,datadog,identity,1
+cloud migration,cloud migration,identity,1
+gcs,gcs,identity,1
+contact center ai,contact center ai,identity,1
+dialogflow,dialogflow,identity,1
+center,center,identity,1
+minitab,minitab,identity,1
+f&d,f&d,identity,1
+design expert,design expert,identity,1
+gateways,gateways,identity,1
+api integrations,api integrations,identity,1
+adobe campaign,adobe campaign,identity,1
+adobe target,adobe target,identity,1
+campaigns,campaigns,identity,1
+target,target,identity,1
+pl/sql,pl/sql,identity,1
+query grid,query grid,identity,1
+tdwm,tdwm,identity,1
+td stats,td stats,identity,1
+viewpoint,viewpoint,identity,1
+scala programming,scala programming,identity,1
+sigma,sigma,identity,1
+looker studio,looker studio,identity,1
+material engineer,material engineer,identity,1
+mdm,mdm,identity,1
+mro,mro,identity,1
+cmms,cmms,identity,1
+sap pm,sap pm,identity,1
+mm module,mm module,identity,1
+mel,mel,identity,1
+traditional ml,traditional ml,identity,1
+deployment process,deployment process,identity,1
+surfing,surfing,identity,1
+financial statements,financial statements,identity,1
+balance sheet,balance sheet,identity,1
+aws services,aws services,identity,1
+pysp,pysp,identity,1
+solution architecting,solution architecting,identity,1
+data architecture principles,data architecture principles,identity,1
+patient care,patient care,identity,1
+logging framework,logging framework,identity,1
+adk,adk,identity,1
+entity framework,entity framework,identity,1
+azure/openai sdks.,azure/openai sdks.,identity,1
+dpt,dpt,identity,1
+media mix modeling,media mix modeling,identity,1
+marketing,marketing,identity,1
+recommender systems,recommender systems,identity,1
+legal,legal,identity,1
+test driven development,test driven development,identity,1
+prometheus,prometheus,identity,1
+loans,loans,identity,1
+ticketing,ticketing,identity,1
+lld,lld,identity,1
+microsoft fabric,microsoft fabric,identity,1
+tensor flow,tensorflow,alias,1
+devops tools,devops tools,identity,1
+rnn,rnn,identity,1
+data science algorithms,data science algorithms,identity,1
+algorithm,algorithms,fuzzy_94,1
+functions,functions,identity,1
+accounting,accounting,identity,1
+financial planning,financial planning,identity,1
+generative ai tools,generative ai tools,identity,1
+formulation research development,formulation research development,identity,1
+prototype development,prototype development,identity,1
+mic creation,mic creation,identity,1
+formulation,formulation,identity,1
+collections,collections,identity,1
+azure storage,azure storage,identity,1
+gcp dataflow,gcp dataflow,identity,1
+gcp cloud composer,gcp cloud composer,identity,1
+workflows,workflow,fuzzy_94,1
+datafusion,datafusion,identity,1
+data migration & integration,data migration & integration,identity,1
+azure architecture design,azure architecture design,identity,1
+coreweave,coreweave,identity,1
+kuber,kuber,identity,1
+apache flink,apache flink,identity,1
+ai usage metrics,ai usage metrics,identity,1
+ai data,ai data,identity,1
+telephony,telephony,identity,1
+data analysis data science,data analysis data science,identity,1
+jrss,jrss,identity,1
+azure openai apis,azure openai apis,identity,1
+azure ai/ml services,azure ai/ml services,identity,1
+llmops pipelines,llmops pipelines,identity,1
+kafka expertise,kafka expertise,identity,1
+soft skills,soft skills,identity,1
+data reporting,data reporting,identity,1
+sumif,sumif,identity,1
+chicago manual of style,chicago manual of style,identity,1
+asset,asset,identity,1
+investment,investment,identity,1
+angular,angular,identity,1
+data lakes,data lake,fuzzy_94,1
+kinesis,kinesis,identity,1
+hadoop spark,hadoop spark,identity,1
+companies act,companies act,identity,1
+company law,company law,identity,1
+capital market,capital market,identity,1
+product control,product control,identity,1
+portfolio management,portfolio management,identity,1
+deep neural networks,deep neural networks,identity,1
+eviews,eviews,identity,1
+google sheets,google sheets,identity,1
+word,word,identity,1
+spreadsheets,spreadsheets,identity,1
+google apps script,google apps script,identity,1
+google forms,google forms,identity,1
+qlik nprinting,qlik nprinting,identity,1
+qlik sense,qlik sense,identity,1
+.net,.net,identity,1
+groovy,groovy,identity,1
+query writing,query writing,identity,1
+dmx,dmx,identity,1
+rdbms concepts,rdbms concepts,identity,1
+sas r,sas r,identity,1
+development lead,development lead,identity,1
+supervision,supervision,identity,1
+ssi,ssi,identity,1
+market intelligence,market intelligence,identity,1
+employee engagement,employee engagement,identity,1
+nutrition,nutrition,identity,1
+snowflake informatica intelligent cloud,snowflake informatica intelligent cloud,identity,1
+snowflake data warehouse,snowflake data warehouse,identity,1
+snowflake iics,snowflake iics,identity,1
+cloud application integration,cloud application integration,identity,1
+application integration,application integration,identity,1
+celonis,celonis,identity,1
+process mining,process mining,identity,1
+model building,model building,identity,1
+metadata management,metadata management,identity,1
+requirement gathering,requirement gathering,identity,1
+data documentation,data documentation,identity,1
+credit risk management,credit risk management,identity,1
+credit risk analysis,credit risk analysis,identity,1
+risk analysis,risk analysis,identity,1
+advanced sql queries,advanced sql queries,identity,1
+azure support,azure support,identity,1
+azure support engineer,azure support engineer,identity,1
+l1/l2/l3 support for production monitoring of pipelines,l1/l2/l3 support for production monitoring of pipelines,identity,1
+production monitoring of pipelines,production monitoring of pipelines,identity,1
+hris,hris,identity,1
+catalog,catalog,identity,1
+facilitation,facilitation,identity,1
+relationship building,relationship building,identity,1
+distributed computing,distributed computing,identity,1
+scripting languages,scripting languages,identity,1
+service design,service design,identity,1
+query tuning,query tuning,identity,1
+trend analysis,trend analysis,identity,1
+rpg,rpg,identity,1
+data aggregation,data aggregation,identity,1
+dataset design,dataset design,identity,1
+power query m,power query m,identity,1
+m,m,identity,1
+streams,streams,identity,1
+data qa,data qa,identity,1
+snowflake automation,snowflake automation,identity,1
+stakeholder engagement,stakeholder engagement,identity,1
+fmcg,fmcg,identity,1
+database management,database management,identity,1
+nltk,nltk,identity,1
+engineering analyst,engineering analyst,identity,1
+ms office,ms office,identity,1
+banking products,banking products,identity,1
+management skills,management skills,identity,1
+stream processing,stream processing,identity,1
+vertex,vertex,identity,1
+cleaning,cleaning,identity,1
+data wrangling,data wrangling,identity,1
+quality control,quality control,identity,1
+partner management,partner management,identity,1
+market basket analysis,market basket analysis,identity,1
+client facing,client facing,identity,1
+senior data scientist,senior data scientist,identity,1
+dm tools,dm tools,identity,1
+stream analytics,stream analytics,identity,1
+causal modeling,causal modeling,identity,1
+powertrain,powertrain,identity,1
+debugging software,debugging software,identity,1
+telecom,telecom,identity,1
+service excellence,service excellence,identity,1
+itil framework,itil framework,identity,1
+abinitio support,abinitio support,identity,1
+team leadership,team leadership,identity,1
+azure functions,azure functions,identity,1
+asp.net,asp.net,identity,1
+elastic beanstalk,elastic beanstalk,identity,1
+cvxpy,cvxpy,identity,1
+mathematics & statistics,mathematics & statistics,identity,1
+data manipulation & analysis,data manipulation & analysis,identity,1
+azure services,azure services,identity,1
+data gen2,data gen2,identity,1
+lead,lead,identity,1
+risk,risk,identity,1
+credit,credit,identity,1
+computer vision machine learning,computer vision machine learning,identity,1
+nvidia sdks,nvidia sdks,identity,1
+french,french,identity,1
+corporate finance,corporate finance,identity,1
+pipetting,pipetting,identity,1
+molecular techniques,molecular techniques,identity,1
+analytical method development,analytical method development,identity,1
+coagulation assays,coagulation assays,identity,1
+elisa,elisa,identity,1
+statistical tools,statistical tools,identity,1
+report preparation,report preparation,identity,1
+rhino,rhino,identity,1
+mql,mql,identity,1
+matrix,matrix,identity,1
+coordination,coordination,identity,1
+access,access,identity,1
+shopify,shopify,identity,1
+data engineer ii,data engineer ii,identity,1
+statistical techniques,statistical techniques,identity,1
+development methodologies,development methodologies,identity,1
+ado.net,ado.net,identity,1
+qlik replicate,qlik replicate,identity,1
+etl development,etl development,identity,1
+mdx,mdx,identity,1
+power pivot,power pivot,identity,1
+dax,dax,identity,1
+aiml engineer,aiml engineer,identity,1
+bi tools,bi tools,identity,1

@@ -51,7 +51,7 @@ tests/
 ## Database: three Postgres schemas
 
 1. `staging`: raw data as extracted, one table per source, never edited by hand
-2. `warehouse`: cleaned star schema. Fact: `fact_job_posting`. Dimensions: `dim_date`, `dim_location`, `dim_company`, `dim_role`, `dim_experience`, `dim_source`, `dim_skill`. Bridge: `bridge_job_skill` (jobs and skills are many to many)
+2. `warehouse`: cleaned star schema. Fact: `fact_job_posting`. Dimensions: `dim_date`, `dim_location`, `dim_company`, `dim_role`, `dim_experience`, `dim_source`, `dim_skill`. Bridges: `bridge_job_skill` (jobs and skills are many to many), `bridge_job_location` (a job can be listed in several cities). In all cubes, count postings with `COUNT(DISTINCT job_key)` so a job listed in 3 cities is counted once when rolling up to state or all India
 3. `app`: scrape runs, upload logs
 
 The flow staging to warehouse IS the KDD preprocessing. Keep each step a separate, named, logged function so it can be shown in the viva.
@@ -67,15 +67,13 @@ The flow staging to warehouse IS the KDD preprocessing. Keep each step a separat
 
 ## Rules
 
-1. **Work in steps. At every STOP in the session prompt, stop and write a report** in this format, then wait:
-   ```
-   ## Step N report
-   Done: (short list)
-   Files changed: (paths)
-   Decisions needed: (numbered, each with 2 or 3 options and your recommendation)
-   Questions: (numbered)
-   ```
-2. Never make a design decision silently. If something is not specified here or in the prompt, put it under "Decisions needed".
+1. Work in steps. At every STOP, write a SHORT report and wait. Hard limit: 15 lines.
+   ## Step N
+   Done: 3 to 5 bullets, one line each
+   Decisions: only ones that change the data model, the results or the cost of later work. One line each: option you recommend + one alternative. Max 3.
+   Questions: only if blocked.
+   No tables, no file lists, no code, no samples unless I ask. Max 3 sample rows if needed.
+2. Decide small things yourself (naming, file placement, config style, minor defaults) using common practice. Log them in docs/DECISIONS.md, don't ask me.
 3. Log every accepted decision in `docs/DECISIONS.md` (one line: date, decision, reason).
 4. At the end of a session, update `docs/PROGRESS.md`: what is done, what is next, open issues. Keep it under 40 lines.
 5. Token discipline: never print or read whole data files. Use `head`, `wc -l`, or pandas `.info()` / `.head()`. Do not re-read files you already read this session. Keep reports short.

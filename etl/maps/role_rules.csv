@@ -1,0 +1,10 @@
+priority,title_regex,target_role
+1,\b(computer vision|cv engineer|image processing|vision)\b,computer vision
+2,\b(gen[ _]?ai|generative|llms?|prompt engineer|rag)\b,generative ai
+3,\b(nlp|natural language|speech)\b,nlp
+4,\b(machine learning|ml engineer|mlops|ml ops|deep learning)\b,ml
+5,\b(data scien\w*|research scientist|applied scientist)\b,data science
+6,\b(data analyst|business analyst|analytics|bi developer|power bi|sas|reporting analyst|clinical)\b,data analytics
+7,\b(data engineer\w*|etl|big data|data architect|databricks|snowflake|spark)\b,data engineering
+8,"\b(ai engineer|ai developer|ai specialist|artificial intelligence\w*|ai/ml|ai ml)\b|\bengineer, ai\b",ai engineering
+9,\b(software|developer|sde|backend|frontend|full stack)\b,software engineering
