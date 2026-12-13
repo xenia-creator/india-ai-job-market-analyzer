@@ -10,13 +10,13 @@
   Seed result: 1,301 -> 1,276 postings, 33 cities, 1,563 canonical skills, 'other' 416 -> 20.
   pytest: /health + one test per step (6 pass); ruff clean
 
-## Next
+## Next (session 2)
 - Warehouse DDL in warehouse/sql/ (star schema + bridge_job_skill + bridge_job_location)
 - etl/load.py: clean postings -> warehouse dimensions, fact, bridges
 - Scrapers for further sources
 
 ## Open issues
-- 6 postings have no city (only "india"/"remote"); how to store in bridge_job_location
+- 6 postings with no city -> map to dim_location "Unspecified" in load.py (decided)
 - 2 postings have no experience at all (bucket NULL)
-- Starlette warns httpx TestClient is deprecated in favour of httpx2
+- Starlette httpx TestClient deprecation warning: ignored for now (decided)
 - Postgres password appeared once in session tool output; consider rotating

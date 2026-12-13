@@ -17,3 +17,6 @@ One line each: date | decision | reason
 2026-12-13 | Experience buckets from min years: fresher 0-1, mid 2-5, senior 6+ | seed exp_bucket inconsistent
 2026-12-13 | Commit map generator as etl/maps/build_draft_maps.py | shows how maps were drafted
 2026-12-13 | Skills taken from skills_list | already a parsed list, same as all_skills/skill_set
+2026-12-13 | Role rules: specialised roles (computer vision, generative ai, nlp) before ml / data science | sharper taxonomy for clustering
+2026-12-13 | Postings with no city get one dim_location row "Unspecified"/"Unspecified" | keeps location cube totals equal to fact totals
+2026-12-13 | Ignore Starlette httpx TestClient deprecation warning for now | harmless; switch to httpx2 when required
