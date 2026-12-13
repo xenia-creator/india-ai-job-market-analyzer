@@ -1,0 +1,106 @@
+"""One test per KDD preprocessing step, on tiny hand-made frames and the real maps."""
+
+import pandas as pd
+
+from etl.transform import (
+    clean_locations,
+    normalise_skills,
+    parse_experience,
+    reclassify_roles,
+    remove_duplicates,
+)
+
+
+def test_parse_experience_recovers_years_and_rebuilds_bucket():
+    df = pd.DataFrame(
+        {
+            "experience": ["3-7 Yrs", "5 Yrs", "0-1 Yrs", "8-13 Yrs", None],
+            "minimum_experience": [None, None, "0.0", None, None],
+            "maximum_experience": [None, None, "1.0", None, None],
+            "exp_bucket": ["senior", "mid", "fresher", "senior", "senior"],
+        }
+    )
+    out = parse_experience(df)
+    assert out["min_experience"].tolist()[:4] == [3, 5, 0, 8]
+    assert out["max_experience"].tolist()[:4] == [7, 5, 1, 13]
+    assert pd.isna(out["min_experience"].iloc[4])
+    assert out["experience_bucket"].tolist()[:4] == ["mid", "mid", "fresher", "senior"]
+    assert pd.isna(out["experience_bucket"].iloc[4])
+
+
+def test_clean_locations_resolves_aliases_and_work_mode():
+    df = pd.DataFrame(
+        {
+            "location": [
+                "hybrid - pune(kharadi), bangalore",
+                "gurgaon/gurugram, gurugram, delhi / ncr",
+                "remote",
+                "hybrid - chennai(sidco industrial estate, guindy)",
+                None,
+            ]
+        }
+    )
+    out = clean_locations(df)
+    assert out["locations"].tolist() == [
+        [("Pune", "Maharashtra"), ("Bengaluru", "Karnataka")],
+        [("Gurugram", "Haryana"), ("Delhi", "Delhi")],
+        [],
+        [("Chennai", "Tamil Nadu")],
+        [],
+    ]
+    assert out["work_mode"].tolist() == [
+        "hybrid",
+        "unspecified",
+        "remote",
+        "hybrid",
+        "unspecified",
+    ]
+
+
+def test_normalise_skills_drops_noise_and_maps_aliases():
+    df = pd.DataFrame({"skills_list": ["['ml', 'data', 'Python', 'machine', 'lang chain']"]})
+    out = normalise_skills(df)
+    assert out["skills"].iloc[0] == ["machine learning", "python", "langchain"]
+
+
+def test_reclassify_roles_uses_word_boundaries_and_falls_back():
+    df = pd.DataFrame(
+        {
+            "title": [
+                "senior data analyst",
+                "computer vision ml engineer",
+                "sass engineer",  # 'sas' must not match inside 'sass'
+                "supervision lead",  # 'vision' must not match inside 'supervision'
+                "data scientist",
+            ],
+            "role_category": ["other", "ml", "data engineering", "other", "other"],
+        }
+    )
+    out = reclassify_roles(df)
+    assert out["role"].tolist() == [
+        "data analytics",
+        "computer vision",
+        "data engineering",
+        "other",
+        "data science",
+    ]
+
+
+def test_remove_duplicates_merges_same_job_across_cities():
+    base = {"title": "Azure Data Engineer", "company_name": "Acme", "job_description": "jd"}
+    df = pd.DataFrame(
+        [
+            {**base, "locations": [("Pune", "Maharashtra")], "skills": ["azure"],
+             "work_mode": "unspecified"},
+            {**base, "title": " azure data engineer ", "locations": [("Chennai", "Tamil Nadu")],
+             "skills": ["azure", "sql"], "work_mode": "hybrid"},
+            {**base, "company_name": "Other Co", "locations": [], "skills": [],
+             "work_mode": "remote"},
+        ]
+    )  # fmt: skip
+    out = remove_duplicates(df)
+    assert len(out) == 2
+    merged = out.iloc[0]
+    assert merged["locations"] == [("Pune", "Maharashtra"), ("Chennai", "Tamil Nadu")]
+    assert merged["skills"] == ["azure", "sql"]
+    assert merged["work_mode"] == "hybrid"

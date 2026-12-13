@@ -1,0 +1,348 @@
+"""KDD preprocessing: turn raw staging rows into clean, analysis-ready postings.
+
+Each step is one named function that takes a DataFrame and returns a new one, and logs
+rows in / rows out and what it changed, so the pipeline can be shown step by step:
+
+    1. parse_experience   (data cleaning: fill missing values, recompute buckets)
+    2. clean_locations    (data cleaning + integration: resolve aliases, split multi-valued)
+    3. normalise_skills   (data cleaning + transformation: noise removal, alias resolution)
+    4. reclassify_roles   (data transformation: rule-based concept labelling)
+    5. remove_duplicates  (data cleaning: entity resolution of repeated postings)
+
+The lookup tables live in etl/maps/*.csv.
+
+Run on the staging data (no load yet): python -m etl.transform
+"""
+
+import csv
+import logging
+import re
+from collections import Counter
+from pathlib import Path
+
+import pandas as pd
+
+from backend.app.core.logging import setup_logging
+from backend.app.db.engine import get_engine
+from etl.parsing import (
+    location_base_name,
+    parse_list_literal,
+    split_location_tokens,
+    token_work_mode,
+)
+
+logger = logging.getLogger(__name__)
+
+MAPS_DIR = Path(__file__).parent / "maps"
+WORK_MODE_PRIORITY = ("hybrid", "remote", "unspecified")  # first one present wins
+DEDUP_KEY = ["title", "company_name", "job_description"]
+
+
+# --------------------------------------------------------------------------- maps
+
+
+def _read_map(name: str) -> list[dict[str, str]]:
+    with open(MAPS_DIR / name, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def load_location_map() -> dict[str, tuple[str, str, str]]:
+    """raw location token -> (city, state, work_mode). Empty city means no city given."""
+    return {
+        r["raw_token"]: (r["city"], r["state"], r["work_mode"])
+        for r in _read_map("location_map.csv")
+    }
+
+
+def load_skill_map() -> dict[str, str]:
+    """raw skill -> canonical skill."""
+    return {r["raw_skill"]: r["canonical_skill"] for r in _read_map("skill_map.csv")}
+
+
+def load_skill_noise() -> set[str]:
+    """Generic words that are not skills ("data", "analytical", ...)."""
+    return {r["noise_term"] for r in _read_map("skill_noise.csv")}
+
+
+def load_role_rules() -> list[tuple[re.Pattern[str], str]]:
+    """(compiled title regex, target role), ordered by priority (first match wins)."""
+    rows = sorted(_read_map("role_rules.csv"), key=lambda r: int(r["priority"]))
+    return [(re.compile(r["title_regex"]), r["target_role"]) for r in rows]
+
+
+def load_experience_patterns() -> list[tuple[str, re.Pattern[str], str, str]]:
+    """(name, compiled regex, min spec, max spec); a spec is 'groupN' or 'null'."""
+    return [
+        (r["pattern_name"], re.compile(r["regex"], re.IGNORECASE), r["min_years"], r["max_years"])
+        for r in _read_map("experience_patterns.csv")
+    ]
+
+
+# --------------------------------------------------------------------------- helpers
+
+
+def _log_step(step: str, rows_in: int, rows_out: int, **changes: object) -> None:
+    details = ", ".join(f"{k}={v}" for k, v in changes.items())
+    logger.info("[%s] rows in=%d out=%d | %s", step, rows_in, rows_out, details)
+
+
+def _is_missing(value: object) -> bool:
+    return value is None or (isinstance(value, float) and pd.isna(value))
+
+
+def experience_bucket(min_years: float | None) -> str | None:
+    """Bucket by minimum years: fresher 0-1, mid 2-5, senior 6+ (None if unknown)."""
+    if _is_missing(min_years):
+        return None
+    if min_years <= 1:
+        return "fresher"
+    if min_years <= 5:
+        return "mid"
+    return "senior"
+
+
+def _pick_work_mode(modes: list[str]) -> str:
+    for mode in WORK_MODE_PRIORITY:
+        if mode in modes:
+            return mode
+    return "unspecified"
+
+
+# --------------------------------------------------------------------------- steps
+
+
+def parse_experience(df: pd.DataFrame, patterns=None) -> pd.DataFrame:
+    """KDD data cleaning: recover min/max years from text like '3-7 Yrs' and recompute buckets.
+
+    The text is the primary source; the raw numeric columns are used only when the text
+    does not parse. The seed's exp_bucket is inconsistent, so experience_bucket is rebuilt.
+    """
+    patterns = patterns or load_experience_patterns()
+    out = df.copy()
+    mins, maxs, pattern_hits = [], [], Counter()
+    for text, raw_min, raw_max in zip(
+        out["experience"], out["minimum_experience"], out["maximum_experience"], strict=True
+    ):
+        parsed = _match_experience("" if _is_missing(text) else str(text), patterns)
+        pattern_hits[parsed[0]] += 1
+        lo, hi = parsed[1], parsed[2]
+        if lo is None and not _is_missing(raw_min):
+            lo, hi = float(raw_min), float(raw_max)
+        mins.append(lo)
+        maxs.append(hi)
+
+    raw_min_missing = out["minimum_experience"].isna()
+    out["min_experience"] = pd.array(mins, dtype="Float64")
+    out["max_experience"] = pd.array(maxs, dtype="Float64")
+    out["experience_bucket"] = [experience_bucket(m) for m in mins]
+
+    filled = int((raw_min_missing & out["min_experience"].notna()).sum())
+    bucket_changed = int((out["experience_bucket"] != out.get("exp_bucket")).sum())
+    _log_step(
+        "parse_experience",
+        len(df),
+        len(out),
+        patterns=dict(pattern_hits),
+        min_max_recovered_from_text=filled,
+        still_missing=int(out["min_experience"].isna().sum()),
+        bucket_changed_vs_raw=bucket_changed,
+    )
+    return out
+
+
+def _match_experience(text: str, patterns) -> tuple[str, float | None, float | None]:
+    for name, regex, min_spec, max_spec in patterns:
+        match = regex.match(text)
+        if match:
+            return name, _spec_value(match, min_spec), _spec_value(match, max_spec)
+    return "unparsed", None, None
+
+
+def _spec_value(match: re.Match[str], spec: str) -> float | None:
+    if spec == "null":
+        return None
+    return float(match.group(int(spec.removeprefix("group"))))
+
+
+def clean_locations(df: pd.DataFrame, location_map=None) -> pd.DataFrame:
+    """KDD data cleaning: resolve location aliases and split multi-valued locations.
+
+    Adds `locations` (list of unique (city, state) pairs, one per city the job is listed in)
+    and `work_mode` (hybrid / remote / unspecified, hybrid if any token says so).
+    Tokens not in the map fall back to a lookup by base city name.
+    """
+    location_map = location_map or load_location_map()
+    by_base = {location_base_name(tok): (c, s) for tok, (c, s, _) in location_map.items() if c}
+    out = df.copy()
+    all_locations, all_modes = [], []
+    unknown, tokens_seen = Counter(), 0
+    for raw in out["location"]:
+        pairs, modes = [], []
+        for token in split_location_tokens(None if _is_missing(raw) else raw):
+            tokens_seen += 1
+            if token in location_map:
+                city, state, mode = location_map[token]
+            else:
+                city, state = by_base.get(location_base_name(token), ("", ""))
+                mode = token_work_mode(token)
+                if not city and mode != "remote":
+                    unknown[token] += 1
+            modes.append(mode)
+            if city and (city, state) not in pairs:
+                pairs.append((city, state))
+        all_locations.append(pairs)
+        all_modes.append(_pick_work_mode(modes))
+    out["locations"] = all_locations
+    out["work_mode"] = all_modes
+
+    _log_step(
+        "clean_locations",
+        len(df),
+        len(out),
+        tokens=tokens_seen,
+        unique_raw_tokens=out["location"].nunique(),
+        unique_cities=len({p for pairs in all_locations for p in pairs}),
+        multi_city_rows=sum(len(p) > 1 for p in all_locations),
+        rows_without_city=sum(not p for p in all_locations),
+        work_mode=dict(Counter(all_modes)),
+        unknown_tokens=dict(unknown.most_common(5)),
+    )
+    return out
+
+
+def normalise_skills(df: pd.DataFrame, skill_map=None, noise=None) -> pd.DataFrame:
+    """KDD data cleaning + transformation: drop noise words, map aliases to canonical skills.
+
+    Adds `skills`: a de-duplicated list of canonical skill names per posting.
+    Skills not in the map are kept as written (lower-cased, trimmed).
+    """
+    skill_map = skill_map or load_skill_map()
+    noise = noise if noise is not None else load_skill_noise()
+    out = df.copy()
+    before, after = Counter(), Counter()
+    noise_removed = aliased = 0
+    cleaned = []
+    for raw in out["skills_list"]:
+        skills: list[str] = []
+        for skill in parse_list_literal(None if _is_missing(raw) else raw):
+            skill = skill.strip().lower()
+            before[skill] += 1
+            if skill in noise:
+                noise_removed += 1
+                continue
+            canonical = skill_map.get(skill, skill)
+            aliased += canonical != skill
+            if canonical not in skills:
+                skills.append(canonical)
+                after[canonical] += 1
+        cleaned.append(skills)
+    out["skills"] = cleaned
+
+    _log_step(
+        "normalise_skills",
+        len(df),
+        len(out),
+        unique_skills_before=len(before),
+        unique_skills_after=len(after),
+        noise_removed=noise_removed,
+        aliases_applied=aliased,
+        rows_without_skills=sum(not s for s in cleaned),
+    )
+    return out
+
+
+def reclassify_roles(df: pd.DataFrame, rules=None) -> pd.DataFrame:
+    """KDD data transformation: assign a role to every posting from title rules.
+
+    Rules are word-bounded regexes tried in priority order; the first match wins.
+    If no rule matches, the original role_category is kept. Adds `role`.
+    """
+    rules = rules or load_role_rules()
+    out = df.copy()
+    out["role"] = [
+        _classify_title(title, original, rules)
+        for title, original in zip(out["title"], out["role_category"], strict=True)
+    ]
+    _log_step(
+        "reclassify_roles",
+        len(df),
+        len(out),
+        changed=int((out["role"] != out["role_category"]).sum()),
+        before=out["role_category"].value_counts().to_dict(),
+        after=out["role"].value_counts().to_dict(),
+    )
+    return out
+
+
+def _classify_title(title: object, original: object, rules) -> str:
+    text = "" if _is_missing(title) else str(title).lower()
+    for regex, role in rules:
+        if regex.search(text):
+            return role
+    return "other" if _is_missing(original) else str(original)
+
+
+def remove_duplicates(df: pd.DataFrame) -> pd.DataFrame:
+    """KDD data cleaning: merge postings that are the same job listed once per city.
+
+    Two rows are the same job if title, company and description match (case and
+    whitespace ignored). The merged row keeps the first row's fields, the union of
+    `locations` and `skills`, and the strongest work_mode. Needs clean_locations first.
+    """
+    if "locations" not in df.columns:
+        raise ValueError("remove_duplicates needs the `locations` column from clean_locations")
+    out = df.copy()
+    key = out[DEDUP_KEY].fillna("").apply(lambda col: col.str.strip().str.lower())
+    out["_dedup_key"] = key.agg("\x1f".join, axis=1)
+
+    merged_rows = []
+    for _, group in out.groupby("_dedup_key", sort=False):
+        row = group.iloc[0].copy()
+        if len(group) > 1:
+            row["locations"] = _union(group["locations"])
+            if "skills" in group.columns:
+                row["skills"] = _union(group["skills"])
+            row["work_mode"] = _pick_work_mode(list(group["work_mode"]))
+        merged_rows.append(row)
+    result = pd.DataFrame(merged_rows).drop(columns="_dedup_key").reset_index(drop=True)
+
+    _log_step(
+        "remove_duplicates",
+        len(df),
+        len(result),
+        duplicate_groups=int((out["_dedup_key"].value_counts() > 1).sum()),
+        rows_merged_away=len(df) - len(result),
+    )
+    return result
+
+
+def _union(lists: pd.Series) -> list:
+    merged: list = []
+    for items in lists:
+        for item in items:
+            if item not in merged:
+                merged.append(item)
+    return merged
+
+
+# --------------------------------------------------------------------------- pipeline
+
+
+def read_staging_seed() -> pd.DataFrame:
+    """Read staging.naukri_seed (KDD: selection of the raw data to preprocess)."""
+    return pd.read_sql("SELECT * FROM staging.naukri_seed ORDER BY staging_id", get_engine())
+
+
+def run_transform(df: pd.DataFrame) -> pd.DataFrame:
+    """Run all preprocessing steps in order and return the cleaned postings."""
+    df = parse_experience(df)
+    df = clean_locations(df)
+    df = normalise_skills(df)
+    df = reclassify_roles(df)
+    return remove_duplicates(df)
+
+
+if __name__ == "__main__":
+    setup_logging()
+    cleaned = run_transform(read_staging_seed())
+    logger.info("Transform finished: %d clean postings", len(cleaned))
