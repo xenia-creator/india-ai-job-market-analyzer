@@ -38,3 +38,15 @@ One line each: date | decision | reason
 2026-12-13 | extract_experience_from_text: first "N / N-M / N+ years" within 40 chars of "experience", max 30 years, written as seed text ("3-5 Yrs") | Adzuna has no experience field
 2026-12-13 | experience_bucket 'unknown' when no years (was NULL) | explicit category in cubes
 2026-12-13 | Kaggle "AI and ML Job Postings (Weekly Updated)" (mannacharya, CC0) as 3rd source only if > 100 India rows | 2023 Naukri set skipped: unknown licence, outside window
+2026-12-13 | Kaggle aijobs_dataset.csv skipped: 88 India rows (of 7,066), below the 100 threshold | stay with two sources (seed + Adzuna)
+2026-12-13 | dim_date key = YYYYMMDD integer, one row per calendar day over the data window | readable keys, standard warehouse practice
+2026-12-13 | Star schema documented in docs/star_schema.md (mermaid erDiagram + DDL) | viva diagram
+2026-12-13 | dim_role.role_family and dim_skill.skill_category from CSV maps | gives role and skill dimensions a roll-up level
+2026-12-13 | fact natural key posting_hash = md5(source|title|company|description) | idempotent re-runs; seed has no stable id
+2026-12-13 | Salary on fact as INR/year; salary_min/max only for real (advertised) salaries, NULL when Adzuna predicted it; salary_is_predicted flag kept | averages not based on Adzuna's own estimates
+2026-12-13 | Migration 0004 executes warehouse/sql/001_star_schema.sql | one source of truth for DDL, readable in the viva
+2026-12-13 | Company resolution: rule pass (lower, ascii, strip legal suffixes) then rapidfuzz ratio on core name (generic words removed), threshold 92, cores < 5 chars exact only | token_sort_ratio on full names merged unrelated "X Technologies" firms; 90-91 gave false merges
+2026-12-13 | Entity display name = most frequent raw spelling (title-cased if all caps) | readable labels in charts
+2026-12-13 | Missing company -> dim_company "Unknown" | fact company_key stays NOT NULL
+2026-12-13 | etl/maps/company_overrides.csv pins entities before fuzzy matching (Wissen Infotech, The Career Next kept separate) | 2 wrong merges out of 24; manual fixes stay explainable
+2026-12-13 | dim_company.is_staffing_agency from etl/maps/staffing_agencies.csv (19 recruiters from top-50 review + seen names) | "top hiring companies" can exclude recruiters
