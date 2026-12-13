@@ -98,3 +98,9 @@ One line each: date | decision | reason
 2026-12-13 | OLAP API is stateless: each POST takes the current OlapQuery and returns the new one plus cells | client chains operations; server keeps no session
 2026-12-13 | A filter on a finer level than shown lowers the dimension to that level; a sliced dimension cannot be rolled up | each answer must be one cube cell (COUNT DISTINCT is not additive)
 2026-12-13 | Pivot requires other dimensions rolled up or sliced to one value | every pivot cell is one cube cell
+2026-12-13 | Approved: slice/dice fixes cells, a sliced dimension is rolled up only after removing its filter; quarter is the lowest skill time level | user decision at step 2
+2026-12-13 | Own Apriori (mining/apriori.py) counts candidates by enumerating each transaction's k-subsets of frequent items | readable and fast; avg 6.4 skills per posting
+2026-12-13 | Validation at min_support 0.02 / 0.01 / 0.005 vs mlxtend apriori and fpgrowth: identical itemsets and supports (108 / 311 / 758) | one support level is a weak test
+2026-12-13 | Mining thresholds: min_support 0.02, min_confidence 0.4, min_lift 1.5, same for ALL and per role family | 54 frequent skills overall, 50 in AI & ML; 34 / 136 / 25 rules
+2026-12-13 | Clustering: TF-IDF (words + bigrams, min_df 10, sublinear tf) of title + skills, k-means, k = best cosine silhouette in 4..12, ARI vs role labels stored | silhouette rises with k without a peak, so the range is fixed around our 8 roles
+2026-12-13 | Mining results in warehouse.mining_* tables (warehouse/sql/020, migration 0008), rebuilt by python -m mining.run | same rebuild pattern as bridges

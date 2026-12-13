@@ -2,7 +2,7 @@
 
 from fastapi import FastAPI
 
-from backend.app.api import health, olap
+from backend.app.api import health, mining, olap
 from backend.app.core.logging import setup_logging
 
 setup_logging()
@@ -10,3 +10,4 @@ setup_logging()
 app = FastAPI(title="AI/ML Job Market Analyzer (India)")
 app.include_router(health.router)
 app.include_router(olap.router)
+app.include_router(mining.router)
