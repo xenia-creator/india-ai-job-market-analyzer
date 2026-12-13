@@ -4,7 +4,8 @@ const PATHS: Record<string, string> = {
   dashboard: "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z",
   trends: "M3 17l6-6 4 4 8-8M15 7h6v6",
   cube: "M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5",
-  patterns: "M6 6h.01M18 6h.01M6 18h.01M18 18h.01M12 12h.01M6 6l6 6 6-6M6 18l6-6 6 6",
+  patterns:
+    "M6 5a2 2 0 1 0 0 .01M18 5a2 2 0 1 0 0 .01M12 19a2 2 0 1 0 0 .01M8 5h8M7 7l4 10M17 7l-4 10",
   clusters:
     "M7 8a3 3 0 1 0 0-.01M17 7a2 2 0 1 0 0-.01M16 17a3 3 0 1 0 0-.01M7 17a2 2 0 1 0 0-.01",
   resume: "M14 3H6v18h12V7l-4-4zM14 3v4h4M9 12h6M9 16h6",
