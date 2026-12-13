@@ -21,12 +21,15 @@ from datetime import date, timedelta
 
 import pandas as pd
 from sqlalchemy import Connection, text
+from sqlalchemy.orm import Session
 
 from backend.app.core.logging import setup_logging
 from backend.app.db.engine import get_engine
+from backend.app.db.models import PipelineStep
 from etl.entity_resolution import resolve_companies
 from etl.transform import (
     STAGING_READERS,
+    STEP_LOG,
     _read_map,
     load_emerging_skills,
     load_role_families,
@@ -90,11 +93,13 @@ def _num(value: object) -> float | None:
 
 def build_clean_postings() -> pd.DataFrame:
     """Run the KDD preprocessing for every staging source and stack the results."""
-    frames = []
+    frames, steps = [], []
     for source, read in STAGING_READERS.items():
+        STEP_LOG.clear()
         cleaned = run_transform(read())
         cleaned["source"] = source
         frames.append(cleaned)
+        steps += [{"source": source, "step_order": i, **s} for i, s in enumerate(STEP_LOG, 1)]
         logger.info("load: %s gives %d clean postings", source, len(cleaned))
     postings = pd.concat(frames, ignore_index=True)
 
@@ -123,6 +128,7 @@ def build_clean_postings() -> pd.DataFrame:
     if postings["posted_date"].isna().any():
         raise ValueError("postings without posted_date cannot be given a date_key")
     postings.attrs["companies"] = resolved
+    postings.attrs["steps"] = steps
     return postings
 
 
@@ -457,6 +463,15 @@ def refresh_cubes(conn: Connection) -> None:
     logger.info("refreshed OLAP materialized views")
 
 
+def record_pipeline_steps(conn: Connection, steps: list[dict]) -> None:
+    """Store before/after counts of every preprocessing step (KDD Pipeline page)."""
+    with Session(bind=conn) as session:
+        session.query(PipelineStep).delete()
+        session.add_all(PipelineStep(**s) for s in steps)
+        session.flush()
+    logger.info("recorded %d pipeline steps", len(steps))
+
+
 def run_load() -> None:
     """Full warehouse load in one transaction."""
     postings = build_clean_postings()
@@ -473,6 +488,7 @@ def run_load() -> None:
         job_keys = load_fact(conn, postings, keys)
         load_bridges(conn, postings, job_keys, keys)
         refresh_cubes(conn)
+        record_pipeline_steps(conn, postings.attrs["steps"])
 
 
 if __name__ == "__main__":

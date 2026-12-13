@@ -2,7 +2,7 @@
 
 from fastapi import FastAPI
 
-from backend.app.api import health, mining, olap, resume
+from backend.app.api import health, mining, olap, pipeline, resume
 from backend.app.core.logging import setup_logging
 
 setup_logging()
@@ -12,3 +12,4 @@ app.include_router(health.router)
 app.include_router(olap.router)
 app.include_router(mining.router)
 app.include_router(resume.router)
+app.include_router(pipeline.router)

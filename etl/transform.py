@@ -122,9 +122,14 @@ def load_experience_patterns() -> list[tuple[str, re.Pattern[str], str, str]]:
 # --------------------------------------------------------------------------- helpers
 
 
+# Counts of every step run since the last clear (etl/load.py stores them in app.pipeline_step).
+STEP_LOG: list[dict] = []
+
+
 def _log_step(step: str, rows_in: int, rows_out: int, **changes: object) -> None:
     details = ", ".join(f"{k}={v}" for k, v in changes.items())
     logger.info("[%s] rows in=%d out=%d | %s", step, rows_in, rows_out, details)
+    STEP_LOG.append({"step": step, "rows_in": rows_in, "rows_out": rows_out, "details": details})
 
 
 def _is_missing(value: object) -> bool:

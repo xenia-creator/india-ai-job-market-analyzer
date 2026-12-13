@@ -1,0 +1,63 @@
+/* Design tokens. Every colour, size and space in the app comes from here. */
+:root {
+  /* surfaces */
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f9fafb;
+  --color-border: #e4e7ec;
+  --color-border-strong: #d0d5dd;
+
+  /* text */
+  --color-text: #101828;
+  --color-text-secondary: #475467;
+  --color-text-muted: #98a2b3;
+
+  /* the one accent */
+  --color-accent: #2f5bea;
+  --color-accent-hover: #2448c4;
+  --color-accent-subtle: #eef2fd;
+  --color-accent-border: #c7d4fa;
+
+  /* semantic: only for the bias note and errors */
+  --color-warning: #b54708;
+  --color-warning-bg: #fffaeb;
+  --color-warning-border: #fedf89;
+  --color-danger: #b42318;
+  --color-danger-bg: #fef3f2;
+
+  /* charts: one blue series, grey for comparison */
+  --chart-1: #2f5bea;
+  --chart-2: #7d9bf2;
+  --chart-3: #b8c8f8;
+  --chart-grey: #d0d5dd;
+
+  /* type */
+  --font-sans: "Inter Variable", "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --border: 1px solid var(--color-border);
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04);
+
+  /* spacing (4-point scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* layout */
+  --sidebar-width: 232px;
+  --content-max: 1280px;
+}
