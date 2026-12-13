@@ -31,7 +31,6 @@
 
 ## Open issues
 - Each quarter is ~one source: within-role shares + bias flag; 2025-Q4/2026-Q1 < 30 postings
-- GenAI penetration: data science 0.6% -> 19.8%, ML 1.0% -> 31.0% (2024-Q3 -> 2026-Q4)
 - naukri_hf is 77% of facts, so 'ALL' rules lean towards data science
 - Silhouette flat (0.047-0.060), rises with k; k=4 ARI unstable across seeds (± 0.08);
   k=4 merges vision, NLP and GenAI into one AI cluster (Azure DE stays separate)
