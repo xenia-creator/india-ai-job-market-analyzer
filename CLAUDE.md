@@ -18,9 +18,9 @@ The examiner grades this against the KDD syllabus. Every feature must map visibl
 
 ## Stack (fixed, do not change without asking)
 
-1. Python 3.12, virtual env in `.venv`, dependencies in `requirements.txt` and `requirements-dev.txt` (pinned versions)
+1. Python 3.14, virtual env in `.venv`, dependencies in `requirements.txt` and `requirements-dev.txt` (pinned versions)
 2. Backend: FastAPI, Pydantic v2, pydantic-settings for config
-3. Database: PostgreSQL 16 in Docker (`docker-compose.yml`), SQLAlchemy 2.x, Alembic migrations
+3. Database: local PostgreSQL (installed on the Mac, managed with pgAdmin, no Docker), database `jobmarket`, connection string in `.env` as `DATABASE_URL`, SQLAlchemy 2.x, Alembic migrations
 4. ORM for app tables only. Warehouse and cube queries use SQLAlchemy Core or raw SQL files in `warehouse/sql/`
 5. Scraping: requests + BeautifulSoup, Selenium only where a page needs JavaScript
 6. Mining: pandas, mlxtend (validated against our own Apriori), scikit-learn, rapidfuzz for entity resolution
@@ -44,7 +44,7 @@ mining/               pattern mining and clustering
 frontend/             React app
 data/raw/             raw scraped files and HTML cache (gitignored)
 data/seed/            indian_jobs.csv (original Naukri scrape, 1,301 rows)
-docs/                 PROGRESS.md, DECISIONS.md, SESSIONS.md
+docs/                 PROGRESS.md, DECISIONS.md
 tests/
 ```
 
@@ -88,7 +88,6 @@ The flow staging to warehouse IS the KDD preprocessing. Keep each step a separat
 ## Commands
 
 ```
-docker compose up -d db                 # start Postgres
 source .venv/bin/activate
 uvicorn backend.app.main:app --reload   # API on :8000
 alembic upgrade head
