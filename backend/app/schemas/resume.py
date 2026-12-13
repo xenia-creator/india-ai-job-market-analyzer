@@ -28,6 +28,13 @@ class RoleMatch(BaseModel):
     rules: list[SupportingRule]
 
 
+class ExcludedRole(BaseModel):
+    role: str
+    postings: int
+
+
 class ResumeAnalysis(BaseModel):
     skills: list[str]
     matches: list[RoleMatch]
+    excluded_roles: list[ExcludedRole]  # too few postings for a stable profile
+    min_role_postings: int

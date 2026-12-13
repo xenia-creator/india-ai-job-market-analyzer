@@ -36,6 +36,5 @@ def test_clusters_report_chosen_k():
     assert len(body["clusters"]) == body["k"]
     chosen = [s for s in body["k_selection"] if s["is_chosen"]]
     assert chosen[0]["k"] == body["k"]
-    scores = {s["k"]: s["silhouette"] for s in body["k_selection"]}
-    k = body["k"]
-    assert scores[k] > scores[k - 1] and scores[k] > scores[k + 1]  # a local peak
+    assert body["k"] == 9  # fixed choice (silhouette is flat), see mining/run.py
+    assert len(body["k_selection"]) == 9  # k = 4..12 all evaluated

@@ -17,7 +17,6 @@ from backend.app.db.engine import get_engine
 from mining.apriori import apriori, association_rules
 from mining.clustering import (
     build_documents,
-    choose_k,
     describe_clusters,
     fit_clusters,
     select_k,
@@ -33,7 +32,11 @@ MIN_SUPPORT = 0.02  # >= 2% of postings: ~188 overall, ~39 in AI & ML
 MIN_CONFIDENCE = 0.4
 MIN_LIFT = 1.5  # keep only clearly positive correlation
 VALIDATION_SUPPORTS = (0.02, 0.01, 0.005)  # lower support = more itemsets = harder test
-K_VALUES = range(4, 13)  # around our 8 roles; readable number of clusters
+K_VALUES = range(4, 13)  # silhouette and ARI reported for each k (evaluation)
+# Silhouette is flat on this text data (about 0.05-0.06 for k = 4..12, differences within
+# sampling noise), so k is a fixed, explained choice: 9 clusters, readable, and the best
+# agreement with our role labels (ARI) in the range. User decision, session 4.
+CHOSEN_K = 9
 SCOPES = ("ALL", "AI & ML", "Data")
 
 
@@ -154,10 +157,10 @@ def mine_scope(conn: Connection, scope: str, transactions: list[set[str]]) -> No
 
 
 def cluster_roles(conn: Connection, postings: pd.DataFrame) -> None:
-    """TF-IDF + k-means; k = silhouette peak with best ARI in K_VALUES; store clusters."""
+    """TF-IDF + k-means with CHOSEN_K clusters; silhouette and ARI for every k in K_VALUES."""
     matrix, vectoriser = vectorise(build_documents(postings))
     scores = select_k(matrix, K_VALUES, postings["role"])
-    k = choose_k(scores)
+    k = CHOSEN_K
     best = scores[scores["k"] == k].iloc[0]
     start = time.perf_counter()
     model = fit_clusters(matrix, k)

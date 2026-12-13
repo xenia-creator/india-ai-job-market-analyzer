@@ -57,7 +57,8 @@ def test_ml_resume_matches_ai_roles():
         body["skills"]
     )
     assert len(body["matches"]) == 3
-    assert body["matches"][0]["role_family"] == "AI & ML"
+    assert body["matches"][0]["role"] == "ml"
+    assert {"role": "nlp", "postings": 80} in body["excluded_roles"]
     scores = [m["score"] for m in body["matches"]]
     assert scores == sorted(scores, reverse=True)
 

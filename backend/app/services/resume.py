@@ -35,6 +35,10 @@ MAX_PDF_BYTES = 5 * 1024 * 1024
 TOP_ROLES = 3
 MAX_MISSING = 10
 MAX_RULES = 5
+# A role profile from fewer postings is noisy and wins too many matches: in a 80/20
+# holdout, NLP (80 postings) was predicted for 8.6% of postings but is 1.2% of them.
+# Normalising for profile size did not fix it; this minimum did (top-1 60.3% -> 62.5%).
+MIN_ROLE_POSTINGS = 100
 
 
 class ResumeError(ValueError):
@@ -160,7 +164,13 @@ def supporting_rules(
 
 def analyse_skills(conn: Connection, skills: set[str]) -> dict:
     """Steps 3-5 for an extracted skill set: top roles, missing skills, rules."""
-    profiles = role_profiles(conn)
+    all_profiles = role_profiles(conn)
+    profiles = {r: p for r, p in all_profiles.items() if p["postings"] >= MIN_ROLE_POSTINGS}
+    excluded = [
+        {"role": r, "postings": p["postings"]}
+        for r, p in sorted(all_profiles.items())
+        if r not in profiles
+    ]
     scored = sorted(
         profiles.items(),
         key=lambda item: weighted_jaccard(skills, item[1]["skills"]),
@@ -185,7 +195,12 @@ def analyse_skills(conn: Connection, skills: set[str]) -> dict:
                 "rules": supporting_rules(conn, profile["role_family"], skills, missing),
             }
         )
-    return {"skills": sorted(skills), "matches": matches}
+    return {
+        "skills": sorted(skills),
+        "matches": matches,
+        "excluded_roles": excluded,
+        "min_role_postings": MIN_ROLE_POSTINGS,
+    }
 
 
 def analyse_pdf(conn: Connection, data: bytes) -> dict:
