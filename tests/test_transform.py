@@ -11,8 +11,11 @@ from etl.transform import (
     filter_recent_postings,
     normalise_skills,
     parse_experience,
+    parse_salary_text,
     reclassify_roles,
     remove_duplicates,
+    salary_text_to_range,
+    select_in_scope_roles,
     select_posting_window,
     skills_from_tags,
 )
@@ -256,3 +259,45 @@ def test_skills_from_tags_fills_only_empty_skill_lists():
     out = skills_from_tags(df)
     assert out["skills_list"].tolist()[:2] == ["['Deep Learning', 'Python']", "['sql']"]
     assert pd.isna(out["skills_list"].iloc[2])
+
+
+def test_salary_text_to_range_lakh_crore_and_rupees():
+    assert salary_text_to_range("12-15 Lacs PA") == (1_200_000, 1_500_000)
+    assert salary_text_to_range("50,000-3 Lacs PA") == (50_000, 300_000)
+    assert salary_text_to_range("5 Lacs-1 Cr PA") == (500_000, 10_000_000)
+    assert salary_text_to_range("8 Lacs PA") == (800_000, 800_000)
+    assert salary_text_to_range("10-20 Lacs PA (Including Variable: 10%)") == (1e6, 2e6)
+    assert salary_text_to_range("Not disclosed") == (None, None)
+
+
+def test_parse_salary_text_fills_numeric_columns():
+    out = parse_salary_text(pd.DataFrame({"salary_text": ["7-9 Lacs PA", "Not disclosed"]}))
+    assert out["salary_min"].iloc[0] == 700_000 and out["salary_max"].iloc[0] == 900_000
+    assert out["salary_is_predicted"].iloc[0] is False
+    assert pd.isna(out["salary_max"].iloc[1])
+
+
+def test_select_in_scope_roles_keeps_data_and_ai_families():
+    df = pd.DataFrame({"role": ["ml", "data analytics", "software engineering", "other"]})
+    out = select_in_scope_roles(df)
+    assert out["role"].tolist() == ["ml", "data analytics"]
+
+
+def test_reclassify_roles_extended_rules():
+    titles = [
+        "Data Platform Engineer",
+        "IN-Senior Associate_Power BI_Data & Analytics_Advisory",
+        "Tableau Developer",
+        "AI Solution Architect",
+        "Senior Scientist",
+        "Sales Manager",
+    ]
+    out = reclassify_roles(pd.DataFrame({"title": titles, "role_category": [None] * 6}))
+    assert out["role"].tolist() == [
+        "data engineering",
+        "data analytics",
+        "data analytics",
+        "ai engineering",
+        "data science",
+        "other",
+    ]

@@ -72,3 +72,10 @@ One line each: date | decision | reason
 2026-12-13 | Fuzzy company threshold 92 -> 95; L&T pinned by override | at 4,300 names, 92-94 merged different firms (Neuron7/Neuron, Zensark/Zensar, Insight Global/Nsight)
 2026-12-13 | load removes dim_company rows no fact uses | entity changes must not leave orphan companies
 2026-12-13 | 31 city aliases added to location_map.csv (delhi ncr, trivandrum, mohali, ...); foreign countries stay unmapped | top unknown tokens in naukri_hf
+2026-12-13 | New transform step parse_salary_text: Naukri "X-Y Lacs PA" -> salary_min/max INR/yr (1 lakh = 100,000, 1 Cr = 10,000,000; a bound with a thousands comma is rupees) | 967 naukri_hf salaries vs 252 from Adzuna
+2026-12-13 | is_staffing_agency = staffing_agencies.csv OR any posting with Naukri consultant flag (404 companies) | user decision; flag covers recruiters the hand list missed
+2026-12-13 | Compare sources and periods by share of postings; no sampling of naukri_hf | user decision; keep all data
+2026-12-13 | Role rules extended (data platform/modelling/ops/steward, tableau/BI, scientist, generic \bai\b, \bml\b); "_" read as space in titles | 'other' was 25% of naukri_hf
+2026-12-13 | New selection step select_in_scope_roles: keep role families AI & ML and Data; drop 'other' and 'software engineering' (3,021 rows) | user decision: outside project scope; generic software roles are not data/AI/ML
+2026-12-13 | Bare title "Analyst" (113) left as 'other' and dropped | mostly finance/operations analysts in this data
+2026-12-13 | load removes dim_role rows no fact uses | dropped roles must not stay in the dimension

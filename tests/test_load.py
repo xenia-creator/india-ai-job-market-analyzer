@@ -2,6 +2,7 @@ import pandas as pd
 
 from etl.load import (
     company_ratings,
+    consultant_entities,
     load_role_families,
     load_skill_category_rules,
     posting_hash,
@@ -43,3 +44,11 @@ def test_company_ratings_prefers_rating_with_most_reviews():
     assert ratings.loc["acme", "rating"] == 4.2
     assert ratings.loc["acme", "review_count"] == 500
     assert "beta" not in ratings.index
+
+
+def test_consultant_entities_from_flag():
+    postings = pd.DataFrame(
+        {"company_entity": ["careernet", "acme", "acme"], "is_consultant": [True, False, None]}
+    )
+    assert consultant_entities(postings) == {"careernet"}
+    assert consultant_entities(postings.drop(columns="is_consultant")) == set()

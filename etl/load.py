@@ -25,7 +25,13 @@ from sqlalchemy import Connection, text
 from backend.app.core.logging import setup_logging
 from backend.app.db.engine import get_engine
 from etl.entity_resolution import resolve_companies
-from etl.transform import STAGING_READERS, _read_map, load_emerging_skills, run_transform
+from etl.transform import (
+    STAGING_READERS,
+    _read_map,
+    load_emerging_skills,
+    load_role_families,
+    run_transform,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -57,11 +63,6 @@ def posting_hash(source: str, title: object, company: object, description: objec
 def load_state_regions() -> dict[str, str]:
     """Concept hierarchy for location: state -> region."""
     return {r["state"]: r["region"] for r in _read_map("state_region.csv")}
-
-
-def load_role_families() -> dict[str, str]:
-    """Concept hierarchy for role: role -> role_family."""
-    return {r["role"]: r["role_family"] for r in _read_map("role_family.csv")}
 
 
 def load_skill_category_rules() -> list[tuple[str, re.Pattern[str]]]:
@@ -204,11 +205,25 @@ def company_ratings(postings: pd.DataFrame) -> pd.DataFrame:
     return result
 
 
+def consultant_entities(postings: pd.DataFrame) -> set[str]:
+    """Company entities that posted as a recruitment consultant (Naukri `consultant` flag).
+
+    Union with the hand-made staffing_agencies.csv gives dim_company.is_staffing_agency.
+    """
+    if "is_consultant" not in postings.columns:
+        return set()
+    flagged = postings["is_consultant"].astype("boolean").fillna(False).astype(bool)
+    entities = set(postings.loc[flagged, "company_entity"])
+    logger.info("consultant_entities: %d companies flagged as consultants", len(entities))
+    return entities
+
+
 def load_dim_company(conn: Connection, postings: pd.DataFrame) -> dict[str, int]:
     """Company dimension: one row per resolved entity (see etl.entity_resolution),
     with AmbitionBox rating and review count where a source provides them."""
     resolved: pd.DataFrame = postings.attrs["companies"]
     entities = resolved.drop_duplicates("entity")[["company_name", "entity", "is_staffing_agency"]]
+    entities["is_staffing_agency"] |= entities["entity"].isin(consultant_entities(postings))
     entities = entities.merge(company_ratings(postings), on="entity", how="left")
     records = [
         {
@@ -362,11 +377,19 @@ def load_fact(conn: Connection, postings: pd.DataFrame, keys: dict) -> dict[str,
             (SELECT 1 FROM warehouse.fact_job_posting f WHERE f.company_key = d.company_key)
         """)
     ).rowcount
+    unused_roles = conn.execute(
+        text("""
+            DELETE FROM warehouse.dim_role d WHERE NOT EXISTS
+            (SELECT 1 FROM warehouse.fact_job_posting f WHERE f.role_key = d.role_key)
+        """)
+    ).rowcount
     logger.info(
-        "load_fact: %d rows upserted, %d stale rows deleted, %d unused companies removed",
+        "load_fact: %d rows upserted, %d stale rows deleted, %d unused companies and "
+        "%d unused roles removed",
         len(rows),
         stale,
         unused,
+        unused_roles,
     )
     result = conn.execute(text("SELECT posting_hash, job_key FROM warehouse.fact_job_posting"))
     return dict(result.all())

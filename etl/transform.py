@@ -40,6 +40,8 @@ SINGLE_PLACE_SOURCES = {"adzuna"}
 MAX_POSTING_AGE_DAYS = 365  # same window as the Adzuna max_days_old filter
 RECENCY_FILTER_SOURCES = {"adzuna"}  # the 365-day rule applies to these sources only
 POSTING_WINDOW_START = {"naukri_hf": date(2024, 7, 1)}  # older postings (and 1970 dates) dropped
+IN_SCOPE_ROLE_FAMILIES = {"AI & ML", "Data"}  # project scope: data / AI / ML roles only
+SALARY_UNITS = {"lac": 100_000, "lacs": 100_000, "lakh": 100_000, "cr": 10_000_000}
 MIN_ANNUAL_SALARY = 50_000  # INR per year; below this the figure is not yearly pay
 MAX_ANNUAL_SALARY = 20_000_000
 TEXT_MIN_OCCURRENCES = 5  # seed frequency for a skill to be matched in free text
@@ -468,8 +470,33 @@ def reclassify_roles(df: pd.DataFrame, rules=None) -> pd.DataFrame:
     return out
 
 
+def load_role_families() -> dict[str, str]:
+    """Concept hierarchy for role: role -> role_family."""
+    return {r["role"]: r["role_family"] for r in _read_map("role_family.csv")}
+
+
+def select_in_scope_roles(df: pd.DataFrame, families=None, keep=None) -> pd.DataFrame:
+    """KDD data selection: keep only postings whose role belongs to the project scope
+    (role families AI & ML and Data). Sales, HR, finance, support and generic software
+    postings that a 'data scientist' search also returns are dropped. Needs reclassify_roles.
+    """
+    families = families or load_role_families()
+    keep = IN_SCOPE_ROLE_FAMILIES if keep is None else keep
+    in_scope = df["role"].map(families).isin(keep)
+    out = df[in_scope].reset_index(drop=True)
+    _log_step(
+        "select_in_scope_roles",
+        len(df),
+        len(out),
+        kept_families=sorted(keep),
+        dropped_by_role=df.loc[~in_scope, "role"].value_counts().to_dict(),
+    )
+    return out
+
+
 def _classify_title(title: object, original: object, rules) -> str:
-    text = "" if _is_missing(title) else str(title).lower()
+    # "_" is a word character: "associate_power bi_data" must still match "power bi"
+    text = "" if _is_missing(title) else str(title).lower().replace("_", " ")
     for regex, role in rules:
         if regex.search(text):
             return role
@@ -578,6 +605,62 @@ def filter_recent_postings(
     return out
 
 
+SALARY_BOUND = re.compile(r"([\d.,]+)\s*(lacs?|lakh|cr)?", re.IGNORECASE)
+
+
+def salary_text_to_range(text_: object) -> tuple[float | None, float | None]:
+    """Turn Naukri salary text into (min, max) INR per year.
+
+    "12-15 Lacs PA" -> (1,200,000, 1,500,000); "50,000-3 Lacs PA" -> (50,000, 300,000);
+    "5 Lacs-1 Cr PA" -> (500,000, 10,000,000). A bound without its own unit takes the
+    last unit written, unless it has a thousands comma (then it is already rupees).
+    "Not disclosed", "Unpaid" and text without "PA" give (None, None).
+    """
+    if _is_missing(text_) or "pa" not in str(text_).lower():
+        return None, None
+    figures = str(text_).lower().split("(")[0]  # drop "(Including Variable: 10%)"
+    bounds = SALARY_BOUND.findall(figures)[:2]
+    if not bounds:
+        return None, None
+    last_unit = next((unit for _, unit in reversed(bounds) if unit), "")
+    values = []
+    for number, unit in bounds:
+        own_unit = unit or ("" if "," in number else last_unit)
+        values.append(float(number.replace(",", "")) * SALARY_UNITS.get(own_unit, 1))
+    return min(values), max(values)
+
+
+def parse_salary_text(df: pd.DataFrame) -> pd.DataFrame:
+    """KDD data transformation: derive numeric salary_min / salary_max (INR per year) from
+    the text salary of Naukri HF ("X-Y Lacs PA", 1 lakh = 100,000).
+
+    Only rows with no numeric salary are filled; parsed salaries are advertised, so
+    salary_is_predicted is false for them. Sources without `salary_text` pass through.
+    """
+    if "salary_text" not in df.columns:
+        _log_step("parse_salary_text", len(df), len(df), skipped="no salary_text column")
+        return df
+    out = df.copy()
+    for col in ("salary_min", "salary_max", "salary_is_predicted"):
+        if col not in out:
+            out[col] = None
+    ranges = [salary_text_to_range(t) for t in out["salary_text"]]
+    parsed = pd.Series([lo is not None for lo, _ in ranges], index=out.index)
+    fill = parsed & pd.to_numeric(out["salary_max"], errors="coerce").isna()
+    out.loc[fill, "salary_min"] = [lo for (lo, _), f in zip(ranges, fill, strict=True) if f]
+    out.loc[fill, "salary_max"] = [hi for (_, hi), f in zip(ranges, fill, strict=True) if f]
+    out.loc[fill, "salary_is_predicted"] = False
+    _log_step(
+        "parse_salary_text",
+        len(df),
+        len(out),
+        parsed=int(fill.sum()),
+        not_disclosed=int(out["salary_text"].eq("Not disclosed").sum()),
+        unparsed_other=int((~parsed & out["salary_text"].ne("Not disclosed")).sum()),
+    )
+    return out
+
+
 def clean_salary(df: pd.DataFrame, low: float = MIN_ANNUAL_SALARY, high: float = MAX_ANNUAL_SALARY):
     """KDD data cleaning: keep only plausible, advertised annual INR salaries.
 
@@ -643,6 +726,8 @@ def run_transform(df: pd.DataFrame) -> pd.DataFrame:
     df = clean_locations(df)
     df = normalise_skills(df)
     df = reclassify_roles(df)
+    df = select_in_scope_roles(df)
+    df = parse_salary_text(df)
     df = clean_salary(df)
     return remove_duplicates(df)
 
