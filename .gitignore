@@ -8,3 +8,4 @@ node_modules/
 data/seed/aijobs_dataset.csv
 data/seed/naukri_data_scientist.jsonl
 frontend/dist/
+exports/

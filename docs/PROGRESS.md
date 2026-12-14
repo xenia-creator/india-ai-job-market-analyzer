@@ -3,37 +3,34 @@
 ## Done
 - S1-S3: config, staging, KDD transform steps, Adzuna + naukri_hf sources, star schema,
   entity resolution, staffing agencies, re-runnable load. Fact 9,453 postings, 2024-07..2026-12
-- S4 OLAP: full CUBE (32 cuboids), iceberg k=10, skill cube, ROLLUP hierarchy cubes (192, 54),
-  exact multi-city averages, skill penetration trend with query-bias flag; /olap API
-- S4 mining: own Apriori = mlxtend apriori = fpgrowth; rules sup 0.02 / conf 0.4 / lift 1.5
-  (ALL 34, AI & ML 137, Data 24); k-means TF-IDF, k by mean ARI over 5 seeds (S5)
-- S5 resume: POST /resume/analyze, PDF in memory only; weighted Jaccard ranking, coverage
-  shown; roles need >= 100 postings; "To add" skips recommend_exclude + soft skills; Why rules
-  point at To-add skills, by confidence, umbrella-only dropped
-- S5 data: title-like terms as noise; plural aliases merged (dim_skill 4,757 distinct skills);
-  app.pipeline_step records per-step row counts on every load
-- S5 frontend (React + Vite + ECharts, tokens.css): Dashboard, Trends, Cube Explorer, Skill
-  Patterns (umbrella toggle), Role Clusters (distinctive skills, named cards), Resume Check
-  (sample resume), KDD Pipeline (horizontal step bars). Loading/empty/error states on every
-  page, per-page error boundary. pytest 77 pass, tsc clean
-- Run: python -m etl.load; python -m mining.run; uvicorn backend.app.main:app; cd frontend && npm run dev
+- S4 OLAP: full CUBE (32 cuboids), iceberg k=10, skill cube, ROLLUP hierarchy cubes; /olap API
+- S4-S5 mining: own Apriori = mlxtend = fpgrowth; rules sup 0.02 / conf 0.4 / lift 1.5;
+  k-means TF-IDF, k by mean ARI over 5 seeds
+- S5 resume: POST /resume/analyze, PDF in memory only, weighted Jaccard, To-add + Why rules
+- S5 frontend: Dashboard, Trends, Cube Explorer, Skill Patterns, Role Clusters, Resume Check,
+  KDD Pipeline; loading/empty/error states, per-page error boundary
+- S7 DAV: analysis/dav_analysis.ipynb (data quality, descriptive stats, 11 figures in
+  docs/dav/figures, Spearman / Kruskal-Wallis / chi-square, IQR outliers), findings.md;
+  JSON analysis/output/dav_stats.json served by GET /stats; Statistics page (5 sections,
+  role filter, per-role trend lines); Tableau export (python -m analysis.tableau_export)
+  + docs/dav/tableau_guide.md; README.md. pytest 88 pass, tsc clean
+- Run: etl.load; mining.run; analysis.dav_stats; uvicorn backend.app.main:app; npm run dev
 
-## Final figures (after the 58-skill merge and 5-seed k selection)
-- Postings 9,453; companies 3,614; staffing agencies 404; distinct skills 4,757
+## Final figures
+- Postings 9,453; companies 3,614; agencies 404; skills 4,757; salary in 1,191 postings
 - Rules (all / umbrella hidden): ALL 34 / 25, AI & ML 137 / 129, Data 24 / 20
-- k = 4 (rule: k=9 mean ARI 0.30 ± 0.03 vs best k=4 0.39 ± 0.08); final model
-  random_state 46: silhouette 0.050, ARI 0.42
-- GenAI penetration 2024-Q3 -> 2026-Q4 (excl. GenAI query): ML 1.0% -> 31.0% (28.1%),
-  data science 0.6% -> 19.8% (19.2%)
+- k = 4 (mean ARI 0.39 ± 0.08); final model random_state 46: silhouette 0.050, ARI 0.42
+- DAV: median salary 15.0 LPA; Spearman rho 0.59 (n 1,034); Kruskal H 192.6, eps² 0.16;
+  chi-square 234.4, Cramér's V 0.09 (weak); 35 IQR outliers, all > 42 LPA
 
 ## Next
-- Viva prep: walkthrough script per syllabus unit; screenshots of each page
+- Decide on data files tracked in git (README says they are not in the repo)
+- Build the Tableau Public dashboard from the guide; viva and DAV report screenshots
 
 ## Open issues
-- Each quarter is ~one source: within-role shares + bias flag; 2025-Q4/2026-Q1 < 30 postings
-- naukri_hf is 77% of facts, so 'ALL' rules lean towards data science
-- Silhouette flat (0.047-0.060), rises with k; k=4 ARI unstable across seeds (± 0.08);
-  k=4 merges vision, NLP and GenAI into one AI cluster (Azure DE stays separate)
+- data/seed/indian_jobs.csv and naukri_data_scientist.jsonl are tracked and already on GitHub
+- Each quarter is ~one source; 2025-Q4/2026-Q1 < 30 postings; naukri_hf 77% of facts
+- k=4 ARI unstable across seeds (± 0.08); merges vision, NLP and GenAI into one cluster
 - Chrome screenshots time out here (UI checked via DOM); JS bundle ~1 MB, not split
-- Seed has no salary; ~1,000 postings without city; cross-source duplicates not checked
+- Dashboard salary KPI uses 1,187 (salary_min only), Statistics 1,191 (min or max)
 - Postgres password appeared once in session 1 tool output; consider rotating

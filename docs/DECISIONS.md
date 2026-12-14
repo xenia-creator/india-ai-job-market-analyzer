@@ -150,3 +150,6 @@ One line each: date | decision | reason
 2026-12-15 | BoxplotChart registered in the shared ECharts wrapper | needed for salary boxplots; other pages unchanged
 2026-12-15 | Accepted: test conclusions generated and stored in the JSON | user decision
 2026-12-15 | Scatter trend line per role (trend_lines in dav_stats.json: slope, intercept, n); role with n < 30 shows the all-roles line labelled "too few salaries"; n = postings with salary and min experience (the points the line is fitted on) | user decision; threshold counts what the fit uses
+2026-12-15 | Tableau export: postings.csv / posting_skills.csv / posting_locations.csv related on posting_id (relationships, not joins); weight = 1 / n cities | Tableau Public cannot read Postgres; keeps each table at its own grain
+2026-12-15 | first_city = the posting's city with most postings overall (ties alphabetical), state/region from it | bridge_job_location keeps no listing order
+2026-12-15 | exports/ gitignored; Tableau guide warns that Tableau Public publishes the data (HF CC BY-NC, Adzuna terms) | publishing is the user's call
