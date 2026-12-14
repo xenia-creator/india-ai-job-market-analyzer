@@ -1,0 +1,10088 @@
+{
+ "generated_at": "2026-12-14T18:07:56+00:00",
+ "salary_n": 1191,
+ "salary_unit": "LPA (lakh INR per year, midpoint of advertised range)",
+ "roles": [
+  "data analytics",
+  "data engineering",
+  "data science",
+  "ml",
+  "ai engineering",
+  "generative ai",
+  "nlp",
+  "computer vision"
+ ],
+ "regions": [
+  "North",
+  "South",
+  "East",
+  "West",
+  "Central"
+ ],
+ "data_quality": {
+  "missing": [
+   {
+    "source": "naukri_seed",
+    "stage": "before",
+    "n_rows": 1301,
+    "company": 0.2,
+    "location": 0.2,
+    "min_experience": 30.1,
+    "salary": 100.0,
+    "skills": 0.0
+   },
+   {
+    "source": "naukri_seed",
+    "stage": "after",
+    "n_rows": 1213,
+    "company": 0.0,
+    "location": 0.5,
+    "min_experience": 0.2,
+    "salary": 100.0,
+    "skills": 0.0
+   },
+   {
+    "source": "naukri_hf",
+    "stage": "before",
+    "n_rows": 13691,
+    "company": 0.0,
+    "location": 0.0,
+    "min_experience": 100.0,
+    "salary": 90.7,
+    "skills": 0.4
+   },
+   {
+    "source": "naukri_hf",
+    "stage": "after",
+    "n_rows": 7283,
+    "company": 0.0,
+    "location": 6.5,
+    "min_experience": 0.0,
+    "salary": 87.1,
+    "skills": 0.2
+   },
+   {
+    "source": "adzuna",
+    "stage": "before",
+    "n_rows": 1135,
+    "company": 0.0,
+    "location": 0.0,
+    "min_experience": 100.0,
+    "salary": 73.9,
+    "skills": 100.0
+   },
+   {
+    "source": "adzuna",
+    "stage": "after",
+    "n_rows": 957,
+    "company": 0.0,
+    "location": 36.6,
+    "min_experience": 74.2,
+    "salary": 74.0,
+    "skills": 6.9
+   }
+  ],
+  "cleaning": [
+   {
+    "source": "naukri_seed",
+    "raw_rows": 1301,
+    "out_of_window": 0,
+    "out_of_scope_roles": 64,
+    "duplicates_removed": 24,
+    "final_rows": 1213,
+    "location_tokens_raw": 254,
+    "cities_after": 33,
+    "multi_city_rows": 404,
+    "experience_from_text": 389,
+    "experience_still_missing": 2,
+    "salary_text_parsed": 0,
+    "salary_not_disclosed": 0,
+    "salary_invalid_nulled": 0,
+    "skills_raw": 1632,
+    "skills_after": 1472,
+    "skill_aliases_applied": 1396,
+    "skill_noise_removed": 1207
+   },
+   {
+    "source": "naukri_hf",
+    "raw_rows": 13691,
+    "out_of_window": 3255,
+    "out_of_scope_roles": 2772,
+    "duplicates_removed": 381,
+    "final_rows": 7283,
+    "location_tokens_raw": 666,
+    "cities_after": 64,
+    "multi_city_rows": 1687,
+    "experience_from_text": 10432,
+    "experience_still_missing": 4,
+    "salary_text_parsed": 967,
+    "salary_not_disclosed": 6697,
+    "salary_invalid_nulled": 1,
+    "skills_raw": 6200,
+    "skills_after": 6001,
+    "skill_aliases_applied": 3716,
+    "skill_noise_removed": 11157
+   },
+   {
+    "source": "adzuna",
+    "raw_rows": 1135,
+    "out_of_window": 29,
+    "out_of_scope_roles": 85,
+    "duplicates_removed": 64,
+    "final_rows": 957,
+    "location_tokens_raw": 64,
+    "cities_after": 32,
+    "multi_city_rows": 0,
+    "experience_from_text": 275,
+    "experience_still_missing": 831,
+    "salary_text_parsed": 0,
+    "salary_not_disclosed": 0,
+    "salary_invalid_nulled": 5,
+    "skills_raw": 188,
+    "skills_after": 164,
+    "skill_aliases_applied": 1556,
+    "skill_noise_removed": 0
+   }
+  ]
+ },
+ "descriptive": {
+  "postings_total": 9453,
+  "postings_by_role": [
+   {
+    "name": "data analytics",
+    "postings": 2053
+   },
+   {
+    "name": "data engineering",
+    "postings": 3837
+   },
+   {
+    "name": "data science",
+    "postings": 1621
+   },
+   {
+    "name": "ml",
+    "postings": 1004
+   },
+   {
+    "name": "ai engineering",
+    "postings": 288
+   },
+   {
+    "name": "generative ai",
+    "postings": 397
+   },
+   {
+    "name": "nlp",
+    "postings": 80
+   },
+   {
+    "name": "computer vision",
+    "postings": 173
+   }
+  ],
+  "postings_by_source": [
+   {
+    "name": "naukri_hf",
+    "postings": 7283
+   },
+   {
+    "name": "naukri_seed",
+    "postings": 1213
+   },
+   {
+    "name": "adzuna",
+    "postings": 957
+   }
+  ],
+  "postings_by_quarter": [
+   {
+    "name": "2024-Q3",
+    "postings": 970
+   },
+   {
+    "name": "2024-Q4",
+    "postings": 6313
+   },
+   {
+    "name": "2025-Q4",
+    "postings": 4
+   },
+   {
+    "name": "2026-Q1",
+    "postings": 28
+   },
+   {
+    "name": "2026-Q2",
+    "postings": 1292
+   },
+   {
+    "name": "2026-Q3",
+    "postings": 191
+   },
+   {
+    "name": "2026-Q4",
+    "postings": 655
+   }
+  ],
+  "salary_overall": {
+   "n": 1191,
+   "min": 0.65,
+   "q1": 9.5,
+   "median": 15.0,
+   "q3": 22.5,
+   "max": 115.0,
+   "mean": 17.34,
+   "iqr": 13.0,
+   "lower_fence": -10.0,
+   "upper_fence": 42.0
+  },
+  "salary_by_role": [
+   {
+    "role": "data analytics",
+    "n": 280,
+    "min": 1.68,
+    "q1": 4.75,
+    "median": 8.5,
+    "q3": 13.62,
+    "max": 80.0,
+    "mean": 10.65,
+    "iqr": 8.88,
+    "lower_fence": -8.56,
+    "upper_fence": 26.94
+   },
+   {
+    "role": "data engineering",
+    "n": 482,
+    "min": 0.88,
+    "q1": 13.0,
+    "median": 18.38,
+    "q3": 25.0,
+    "max": 115.0,
+    "mean": 19.87,
+    "iqr": 12.0,
+    "lower_fence": -5.0,
+    "upper_fence": 43.0
+   },
+   {
+    "role": "data science",
+    "n": 182,
+    "min": 0.65,
+    "q1": 11.0,
+    "median": 17.0,
+    "q3": 25.44,
+    "max": 115.0,
+    "mean": 19.71,
+    "iqr": 14.44,
+    "lower_fence": -10.66,
+    "upper_fence": 47.09
+   },
+   {
+    "role": "ml",
+    "n": 116,
+    "min": 0.65,
+    "q1": 9.61,
+    "median": 15.25,
+    "q3": 23.0,
+    "max": 47.5,
+    "mean": 17.26,
+    "iqr": 13.39,
+    "lower_fence": -10.47,
+    "upper_fence": 43.08
+   },
+   {
+    "role": "ai engineering",
+    "n": 42,
+    "min": 2.16,
+    "q1": 9.0,
+    "median": 14.5,
+    "q3": 20.38,
+    "max": 60.0,
+    "mean": 17.04,
+    "iqr": 11.38,
+    "lower_fence": -8.06,
+    "upper_fence": 37.44
+   },
+   {
+    "role": "generative ai",
+    "n": 62,
+    "min": 0.9,
+    "q1": 9.0,
+    "median": 20.0,
+    "q3": 27.5,
+    "max": 72.5,
+    "mean": 20.29,
+    "iqr": 18.5,
+    "lower_fence": -18.75,
+    "upper_fence": 55.25
+   },
+   {
+    "role": "nlp",
+    "n": 4,
+    "min": 6.0,
+    "q1": 7.12,
+    "median": 8.38,
+    "q3": 16.94,
+    "max": 40.0,
+    "mean": 15.69,
+    "iqr": 9.81,
+    "lower_fence": -7.59,
+    "upper_fence": 31.66
+   },
+   {
+    "role": "computer vision",
+    "n": 23,
+    "min": 1.0,
+    "q1": 6.75,
+    "median": 22.5,
+    "q3": 30.0,
+    "max": 50.0,
+    "mean": 20.54,
+    "iqr": 23.25,
+    "lower_fence": -28.12,
+    "upper_fence": 64.88
+   }
+  ],
+  "salary_by_source": [
+   {
+    "name": "adzuna",
+    "n": 252
+   },
+   {
+    "name": "naukri_hf",
+    "n": 939
+   }
+  ],
+  "min_experience": {
+   "n": 8738,
+   "min": 0.0,
+   "q1": 2.0,
+   "median": 4.0,
+   "q3": 6.0,
+   "max": 20.0,
+   "mean": 4.32,
+   "iqr": 4.0,
+   "lower_fence": -4.0,
+   "upper_fence": 12.0
+  },
+  "max_experience": {
+   "n": 8738,
+   "min": 0.0,
+   "q1": 5.0,
+   "median": 8.0,
+   "q3": 10.0,
+   "max": 30.0,
+   "mean": 8.01,
+   "iqr": 5.0,
+   "lower_fence": -2.5,
+   "upper_fence": 17.5
+  },
+  "experience_known": 8738
+ },
+ "salary_histogram": {
+  "ALL": [
+   {
+    "from": 0.0,
+    "label": "0-2.5",
+    "count": 35
+   },
+   {
+    "from": 2.5,
+    "label": "2.5-5",
+    "count": 86
+   },
+   {
+    "from": 5.0,
+    "label": "5-7.5",
+    "count": 99
+   },
+   {
+    "from": 7.5,
+    "label": "7.5-10",
+    "count": 93
+   },
+   {
+    "from": 10.0,
+    "label": "10-12.5",
+    "count": 124
+   },
+   {
+    "from": 12.5,
+    "label": "12.5-15",
+    "count": 122
+   },
+   {
+    "from": 15.0,
+    "label": "15-17.5",
+    "count": 122
+   },
+   {
+    "from": 17.5,
+    "label": "17.5-20",
+    "count": 85
+   },
+   {
+    "from": 20.0,
+    "label": "20-22.5",
+    "count": 80
+   },
+   {
+    "from": 22.5,
+    "label": "22.5-25",
+    "count": 85
+   },
+   {
+    "from": 25.0,
+    "label": "25-27.5",
+    "count": 57
+   },
+   {
+    "from": 27.5,
+    "label": "27.5-30",
+    "count": 68
+   },
+   {
+    "from": 30.0,
+    "label": "30-32.5",
+    "count": 25
+   },
+   {
+    "from": 32.5,
+    "label": "32.5-35",
+    "count": 31
+   },
+   {
+    "from": 35.0,
+    "label": "35-37.5",
+    "count": 12
+   },
+   {
+    "from": 37.5,
+    "label": "37.5-40",
+    "count": 21
+   },
+   {
+    "from": 40.0,
+    "label": "40-42.5",
+    "count": 11
+   },
+   {
+    "from": 42.5,
+    "label": "42.5-45",
+    "count": 3
+   },
+   {
+    "from": 45.0,
+    "label": "45-47.5",
+    "count": 5
+   },
+   {
+    "from": 47.5,
+    "label": "47.5-50",
+    "count": 5
+   },
+   {
+    "from": 50.0,
+    "label": "50-52.5",
+    "count": 4
+   },
+   {
+    "from": 52.5,
+    "label": "52.5-55",
+    "count": 0
+   },
+   {
+    "from": 55.0,
+    "label": "55-57.5",
+    "count": 2
+   },
+   {
+    "from": 57.5,
+    "label": "57.5-60",
+    "count": 2
+   },
+   {
+    "from": 60.0,
+    "label": "60+",
+    "count": 14
+   }
+  ],
+  "data analytics": [
+   {
+    "from": 0.0,
+    "label": "0-2.5",
+    "count": 12
+   },
+   {
+    "from": 2.5,
+    "label": "2.5-5",
+    "count": 63
+   },
+   {
+    "from": 5.0,
+    "label": "5-7.5",
+    "count": 48
+   },
+   {
+    "from": 7.5,
+    "label": "7.5-10",
+    "count": 39
+   },
+   {
+    "from": 10.0,
+    "label": "10-12.5",
+    "count": 29
+   },
+   {
+    "from": 12.5,
+    "label": "12.5-15",
+    "count": 25
+   },
+   {
+    "from": 15.0,
+    "label": "15-17.5",
+    "count": 17
+   },
+   {
+    "from": 17.5,
+    "label": "17.5-20",
+    "count": 14
+   },
+   {
+    "from": 20.0,
+    "label": "20-22.5",
+    "count": 9
+   },
+   {
+    "from": 22.5,
+    "label": "22.5-25",
+    "count": 5
+   },
+   {
+    "from": 25.0,
+    "label": "25-27.5",
+    "count": 4
+   },
+   {
+    "from": 27.5,
+    "label": "27.5-30",
+    "count": 5
+   },
+   {
+    "from": 30.0,
+    "label": "30-32.5",
+    "count": 4
+   },
+   {
+    "from": 32.5,
+    "label": "32.5-35",
+    "count": 1
+   },
+   {
+    "from": 35.0,
+    "label": "35-37.5",
+    "count": 1
+   },
+   {
+    "from": 37.5,
+    "label": "37.5-40",
+    "count": 1
+   },
+   {
+    "from": 40.0,
+    "label": "40-42.5",
+    "count": 0
+   },
+   {
+    "from": 42.5,
+    "label": "42.5-45",
+    "count": 1
+   },
+   {
+    "from": 45.0,
+    "label": "45-47.5",
+    "count": 0
+   },
+   {
+    "from": 47.5,
+    "label": "47.5-50",
+    "count": 0
+   },
+   {
+    "from": 50.0,
+    "label": "50-52.5",
+    "count": 1
+   },
+   {
+    "from": 52.5,
+    "label": "52.5-55",
+    "count": 0
+   },
+   {
+    "from": 55.0,
+    "label": "55-57.5",
+    "count": 0
+   },
+   {
+    "from": 57.5,
+    "label": "57.5-60",
+    "count": 0
+   },
+   {
+    "from": 60.0,
+    "label": "60+",
+    "count": 1
+   }
+  ],
+  "data engineering": [
+   {
+    "from": 0.0,
+    "label": "0-2.5",
+    "count": 10
+   },
+   {
+    "from": 2.5,
+    "label": "2.5-5",
+    "count": 9
+   },
+   {
+    "from": 5.0,
+    "label": "5-7.5",
+    "count": 13
+   },
+   {
+    "from": 7.5,
+    "label": "7.5-10",
+    "count": 19
+   },
+   {
+    "from": 10.0,
+    "label": "10-12.5",
+    "count": 48
+   },
+   {
+    "from": 12.5,
+    "label": "12.5-15",
+    "count": 57
+   },
+   {
+    "from": 15.0,
+    "label": "15-17.5",
+    "count": 67
+   },
+   {
+    "from": 17.5,
+    "label": "17.5-20",
+    "count": 46
+   },
+   {
+    "from": 20.0,
+    "label": "20-22.5",
+    "count": 45
+   },
+   {
+    "from": 22.5,
+    "label": "22.5-25",
+    "count": 45
+   },
+   {
+    "from": 25.0,
+    "label": "25-27.5",
+    "count": 31
+   },
+   {
+    "from": 27.5,
+    "label": "27.5-30",
+    "count": 35
+   },
+   {
+    "from": 30.0,
+    "label": "30-32.5",
+    "count": 7
+   },
+   {
+    "from": 32.5,
+    "label": "32.5-35",
+    "count": 18
+   },
+   {
+    "from": 35.0,
+    "label": "35-37.5",
+    "count": 5
+   },
+   {
+    "from": 37.5,
+    "label": "37.5-40",
+    "count": 9
+   },
+   {
+    "from": 40.0,
+    "label": "40-42.5",
+    "count": 1
+   },
+   {
+    "from": 42.5,
+    "label": "42.5-45",
+    "count": 2
+   },
+   {
+    "from": 45.0,
+    "label": "45-47.5",
+    "count": 2
+   },
+   {
+    "from": 47.5,
+    "label": "47.5-50",
+    "count": 2
+   },
+   {
+    "from": 50.0,
+    "label": "50-52.5",
+    "count": 1
+   },
+   {
+    "from": 52.5,
+    "label": "52.5-55",
+    "count": 0
+   },
+   {
+    "from": 55.0,
+    "label": "55-57.5",
+    "count": 2
+   },
+   {
+    "from": 57.5,
+    "label": "57.5-60",
+    "count": 1
+   },
+   {
+    "from": 60.0,
+    "label": "60+",
+    "count": 7
+   }
+  ],
+  "data science": [
+   {
+    "from": 0.0,
+    "label": "0-2.5",
+    "count": 1
+   },
+   {
+    "from": 2.5,
+    "label": "2.5-5",
+    "count": 8
+   },
+   {
+    "from": 5.0,
+    "label": "5-7.5",
+    "count": 9
+   },
+   {
+    "from": 7.5,
+    "label": "7.5-10",
+    "count": 12
+   },
+   {
+    "from": 10.0,
+    "label": "10-12.5",
+    "count": 25
+   },
+   {
+    "from": 12.5,
+    "label": "12.5-15",
+    "count": 18
+   },
+   {
+    "from": 15.0,
+    "label": "15-17.5",
+    "count": 21
+   },
+   {
+    "from": 17.5,
+    "label": "17.5-20",
+    "count": 12
+   },
+   {
+    "from": 20.0,
+    "label": "20-22.5",
+    "count": 14
+   },
+   {
+    "from": 22.5,
+    "label": "22.5-25",
+    "count": 13
+   },
+   {
+    "from": 25.0,
+    "label": "25-27.5",
+    "count": 8
+   },
+   {
+    "from": 27.5,
+    "label": "27.5-30",
+    "count": 14
+   },
+   {
+    "from": 30.0,
+    "label": "30-32.5",
+    "count": 6
+   },
+   {
+    "from": 32.5,
+    "label": "32.5-35",
+    "count": 4
+   },
+   {
+    "from": 35.0,
+    "label": "35-37.5",
+    "count": 2
+   },
+   {
+    "from": 37.5,
+    "label": "37.5-40",
+    "count": 4
+   },
+   {
+    "from": 40.0,
+    "label": "40-42.5",
+    "count": 5
+   },
+   {
+    "from": 42.5,
+    "label": "42.5-45",
+    "count": 0
+   },
+   {
+    "from": 45.0,
+    "label": "45-47.5",
+    "count": 1
+   },
+   {
+    "from": 47.5,
+    "label": "47.5-50",
+    "count": 0
+   },
+   {
+    "from": 50.0,
+    "label": "50-52.5",
+    "count": 0
+   },
+   {
+    "from": 52.5,
+    "label": "52.5-55",
+    "count": 0
+   },
+   {
+    "from": 55.0,
+    "label": "55-57.5",
+    "count": 0
+   },
+   {
+    "from": 57.5,
+    "label": "57.5-60",
+    "count": 1
+   },
+   {
+    "from": 60.0,
+    "label": "60+",
+    "count": 4
+   }
+  ],
+  "ml": [
+   {
+    "from": 0.0,
+    "label": "0-2.5",
+    "count": 6
+   },
+   {
+    "from": 2.5,
+    "label": "2.5-5",
+    "count": 2
+   },
+   {
+    "from": 5.0,
+    "label": "5-7.5",
+    "count": 11
+   },
+   {
+    "from": 7.5,
+    "label": "7.5-10",
+    "count": 11
+   },
+   {
+    "from": 10.0,
+    "label": "10-12.5",
+    "count": 13
+   },
+   {
+    "from": 12.5,
+    "label": "12.5-15",
+    "count": 12
+   },
+   {
+    "from": 15.0,
+    "label": "15-17.5",
+    "count": 8
+   },
+   {
+    "from": 17.5,
+    "label": "17.5-20",
+    "count": 10
+   },
+   {
+    "from": 20.0,
+    "label": "20-22.5",
+    "count": 3
+   },
+   {
+    "from": 22.5,
+    "label": "22.5-25",
+    "count": 13
+   },
+   {
+    "from": 25.0,
+    "label": "25-27.5",
+    "count": 6
+   },
+   {
+    "from": 27.5,
+    "label": "27.5-30",
+    "count": 6
+   },
+   {
+    "from": 30.0,
+    "label": "30-32.5",
+    "count": 3
+   },
+   {
+    "from": 32.5,
+    "label": "32.5-35",
+    "count": 4
+   },
+   {
+    "from": 35.0,
+    "label": "35-37.5",
+    "count": 1
+   },
+   {
+    "from": 37.5,
+    "label": "37.5-40",
+    "count": 4
+   },
+   {
+    "from": 40.0,
+    "label": "40-42.5",
+    "count": 0
+   },
+   {
+    "from": 42.5,
+    "label": "42.5-45",
+    "count": 0
+   },
+   {
+    "from": 45.0,
+    "label": "45-47.5",
+    "count": 1
+   },
+   {
+    "from": 47.5,
+    "label": "47.5-50",
+    "count": 2
+   },
+   {
+    "from": 50.0,
+    "label": "50-52.5",
+    "count": 0
+   },
+   {
+    "from": 52.5,
+    "label": "52.5-55",
+    "count": 0
+   },
+   {
+    "from": 55.0,
+    "label": "55-57.5",
+    "count": 0
+   },
+   {
+    "from": 57.5,
+    "label": "57.5-60",
+    "count": 0
+   },
+   {
+    "from": 60.0,
+    "label": "60+",
+    "count": 0
+   }
+  ],
+  "ai engineering": [
+   {
+    "from": 0.0,
+    "label": "0-2.5",
+    "count": 1
+   },
+   {
+    "from": 2.5,
+    "label": "2.5-5",
+    "count": 1
+   },
+   {
+    "from": 5.0,
+    "label": "5-7.5",
+    "count": 7
+   },
+   {
+    "from": 7.5,
+    "label": "7.5-10",
+    "count": 4
+   },
+   {
+    "from": 10.0,
+    "label": "10-12.5",
+    "count": 4
+   },
+   {
+    "from": 12.5,
+    "label": "12.5-15",
+    "count": 5
+   },
+   {
+    "from": 15.0,
+    "label": "15-17.5",
+    "count": 6
+   },
+   {
+    "from": 17.5,
+    "label": "17.5-20",
+    "count": 1
+   },
+   {
+    "from": 20.0,
+    "label": "20-22.5",
+    "count": 3
+   },
+   {
+    "from": 22.5,
+    "label": "22.5-25",
+    "count": 1
+   },
+   {
+    "from": 25.0,
+    "label": "25-27.5",
+    "count": 1
+   },
+   {
+    "from": 27.5,
+    "label": "27.5-30",
+    "count": 2
+   },
+   {
+    "from": 30.0,
+    "label": "30-32.5",
+    "count": 1
+   },
+   {
+    "from": 32.5,
+    "label": "32.5-35",
+    "count": 1
+   },
+   {
+    "from": 35.0,
+    "label": "35-37.5",
+    "count": 0
+   },
+   {
+    "from": 37.5,
+    "label": "37.5-40",
+    "count": 1
+   },
+   {
+    "from": 40.0,
+    "label": "40-42.5",
+    "count": 1
+   },
+   {
+    "from": 42.5,
+    "label": "42.5-45",
+    "count": 0
+   },
+   {
+    "from": 45.0,
+    "label": "45-47.5",
+    "count": 1
+   },
+   {
+    "from": 47.5,
+    "label": "47.5-50",
+    "count": 0
+   },
+   {
+    "from": 50.0,
+    "label": "50-52.5",
+    "count": 0
+   },
+   {
+    "from": 52.5,
+    "label": "52.5-55",
+    "count": 0
+   },
+   {
+    "from": 55.0,
+    "label": "55-57.5",
+    "count": 0
+   },
+   {
+    "from": 57.5,
+    "label": "57.5-60",
+    "count": 0
+   },
+   {
+    "from": 60.0,
+    "label": "60+",
+    "count": 1
+   }
+  ],
+  "generative ai": [
+   {
+    "from": 0.0,
+    "label": "0-2.5",
+    "count": 4
+   },
+   {
+    "from": 2.5,
+    "label": "2.5-5",
+    "count": 2
+   },
+   {
+    "from": 5.0,
+    "label": "5-7.5",
+    "count": 5
+   },
+   {
+    "from": 7.5,
+    "label": "7.5-10",
+    "count": 6
+   },
+   {
+    "from": 10.0,
+    "label": "10-12.5",
+    "count": 3
+   },
+   {
+    "from": 12.5,
+    "label": "12.5-15",
+    "count": 5
+   },
+   {
+    "from": 15.0,
+    "label": "15-17.5",
+    "count": 2
+   },
+   {
+    "from": 17.5,
+    "label": "17.5-20",
+    "count": 2
+   },
+   {
+    "from": 20.0,
+    "label": "20-22.5",
+    "count": 5
+   },
+   {
+    "from": 22.5,
+    "label": "22.5-25",
+    "count": 5
+   },
+   {
+    "from": 25.0,
+    "label": "25-27.5",
+    "count": 6
+   },
+   {
+    "from": 27.5,
+    "label": "27.5-30",
+    "count": 5
+   },
+   {
+    "from": 30.0,
+    "label": "30-32.5",
+    "count": 2
+   },
+   {
+    "from": 32.5,
+    "label": "32.5-35",
+    "count": 2
+   },
+   {
+    "from": 35.0,
+    "label": "35-37.5",
+    "count": 2
+   },
+   {
+    "from": 37.5,
+    "label": "37.5-40",
+    "count": 2
+   },
+   {
+    "from": 40.0,
+    "label": "40-42.5",
+    "count": 1
+   },
+   {
+    "from": 42.5,
+    "label": "42.5-45",
+    "count": 0
+   },
+   {
+    "from": 45.0,
+    "label": "45-47.5",
+    "count": 0
+   },
+   {
+    "from": 47.5,
+    "label": "47.5-50",
+    "count": 1
+   },
+   {
+    "from": 50.0,
+    "label": "50-52.5",
+    "count": 1
+   },
+   {
+    "from": 52.5,
+    "label": "52.5-55",
+    "count": 0
+   },
+   {
+    "from": 55.0,
+    "label": "55-57.5",
+    "count": 0
+   },
+   {
+    "from": 57.5,
+    "label": "57.5-60",
+    "count": 0
+   },
+   {
+    "from": 60.0,
+    "label": "60+",
+    "count": 1
+   }
+  ],
+  "nlp": [
+   {
+    "from": 0.0,
+    "label": "0-2.5",
+    "count": 0
+   },
+   {
+    "from": 2.5,
+    "label": "2.5-5",
+    "count": 0
+   },
+   {
+    "from": 5.0,
+    "label": "5-7.5",
+    "count": 1
+   },
+   {
+    "from": 7.5,
+    "label": "7.5-10",
+    "count": 2
+   },
+   {
+    "from": 10.0,
+    "label": "10-12.5",
+    "count": 0
+   },
+   {
+    "from": 12.5,
+    "label": "12.5-15",
+    "count": 0
+   },
+   {
+    "from": 15.0,
+    "label": "15-17.5",
+    "count": 0
+   },
+   {
+    "from": 17.5,
+    "label": "17.5-20",
+    "count": 0
+   },
+   {
+    "from": 20.0,
+    "label": "20-22.5",
+    "count": 0
+   },
+   {
+    "from": 22.5,
+    "label": "22.5-25",
+    "count": 0
+   },
+   {
+    "from": 25.0,
+    "label": "25-27.5",
+    "count": 0
+   },
+   {
+    "from": 27.5,
+    "label": "27.5-30",
+    "count": 0
+   },
+   {
+    "from": 30.0,
+    "label": "30-32.5",
+    "count": 0
+   },
+   {
+    "from": 32.5,
+    "label": "32.5-35",
+    "count": 0
+   },
+   {
+    "from": 35.0,
+    "label": "35-37.5",
+    "count": 0
+   },
+   {
+    "from": 37.5,
+    "label": "37.5-40",
+    "count": 0
+   },
+   {
+    "from": 40.0,
+    "label": "40-42.5",
+    "count": 1
+   },
+   {
+    "from": 42.5,
+    "label": "42.5-45",
+    "count": 0
+   },
+   {
+    "from": 45.0,
+    "label": "45-47.5",
+    "count": 0
+   },
+   {
+    "from": 47.5,
+    "label": "47.5-50",
+    "count": 0
+   },
+   {
+    "from": 50.0,
+    "label": "50-52.5",
+    "count": 0
+   },
+   {
+    "from": 52.5,
+    "label": "52.5-55",
+    "count": 0
+   },
+   {
+    "from": 55.0,
+    "label": "55-57.5",
+    "count": 0
+   },
+   {
+    "from": 57.5,
+    "label": "57.5-60",
+    "count": 0
+   },
+   {
+    "from": 60.0,
+    "label": "60+",
+    "count": 0
+   }
+  ],
+  "computer vision": [
+   {
+    "from": 0.0,
+    "label": "0-2.5",
+    "count": 1
+   },
+   {
+    "from": 2.5,
+    "label": "2.5-5",
+    "count": 1
+   },
+   {
+    "from": 5.0,
+    "label": "5-7.5",
+    "count": 5
+   },
+   {
+    "from": 7.5,
+    "label": "7.5-10",
+    "count": 0
+   },
+   {
+    "from": 10.0,
+    "label": "10-12.5",
+    "count": 2
+   },
+   {
+    "from": 12.5,
+    "label": "12.5-15",
+    "count": 0
+   },
+   {
+    "from": 15.0,
+    "label": "15-17.5",
+    "count": 1
+   },
+   {
+    "from": 17.5,
+    "label": "17.5-20",
+    "count": 0
+   },
+   {
+    "from": 20.0,
+    "label": "20-22.5",
+    "count": 1
+   },
+   {
+    "from": 22.5,
+    "label": "22.5-25",
+    "count": 3
+   },
+   {
+    "from": 25.0,
+    "label": "25-27.5",
+    "count": 1
+   },
+   {
+    "from": 27.5,
+    "label": "27.5-30",
+    "count": 1
+   },
+   {
+    "from": 30.0,
+    "label": "30-32.5",
+    "count": 2
+   },
+   {
+    "from": 32.5,
+    "label": "32.5-35",
+    "count": 1
+   },
+   {
+    "from": 35.0,
+    "label": "35-37.5",
+    "count": 1
+   },
+   {
+    "from": 37.5,
+    "label": "37.5-40",
+    "count": 0
+   },
+   {
+    "from": 40.0,
+    "label": "40-42.5",
+    "count": 2
+   },
+   {
+    "from": 42.5,
+    "label": "42.5-45",
+    "count": 0
+   },
+   {
+    "from": 45.0,
+    "label": "45-47.5",
+    "count": 0
+   },
+   {
+    "from": 47.5,
+    "label": "47.5-50",
+    "count": 0
+   },
+   {
+    "from": 50.0,
+    "label": "50-52.5",
+    "count": 1
+   },
+   {
+    "from": 52.5,
+    "label": "52.5-55",
+    "count": 0
+   },
+   {
+    "from": 55.0,
+    "label": "55-57.5",
+    "count": 0
+   },
+   {
+    "from": 57.5,
+    "label": "57.5-60",
+    "count": 0
+   },
+   {
+    "from": 60.0,
+    "label": "60+",
+    "count": 0
+   }
+  ]
+ },
+ "experience_histogram": {
+  "ALL": [
+   {
+    "from": 0.0,
+    "label": "0",
+    "count": 277
+   },
+   {
+    "from": 1.0,
+    "label": "1",
+    "count": 734
+   },
+   {
+    "from": 2.0,
+    "label": "2",
+    "count": 1223
+   },
+   {
+    "from": 3.0,
+    "label": "3",
+    "count": 1681
+   },
+   {
+    "from": 4.0,
+    "label": "4",
+    "count": 1033
+   },
+   {
+    "from": 5.0,
+    "label": "5",
+    "count": 1582
+   },
+   {
+    "from": 6.0,
+    "label": "6",
+    "count": 696
+   },
+   {
+    "from": 7.0,
+    "label": "7",
+    "count": 508
+   },
+   {
+    "from": 8.0,
+    "label": "8",
+    "count": 439
+   },
+   {
+    "from": 9.0,
+    "label": "9",
+    "count": 97
+   },
+   {
+    "from": 10.0,
+    "label": "10",
+    "count": 254
+   },
+   {
+    "from": 11.0,
+    "label": "11",
+    "count": 33
+   },
+   {
+    "from": 12.0,
+    "label": "12",
+    "count": 80
+   },
+   {
+    "from": 13.0,
+    "label": "13",
+    "count": 19
+   },
+   {
+    "from": 14.0,
+    "label": "14",
+    "count": 13
+   },
+   {
+    "from": 15.0,
+    "label": "15+",
+    "count": 69
+   }
+  ],
+  "data analytics": [
+   {
+    "from": 0.0,
+    "label": "0",
+    "count": 117
+   },
+   {
+    "from": 1.0,
+    "label": "1",
+    "count": 338
+   },
+   {
+    "from": 2.0,
+    "label": "2",
+    "count": 369
+   },
+   {
+    "from": 3.0,
+    "label": "3",
+    "count": 386
+   },
+   {
+    "from": 4.0,
+    "label": "4",
+    "count": 200
+   },
+   {
+    "from": 5.0,
+    "label": "5",
+    "count": 295
+   },
+   {
+    "from": 6.0,
+    "label": "6",
+    "count": 112
+   },
+   {
+    "from": 7.0,
+    "label": "7",
+    "count": 85
+   },
+   {
+    "from": 8.0,
+    "label": "8",
+    "count": 80
+   },
+   {
+    "from": 9.0,
+    "label": "9",
+    "count": 6
+   },
+   {
+    "from": 10.0,
+    "label": "10",
+    "count": 33
+   },
+   {
+    "from": 11.0,
+    "label": "11",
+    "count": 3
+   },
+   {
+    "from": 12.0,
+    "label": "12",
+    "count": 9
+   },
+   {
+    "from": 13.0,
+    "label": "13",
+    "count": 1
+   },
+   {
+    "from": 14.0,
+    "label": "14",
+    "count": 4
+   },
+   {
+    "from": 15.0,
+    "label": "15+",
+    "count": 8
+   }
+  ],
+  "data engineering": [
+   {
+    "from": 0.0,
+    "label": "0",
+    "count": 50
+   },
+   {
+    "from": 1.0,
+    "label": "1",
+    "count": 150
+   },
+   {
+    "from": 2.0,
+    "label": "2",
+    "count": 426
+   },
+   {
+    "from": 3.0,
+    "label": "3",
+    "count": 693
+   },
+   {
+    "from": 4.0,
+    "label": "4",
+    "count": 440
+   },
+   {
+    "from": 5.0,
+    "label": "5",
+    "count": 816
+   },
+   {
+    "from": 6.0,
+    "label": "6",
+    "count": 365
+   },
+   {
+    "from": 7.0,
+    "label": "7",
+    "count": 279
+   },
+   {
+    "from": 8.0,
+    "label": "8",
+    "count": 221
+   },
+   {
+    "from": 9.0,
+    "label": "9",
+    "count": 51
+   },
+   {
+    "from": 10.0,
+    "label": "10",
+    "count": 136
+   },
+   {
+    "from": 11.0,
+    "label": "11",
+    "count": 16
+   },
+   {
+    "from": 12.0,
+    "label": "12",
+    "count": 44
+   },
+   {
+    "from": 13.0,
+    "label": "13",
+    "count": 8
+   },
+   {
+    "from": 14.0,
+    "label": "14",
+    "count": 5
+   },
+   {
+    "from": 15.0,
+    "label": "15+",
+    "count": 35
+   }
+  ],
+  "data science": [
+   {
+    "from": 0.0,
+    "label": "0",
+    "count": 40
+   },
+   {
+    "from": 1.0,
+    "label": "1",
+    "count": 121
+   },
+   {
+    "from": 2.0,
+    "label": "2",
+    "count": 192
+   },
+   {
+    "from": 3.0,
+    "label": "3",
+    "count": 305
+   },
+   {
+    "from": 4.0,
+    "label": "4",
+    "count": 197
+   },
+   {
+    "from": 5.0,
+    "label": "5",
+    "count": 220
+   },
+   {
+    "from": 6.0,
+    "label": "6",
+    "count": 124
+   },
+   {
+    "from": 7.0,
+    "label": "7",
+    "count": 69
+   },
+   {
+    "from": 8.0,
+    "label": "8",
+    "count": 72
+   },
+   {
+    "from": 9.0,
+    "label": "9",
+    "count": 16
+   },
+   {
+    "from": 10.0,
+    "label": "10",
+    "count": 35
+   },
+   {
+    "from": 11.0,
+    "label": "11",
+    "count": 5
+   },
+   {
+    "from": 12.0,
+    "label": "12",
+    "count": 6
+   },
+   {
+    "from": 13.0,
+    "label": "13",
+    "count": 4
+   },
+   {
+    "from": 14.0,
+    "label": "14",
+    "count": 3
+   },
+   {
+    "from": 15.0,
+    "label": "15+",
+    "count": 14
+   }
+  ],
+  "ml": [
+   {
+    "from": 0.0,
+    "label": "0",
+    "count": 27
+   },
+   {
+    "from": 1.0,
+    "label": "1",
+    "count": 55
+   },
+   {
+    "from": 2.0,
+    "label": "2",
+    "count": 135
+   },
+   {
+    "from": 3.0,
+    "label": "3",
+    "count": 169
+   },
+   {
+    "from": 4.0,
+    "label": "4",
+    "count": 120
+   },
+   {
+    "from": 5.0,
+    "label": "5",
+    "count": 129
+   },
+   {
+    "from": 6.0,
+    "label": "6",
+    "count": 53
+   },
+   {
+    "from": 7.0,
+    "label": "7",
+    "count": 39
+   },
+   {
+    "from": 8.0,
+    "label": "8",
+    "count": 31
+   },
+   {
+    "from": 9.0,
+    "label": "9",
+    "count": 11
+   },
+   {
+    "from": 10.0,
+    "label": "10",
+    "count": 23
+   },
+   {
+    "from": 11.0,
+    "label": "11",
+    "count": 5
+   },
+   {
+    "from": 12.0,
+    "label": "12",
+    "count": 10
+   },
+   {
+    "from": 13.0,
+    "label": "13",
+    "count": 2
+   },
+   {
+    "from": 14.0,
+    "label": "14",
+    "count": 0
+   },
+   {
+    "from": 15.0,
+    "label": "15+",
+    "count": 5
+   }
+  ],
+  "ai engineering": [
+   {
+    "from": 0.0,
+    "label": "0",
+    "count": 12
+   },
+   {
+    "from": 1.0,
+    "label": "1",
+    "count": 16
+   },
+   {
+    "from": 2.0,
+    "label": "2",
+    "count": 36
+   },
+   {
+    "from": 3.0,
+    "label": "3",
+    "count": 50
+   },
+   {
+    "from": 4.0,
+    "label": "4",
+    "count": 26
+   },
+   {
+    "from": 5.0,
+    "label": "5",
+    "count": 36
+   },
+   {
+    "from": 6.0,
+    "label": "6",
+    "count": 14
+   },
+   {
+    "from": 7.0,
+    "label": "7",
+    "count": 11
+   },
+   {
+    "from": 8.0,
+    "label": "8",
+    "count": 13
+   },
+   {
+    "from": 9.0,
+    "label": "9",
+    "count": 5
+   },
+   {
+    "from": 10.0,
+    "label": "10",
+    "count": 11
+   },
+   {
+    "from": 11.0,
+    "label": "11",
+    "count": 2
+   },
+   {
+    "from": 12.0,
+    "label": "12",
+    "count": 6
+   },
+   {
+    "from": 13.0,
+    "label": "13",
+    "count": 3
+   },
+   {
+    "from": 14.0,
+    "label": "14",
+    "count": 1
+   },
+   {
+    "from": 15.0,
+    "label": "15+",
+    "count": 3
+   }
+  ],
+  "generative ai": [
+   {
+    "from": 0.0,
+    "label": "0",
+    "count": 12
+   },
+   {
+    "from": 1.0,
+    "label": "1",
+    "count": 21
+   },
+   {
+    "from": 2.0,
+    "label": "2",
+    "count": 38
+   },
+   {
+    "from": 3.0,
+    "label": "3",
+    "count": 41
+   },
+   {
+    "from": 4.0,
+    "label": "4",
+    "count": 30
+   },
+   {
+    "from": 5.0,
+    "label": "5",
+    "count": 53
+   },
+   {
+    "from": 6.0,
+    "label": "6",
+    "count": 21
+   },
+   {
+    "from": 7.0,
+    "label": "7",
+    "count": 17
+   },
+   {
+    "from": 8.0,
+    "label": "8",
+    "count": 19
+   },
+   {
+    "from": 9.0,
+    "label": "9",
+    "count": 5
+   },
+   {
+    "from": 10.0,
+    "label": "10",
+    "count": 15
+   },
+   {
+    "from": 11.0,
+    "label": "11",
+    "count": 2
+   },
+   {
+    "from": 12.0,
+    "label": "12",
+    "count": 4
+   },
+   {
+    "from": 13.0,
+    "label": "13",
+    "count": 1
+   },
+   {
+    "from": 14.0,
+    "label": "14",
+    "count": 0
+   },
+   {
+    "from": 15.0,
+    "label": "15+",
+    "count": 3
+   }
+  ],
+  "nlp": [
+   {
+    "from": 0.0,
+    "label": "0",
+    "count": 12
+   },
+   {
+    "from": 1.0,
+    "label": "1",
+    "count": 11
+   },
+   {
+    "from": 2.0,
+    "label": "2",
+    "count": 7
+   },
+   {
+    "from": 3.0,
+    "label": "3",
+    "count": 15
+   },
+   {
+    "from": 4.0,
+    "label": "4",
+    "count": 7
+   },
+   {
+    "from": 5.0,
+    "label": "5",
+    "count": 10
+   },
+   {
+    "from": 6.0,
+    "label": "6",
+    "count": 2
+   },
+   {
+    "from": 7.0,
+    "label": "7",
+    "count": 2
+   },
+   {
+    "from": 8.0,
+    "label": "8",
+    "count": 2
+   },
+   {
+    "from": 9.0,
+    "label": "9",
+    "count": 1
+   },
+   {
+    "from": 10.0,
+    "label": "10",
+    "count": 1
+   },
+   {
+    "from": 11.0,
+    "label": "11",
+    "count": 0
+   },
+   {
+    "from": 12.0,
+    "label": "12",
+    "count": 0
+   },
+   {
+    "from": 13.0,
+    "label": "13",
+    "count": 0
+   },
+   {
+    "from": 14.0,
+    "label": "14",
+    "count": 0
+   },
+   {
+    "from": 15.0,
+    "label": "15+",
+    "count": 1
+   }
+  ],
+  "computer vision": [
+   {
+    "from": 0.0,
+    "label": "0",
+    "count": 7
+   },
+   {
+    "from": 1.0,
+    "label": "1",
+    "count": 22
+   },
+   {
+    "from": 2.0,
+    "label": "2",
+    "count": 20
+   },
+   {
+    "from": 3.0,
+    "label": "3",
+    "count": 22
+   },
+   {
+    "from": 4.0,
+    "label": "4",
+    "count": 13
+   },
+   {
+    "from": 5.0,
+    "label": "5",
+    "count": 23
+   },
+   {
+    "from": 6.0,
+    "label": "6",
+    "count": 5
+   },
+   {
+    "from": 7.0,
+    "label": "7",
+    "count": 6
+   },
+   {
+    "from": 8.0,
+    "label": "8",
+    "count": 1
+   },
+   {
+    "from": 9.0,
+    "label": "9",
+    "count": 2
+   },
+   {
+    "from": 10.0,
+    "label": "10",
+    "count": 0
+   },
+   {
+    "from": 11.0,
+    "label": "11",
+    "count": 0
+   },
+   {
+    "from": 12.0,
+    "label": "12",
+    "count": 1
+   },
+   {
+    "from": 13.0,
+    "label": "13",
+    "count": 0
+   },
+   {
+    "from": 14.0,
+    "label": "14",
+    "count": 0
+   },
+   {
+    "from": 15.0,
+    "label": "15+",
+    "count": 0
+   }
+  ]
+ },
+ "salary_box_by_role": [
+  {
+   "group": "data analytics",
+   "n": 280,
+   "min": 1.68,
+   "q1": 4.75,
+   "median": 8.5,
+   "q3": 13.62,
+   "max": 80.0,
+   "mean": 10.65,
+   "iqr": 8.88,
+   "lower_fence": -8.56,
+   "upper_fence": 26.94,
+   "whisker_low": 1.68,
+   "whisker_high": 26.25,
+   "outliers": [
+    27.5,
+    27.5,
+    27.5,
+    28.75,
+    28.75,
+    30.0,
+    30.0,
+    31.25,
+    31.25,
+    32.5,
+    35.0,
+    37.5,
+    42.5,
+    50.0,
+    80.0
+   ]
+  },
+  {
+   "group": "data engineering",
+   "n": 482,
+   "min": 0.88,
+   "q1": 13.0,
+   "median": 18.38,
+   "q3": 25.0,
+   "max": 115.0,
+   "mean": 19.87,
+   "iqr": 12.0,
+   "lower_fence": -5.0,
+   "upper_fence": 43.0,
+   "whisker_low": 0.88,
+   "whisker_high": 42.5,
+   "outliers": [
+    45.0,
+    45.0,
+    47.5,
+    47.5,
+    50.0,
+    55.0,
+    57.0,
+    57.5,
+    60.0,
+    60.0,
+    60.0,
+    67.5,
+    67.5,
+    95.0,
+    115.0
+   ]
+  },
+  {
+   "group": "data science",
+   "n": 182,
+   "min": 0.65,
+   "q1": 11.0,
+   "median": 17.0,
+   "q3": 25.44,
+   "max": 115.0,
+   "mean": 19.71,
+   "iqr": 14.44,
+   "lower_fence": -10.66,
+   "upper_fence": 47.09,
+   "whisker_low": 0.65,
+   "whisker_high": 45.0,
+   "outliers": [
+    57.5,
+    65.0,
+    70.0,
+    82.5,
+    115.0
+   ]
+  },
+  {
+   "group": "ml",
+   "n": 116,
+   "min": 0.65,
+   "q1": 9.61,
+   "median": 15.25,
+   "q3": 23.0,
+   "max": 47.5,
+   "mean": 17.26,
+   "iqr": 13.39,
+   "lower_fence": -10.47,
+   "upper_fence": 43.08,
+   "whisker_low": 0.65,
+   "whisker_high": 37.5,
+   "outliers": [
+    45.0,
+    47.5,
+    47.5
+   ]
+  },
+  {
+   "group": "ai engineering",
+   "n": 42,
+   "min": 2.16,
+   "q1": 9.0,
+   "median": 14.5,
+   "q3": 20.38,
+   "max": 60.0,
+   "mean": 17.04,
+   "iqr": 11.38,
+   "lower_fence": -8.06,
+   "upper_fence": 37.44,
+   "whisker_low": 2.16,
+   "whisker_high": 32.5,
+   "outliers": [
+    37.5,
+    40.0,
+    45.0,
+    60.0
+   ]
+  },
+  {
+   "group": "generative ai",
+   "n": 62,
+   "min": 0.9,
+   "q1": 9.0,
+   "median": 20.0,
+   "q3": 27.5,
+   "max": 72.5,
+   "mean": 20.29,
+   "iqr": 18.5,
+   "lower_fence": -18.75,
+   "upper_fence": 55.25,
+   "whisker_low": 0.9,
+   "whisker_high": 50.0,
+   "outliers": [
+    72.5
+   ]
+  },
+  {
+   "group": "nlp",
+   "n": 4,
+   "min": 6.0,
+   "q1": 7.12,
+   "median": 8.38,
+   "q3": 16.94,
+   "max": 40.0,
+   "mean": 15.69,
+   "iqr": 9.81,
+   "lower_fence": -7.59,
+   "upper_fence": 31.66,
+   "whisker_low": 6.0,
+   "whisker_high": 9.25,
+   "outliers": [
+    40.0
+   ]
+  },
+  {
+   "group": "computer vision",
+   "n": 23,
+   "min": 1.0,
+   "q1": 6.75,
+   "median": 22.5,
+   "q3": 30.0,
+   "max": 50.0,
+   "mean": 20.54,
+   "iqr": 23.25,
+   "lower_fence": -28.12,
+   "upper_fence": 64.88,
+   "whisker_low": 1.0,
+   "whisker_high": 50.0,
+   "outliers": []
+  }
+ ],
+ "salary_box_by_region": [
+  {
+   "group": "North",
+   "n": 150,
+   "min": 0.65,
+   "q1": 6.12,
+   "median": 13.0,
+   "q3": 22.5,
+   "max": 70.0,
+   "mean": 15.85,
+   "iqr": 16.38,
+   "lower_fence": -18.44,
+   "upper_fence": 47.06,
+   "whisker_low": 0.65,
+   "whisker_high": 40.0,
+   "outliers": [
+    47.5,
+    47.5,
+    50.0,
+    57.5,
+    60.0,
+    70.0
+   ]
+  },
+  {
+   "group": "South",
+   "n": 463,
+   "min": 1.02,
+   "q1": 11.0,
+   "median": 16.0,
+   "q3": 23.0,
+   "max": 82.5,
+   "mean": 17.77,
+   "iqr": 12.0,
+   "lower_fence": -7.0,
+   "upper_fence": 41.0,
+   "whisker_low": 1.02,
+   "whisker_high": 40.0,
+   "outliers": [
+    42.0,
+    42.5,
+    45.0,
+    47.5,
+    50.0,
+    50.0,
+    55.0,
+    57.0,
+    60.0,
+    60.0,
+    72.5,
+    82.5
+   ]
+  },
+  {
+   "group": "East",
+   "n": 5,
+   "min": 2.5,
+   "q1": 2.75,
+   "median": 13.5,
+   "q3": 25.5,
+   "max": 45.0,
+   "mean": 17.85,
+   "iqr": 22.75,
+   "lower_fence": -31.38,
+   "upper_fence": 59.62,
+   "whisker_low": 2.5,
+   "whisker_high": 45.0,
+   "outliers": []
+  },
+  {
+   "group": "West",
+   "n": 222,
+   "min": 0.65,
+   "q1": 7.06,
+   "median": 12.0,
+   "q3": 20.0,
+   "max": 57.5,
+   "mean": 14.54,
+   "iqr": 12.94,
+   "lower_fence": -12.34,
+   "upper_fence": 39.41,
+   "whisker_low": 0.65,
+   "whisker_high": 37.5,
+   "outliers": [
+    42.0,
+    45.0,
+    47.5,
+    57.5
+   ]
+  },
+  {
+   "group": "Central",
+   "n": 9,
+   "min": 2.0,
+   "q1": 6.25,
+   "median": 7.0,
+   "q3": 9.0,
+   "max": 27.5,
+   "mean": 8.65,
+   "iqr": 2.75,
+   "lower_fence": 2.12,
+   "upper_fence": 13.12,
+   "whisker_low": 2.12,
+   "whisker_high": 9.0,
+   "outliers": [
+    2.0,
+    27.5
+   ]
+  },
+  {
+   "group": "Multi-region",
+   "n": 173,
+   "min": 0.88,
+   "q1": 13.25,
+   "median": 18.75,
+   "q3": 22.5,
+   "max": 95.0,
+   "mean": 19.63,
+   "iqr": 9.25,
+   "lower_fence": -0.62,
+   "upper_fence": 36.38,
+   "whisker_low": 0.88,
+   "whisker_high": 32.5,
+   "outliers": [
+    37.5,
+    37.5,
+    37.5,
+    45.0,
+    60.0,
+    67.5,
+    80.0,
+    95.0
+   ]
+  }
+ ],
+ "median_salary_by_band": {
+  "ALL": [
+   {
+    "band": "0-1",
+    "n": 100,
+    "median": 4.62
+   },
+   {
+    "band": "2-4",
+    "n": 368,
+    "median": 12.0
+   },
+   {
+    "band": "5-7",
+    "n": 416,
+    "median": 18.62
+   },
+   {
+    "band": "8+",
+    "n": 150,
+    "median": 26.88
+   }
+  ],
+  "data analytics": [
+   {
+    "band": "0-1",
+    "n": 60,
+    "median": 3.88
+   },
+   {
+    "band": "2-4",
+    "n": 120,
+    "median": 7.5
+   },
+   {
+    "band": "5-7",
+    "n": 67,
+    "median": 13.0
+   },
+   {
+    "band": "8+",
+    "n": 30,
+    "median": 16.25
+   }
+  ],
+  "data engineering": [
+   {
+    "band": "0-1",
+    "n": 6,
+    "median": 2.88
+   },
+   {
+    "band": "2-4",
+    "n": 114,
+    "median": 14.0
+   },
+   {
+    "band": "5-7",
+    "n": 250,
+    "median": 17.88
+   },
+   {
+    "band": "8+",
+    "n": 83,
+    "median": 27.5
+   }
+  ],
+  "data science": [
+   {
+    "band": "0-1",
+    "n": 15,
+    "median": 8.5
+   },
+   {
+    "band": "2-4",
+    "n": 62,
+    "median": 13.75
+   },
+   {
+    "band": "5-7",
+    "n": 41,
+    "median": 22.75
+   },
+   {
+    "band": "8+",
+    "n": 18,
+    "median": 35.0
+   }
+  ],
+  "ml": [
+   {
+    "band": "0-1",
+    "n": 10,
+    "median": 6.75
+   },
+   {
+    "band": "2-4",
+    "n": 37,
+    "median": 17.5
+   },
+   {
+    "band": "5-7",
+    "n": 27,
+    "median": 19.0
+   },
+   {
+    "band": "8+",
+    "n": 8,
+    "median": 16.75
+   }
+  ],
+  "ai engineering": [
+   {
+    "band": "0-1",
+    "n": 2,
+    "median": 17.75
+   },
+   {
+    "band": "2-4",
+    "n": 12,
+    "median": 10.0
+   },
+   {
+    "band": "5-7",
+    "n": 11,
+    "median": 14.5
+   },
+   {
+    "band": "8+",
+    "n": 6,
+    "median": 21.25
+   }
+  ],
+  "generative ai": [
+   {
+    "band": "0-1",
+    "n": 4,
+    "median": 7.5
+   },
+   {
+    "band": "2-4",
+    "n": 17,
+    "median": 20.0
+   },
+   {
+    "band": "5-7",
+    "n": 14,
+    "median": 26.25
+   },
+   {
+    "band": "8+",
+    "n": 5,
+    "median": 47.5
+   }
+  ],
+  "nlp": [
+   {
+    "band": "0-1",
+    "n": 0,
+    "median": null
+   },
+   {
+    "band": "2-4",
+    "n": 3,
+    "median": 7.5
+   },
+   {
+    "band": "5-7",
+    "n": 1,
+    "median": 40.0
+   },
+   {
+    "band": "8+",
+    "n": 0,
+    "median": null
+   }
+  ],
+  "computer vision": [
+   {
+    "band": "0-1",
+    "n": 3,
+    "median": 5.25
+   },
+   {
+    "band": "2-4",
+    "n": 3,
+    "median": 15.0
+   },
+   {
+    "band": "5-7",
+    "n": 5,
+    "median": 27.5
+   },
+   {
+    "band": "8+",
+    "n": 0,
+    "median": null
+   }
+  ]
+ },
+ "scatter": [
+  [
+   0.0,
+   6.0,
+   "ml"
+  ],
+  [
+   1.0,
+   9.0,
+   "ml"
+  ],
+  [
+   4.0,
+   12.5,
+   "ml"
+  ],
+  [
+   5.0,
+   6.0,
+   "ml"
+  ],
+  [
+   5.0,
+   12.5,
+   "data science"
+  ],
+  [
+   0.0,
+   6.0,
+   "data science"
+  ],
+  [
+   5.0,
+   22.5,
+   "data science"
+  ],
+  [
+   3.0,
+   5.5,
+   "data science"
+  ],
+  [
+   5.0,
+   22.5,
+   "data science"
+  ],
+  [
+   3.0,
+   10.0,
+   "data science"
+  ],
+  [
+   9.0,
+   18.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   17.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   8.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   3.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   11.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   18.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   13.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   14.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   7.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   19.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   6.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   19.0,
+   "data engineering"
+  ],
+  [
+   7.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   2.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   10.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   6.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   17.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   17.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   13.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   7.5,
+   "nlp"
+  ],
+  [
+   5.0,
+   40.0,
+   "nlp"
+  ],
+  [
+   3.0,
+   6.0,
+   "nlp"
+  ],
+  [
+   8.0,
+   17.5,
+   "data science"
+  ],
+  [
+   3.0,
+   24.0,
+   "generative ai"
+  ],
+  [
+   3.0,
+   25.0,
+   "generative ai"
+  ],
+  [
+   6.0,
+   27.5,
+   "data science"
+  ],
+  [
+   5.0,
+   22.5,
+   "ai engineering"
+  ],
+  [
+   6.0,
+   35.0,
+   "data science"
+  ],
+  [
+   5.0,
+   11.5,
+   "ai engineering"
+  ],
+  [
+   5.0,
+   10.5,
+   "ml"
+  ],
+  [
+   7.0,
+   35.0,
+   "generative ai"
+  ],
+  [
+   5.0,
+   40.0,
+   "data science"
+  ],
+  [
+   2.0,
+   8.0,
+   "ml"
+  ],
+  [
+   4.0,
+   6.5,
+   "ai engineering"
+  ],
+  [
+   2.0,
+   3.6,
+   "ml"
+  ],
+  [
+   5.0,
+   31.0,
+   "ml"
+  ],
+  [
+   3.0,
+   19.0,
+   "generative ai"
+  ],
+  [
+   5.0,
+   33.5,
+   "ml"
+  ],
+  [
+   3.0,
+   25.0,
+   "generative ai"
+  ],
+  [
+   3.0,
+   29.5,
+   "ml"
+  ],
+  [
+   3.0,
+   29.5,
+   "ml"
+  ],
+  [
+   3.0,
+   29.5,
+   "generative ai"
+  ],
+  [
+   2.0,
+   24.5,
+   "data science"
+  ],
+  [
+   2.0,
+   10.0,
+   "ml"
+  ],
+  [
+   5.0,
+   13.0,
+   "ml"
+  ],
+  [
+   3.0,
+   29.5,
+   "generative ai"
+  ],
+  [
+   2.0,
+   3.5,
+   "data science"
+  ],
+  [
+   5.0,
+   6.0,
+   "ai engineering"
+  ],
+  [
+   5.0,
+   35.0,
+   "computer vision"
+  ],
+  [
+   2.0,
+   11.5,
+   "computer vision"
+  ],
+  [
+   1.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   9.5,
+   "ml"
+  ],
+  [
+   5.0,
+   15.0,
+   "ml"
+  ],
+  [
+   2.0,
+   20.0,
+   "ai engineering"
+  ],
+  [
+   4.0,
+   30.0,
+   "ai engineering"
+  ],
+  [
+   10.0,
+   13.0,
+   "ml"
+  ],
+  [
+   7.0,
+   32.5,
+   "generative ai"
+  ],
+  [
+   6.0,
+   8.5,
+   "generative ai"
+  ],
+  [
+   5.0,
+   23.5,
+   "generative ai"
+  ],
+  [
+   5.0,
+   6.0,
+   "generative ai"
+  ],
+  [
+   4.0,
+   8.5,
+   "generative ai"
+  ],
+  [
+   1.0,
+   9.0,
+   "generative ai"
+  ],
+  [
+   5.0,
+   28.0,
+   "generative ai"
+  ],
+  [
+   8.0,
+   12.5,
+   "generative ai"
+  ],
+  [
+   2.0,
+   5.5,
+   "ai engineering"
+  ],
+  [
+   0.0,
+   3.0,
+   "ai engineering"
+  ],
+  [
+   8.0,
+   12.5,
+   "ai engineering"
+  ],
+  [
+   8.0,
+   15.0,
+   "ai engineering"
+  ],
+  [
+   4.0,
+   12.6,
+   "generative ai"
+  ],
+  [
+   4.0,
+   12.5,
+   "generative ai"
+  ],
+  [
+   4.0,
+   8.0,
+   "generative ai"
+  ],
+  [
+   4.0,
+   15.0,
+   "ai engineering"
+  ],
+  [
+   4.0,
+   13.0,
+   "generative ai"
+  ],
+  [
+   5.0,
+   11.5,
+   "ai engineering"
+  ],
+  [
+   5.0,
+   14.5,
+   "ai engineering"
+  ],
+  [
+   5.0,
+   11.5,
+   "generative ai"
+  ],
+  [
+   7.0,
+   8.5,
+   "ml"
+  ],
+  [
+   4.0,
+   11.0,
+   "ai engineering"
+  ],
+  [
+   12.0,
+   17.5,
+   "ml"
+  ],
+  [
+   5.0,
+   25.5,
+   "ml"
+  ],
+  [
+   12.0,
+   15.0,
+   "ai engineering"
+  ],
+  [
+   4.0,
+   15.0,
+   "ai engineering"
+  ],
+  [
+   0.0,
+   13.5,
+   "data science"
+  ],
+  [
+   0.0,
+   3.0,
+   "data science"
+  ],
+  [
+   0.0,
+   11.0,
+   "data science"
+  ],
+  [
+   4.0,
+   27.5,
+   "data science"
+  ],
+  [
+   3.0,
+   8.0,
+   "data science"
+  ],
+  [
+   4.0,
+   31.25,
+   "data science"
+  ],
+  [
+   2.0,
+   25.0,
+   "data science"
+  ],
+  [
+   5.0,
+   15.0,
+   "data science"
+  ],
+  [
+   3.0,
+   11.5,
+   "data science"
+  ],
+  [
+   3.0,
+   20.0,
+   "data science"
+  ],
+  [
+   3.0,
+   18.0,
+   "data science"
+  ],
+  [
+   6.0,
+   10.5,
+   "data science"
+  ],
+  [
+   2.0,
+   12.0,
+   "data science"
+  ],
+  [
+   3.0,
+   20.0,
+   "data science"
+  ],
+  [
+   5.0,
+   20.0,
+   "data science"
+  ],
+  [
+   5.0,
+   7.5,
+   "data science"
+  ],
+  [
+   5.0,
+   22.5,
+   "computer vision"
+  ],
+  [
+   7.0,
+   27.5,
+   "data science"
+  ],
+  [
+   2.0,
+   25.0,
+   "data science"
+  ],
+  [
+   4.0,
+   14.0,
+   "data science"
+  ],
+  [
+   4.0,
+   7.0,
+   "data science"
+  ],
+  [
+   6.0,
+   25.0,
+   "generative ai"
+  ],
+  [
+   8.0,
+   22.5,
+   "data science"
+  ],
+  [
+   2.0,
+   13.5,
+   "data science"
+  ],
+  [
+   5.0,
+   15.0,
+   "data science"
+  ],
+  [
+   2.0,
+   6.5,
+   "data science"
+  ],
+  [
+   1.0,
+   9.0,
+   "data science"
+  ],
+  [
+   6.0,
+   21.75,
+   "data science"
+  ],
+  [
+   7.0,
+   31.25,
+   "generative ai"
+  ],
+  [
+   4.0,
+   17.5,
+   "data science"
+  ],
+  [
+   4.0,
+   12.0,
+   "data science"
+  ],
+  [
+   5.0,
+   22.5,
+   "ml"
+  ],
+  [
+   5.0,
+   22.5,
+   "data science"
+  ],
+  [
+   3.0,
+   22.5,
+   "ml"
+  ],
+  [
+   4.0,
+   12.5,
+   "data science"
+  ],
+  [
+   1.0,
+   16.0,
+   "data science"
+  ],
+  [
+   3.0,
+   15.0,
+   "data science"
+  ],
+  [
+   1.0,
+   8.0,
+   "data science"
+  ],
+  [
+   2.0,
+   37.5,
+   "data science"
+  ],
+  [
+   11.0,
+   31.25,
+   "data science"
+  ],
+  [
+   5.0,
+   15.0,
+   "data science"
+  ],
+  [
+   6.0,
+   27.5,
+   "data science"
+  ],
+  [
+   3.0,
+   14.0,
+   "data science"
+  ],
+  [
+   7.0,
+   22.75,
+   "data science"
+  ],
+  [
+   4.0,
+   15.0,
+   "data science"
+  ],
+  [
+   4.0,
+   11.5,
+   "data science"
+  ],
+  [
+   6.0,
+   26.25,
+   "data science"
+  ],
+  [
+   1.0,
+   11.0,
+   "data science"
+  ],
+  [
+   3.0,
+   13.0,
+   "data science"
+  ],
+  [
+   10.0,
+   115.0,
+   "data science"
+  ],
+  [
+   5.0,
+   15.5,
+   "data science"
+  ],
+  [
+   7.0,
+   25.5,
+   "ml"
+  ],
+  [
+   7.0,
+   30.0,
+   "data science"
+  ],
+  [
+   6.0,
+   17.0,
+   "data science"
+  ],
+  [
+   3.0,
+   10.0,
+   "data science"
+  ],
+  [
+   4.0,
+   10.0,
+   "data science"
+  ],
+  [
+   3.0,
+   11.5,
+   "data science"
+  ],
+  [
+   2.0,
+   7.5,
+   "data science"
+  ],
+  [
+   4.0,
+   17.0,
+   "data science"
+  ],
+  [
+   2.0,
+   22.5,
+   "data science"
+  ],
+  [
+   2.0,
+   22.5,
+   "data science"
+  ],
+  [
+   3.0,
+   19.0,
+   "data science"
+  ],
+  [
+   3.0,
+   19.0,
+   "data science"
+  ],
+  [
+   8.0,
+   32.5,
+   "data science"
+  ],
+  [
+   3.0,
+   27.5,
+   "data science"
+  ],
+  [
+   4.0,
+   11.0,
+   "data science"
+  ],
+  [
+   1.0,
+   8.5,
+   "data science"
+  ],
+  [
+   8.0,
+   17.5,
+   "data science"
+  ],
+  [
+   9.0,
+   32.5,
+   "data science"
+  ],
+  [
+   4.0,
+   11.0,
+   "data science"
+  ],
+  [
+   6.0,
+   25.5,
+   "data science"
+  ],
+  [
+   10.0,
+   50.0,
+   "generative ai"
+  ],
+  [
+   4.0,
+   27.5,
+   "data science"
+  ],
+  [
+   3.0,
+   17.0,
+   "data science"
+  ],
+  [
+   5.0,
+   32.5,
+   "data science"
+  ],
+  [
+   6.0,
+   37.5,
+   "ml"
+  ],
+  [
+   3.0,
+   22.5,
+   "data science"
+  ],
+  [
+   4.0,
+   12.5,
+   "data science"
+  ],
+  [
+   15.0,
+   37.5,
+   "data science"
+  ],
+  [
+   4.0,
+   19.25,
+   "data science"
+  ],
+  [
+   4.0,
+   13.5,
+   "data science"
+  ],
+  [
+   5.0,
+   32.5,
+   "data science"
+  ],
+  [
+   5.0,
+   12.0,
+   "data science"
+  ],
+  [
+   6.0,
+   22.5,
+   "data science"
+  ],
+  [
+   6.0,
+   19.0,
+   "ml"
+  ],
+  [
+   10.0,
+   57.5,
+   "data science"
+  ],
+  [
+   3.0,
+   22.5,
+   "ml"
+  ],
+  [
+   3.0,
+   27.5,
+   "ml"
+  ],
+  [
+   4.0,
+   15.0,
+   "computer vision"
+  ],
+  [
+   3.0,
+   30.0,
+   "generative ai"
+  ],
+  [
+   6.0,
+   20.0,
+   "data science"
+  ],
+  [
+   3.0,
+   22.5,
+   "data science"
+  ],
+  [
+   7.0,
+   37.5,
+   "generative ai"
+  ],
+  [
+   6.0,
+   17.0,
+   "data science"
+  ],
+  [
+   3.0,
+   27.5,
+   "data science"
+  ],
+  [
+   5.0,
+   15.5,
+   "data science"
+  ],
+  [
+   8.0,
+   28.75,
+   "data science"
+  ],
+  [
+   3.0,
+   9.0,
+   "data science"
+  ],
+  [
+   6.0,
+   30.0,
+   "data science"
+  ],
+  [
+   3.0,
+   20.0,
+   "data science"
+  ],
+  [
+   3.0,
+   17.5,
+   "data science"
+  ],
+  [
+   5.0,
+   20.0,
+   "data science"
+  ],
+  [
+   7.0,
+   26.25,
+   "data science"
+  ],
+  [
+   3.0,
+   14.0,
+   "data science"
+  ],
+  [
+   3.0,
+   8.0,
+   "ml"
+  ],
+  [
+   1.0,
+   6.0,
+   "data science"
+  ],
+  [
+   2.0,
+   6.25,
+   "data science"
+  ],
+  [
+   2.0,
+   20.0,
+   "data science"
+  ],
+  [
+   7.0,
+   65.0,
+   "data science"
+  ],
+  [
+   1.0,
+   3.5,
+   "data science"
+  ],
+  [
+   2.0,
+   11.5,
+   "data science"
+  ],
+  [
+   0.0,
+   2.62,
+   "data analytics"
+  ],
+  [
+   0.0,
+   2.38,
+   "data engineering"
+  ],
+  [
+   0.0,
+   4.25,
+   "data analytics"
+  ],
+  [
+   7.0,
+   17.5,
+   "data engineering"
+  ],
+  [
+   0.0,
+   2.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   18.0,
+   "data engineering"
+  ],
+  [
+   0.0,
+   6.0,
+   "data analytics"
+  ],
+  [
+   0.0,
+   1.88,
+   "data analytics"
+  ],
+  [
+   0.0,
+   6.5,
+   "data analytics"
+  ],
+  [
+   6.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   24.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   0.0,
+   2.5,
+   "data analytics"
+  ],
+  [
+   0.0,
+   3.5,
+   "data analytics"
+  ],
+  [
+   0.0,
+   5.0,
+   "ml"
+  ],
+  [
+   4.0,
+   21.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   21.5,
+   "data engineering"
+  ],
+  [
+   7.0,
+   30.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   57.0,
+   "data engineering"
+  ],
+  [
+   12.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   2.0,
+   21.75,
+   "generative ai"
+  ],
+  [
+   6.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   15.0,
+   47.5,
+   "generative ai"
+  ],
+  [
+   8.0,
+   15.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   2.0,
+   10.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   25.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   11.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   10.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   31.25,
+   "data engineering"
+  ],
+  [
+   6.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   17.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   18.5,
+   "data engineering"
+  ],
+  [
+   2.0,
+   23.75,
+   "data analytics"
+  ],
+  [
+   5.0,
+   6.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   4.12,
+   "data analytics"
+  ],
+  [
+   5.0,
+   6.25,
+   "data analytics"
+  ],
+  [
+   4.0,
+   21.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   21.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   7.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   10.75,
+   "data science"
+  ],
+  [
+   5.0,
+   20.25,
+   "data engineering"
+  ],
+  [
+   4.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   16.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   30.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   3.25,
+   "data analytics"
+  ],
+  [
+   1.0,
+   5.5,
+   "data analytics"
+  ],
+  [
+   1.0,
+   4.5,
+   "data analytics"
+  ],
+  [
+   10.0,
+   10.5,
+   "data analytics"
+  ],
+  [
+   6.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   15.0,
+   80.0,
+   "data analytics"
+  ],
+  [
+   8.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   21.25,
+   "data engineering"
+  ],
+  [
+   6.0,
+   50.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   21.25,
+   "data engineering"
+  ],
+  [
+   3.0,
+   12.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   13.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   10.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   2.0,
+   12.5,
+   "data analytics"
+  ],
+  [
+   4.0,
+   17.5,
+   "data analytics"
+  ],
+  [
+   1.0,
+   4.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   6.5,
+   "data analytics"
+  ],
+  [
+   4.0,
+   7.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   7.5,
+   "data analytics"
+  ],
+  [
+   8.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   10.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   9.0,
+   25.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   25.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   19.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   28.75,
+   "data engineering"
+  ],
+  [
+   5.0,
+   17.7,
+   "data engineering"
+  ],
+  [
+   8.0,
+   28.75,
+   "data engineering"
+  ],
+  [
+   4.0,
+   11.5,
+   "data engineering"
+  ],
+  [
+   12.0,
+   60.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   16.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   1.0,
+   1.62,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   26.25,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   22.75,
+   "data engineering"
+  ],
+  [
+   7.0,
+   13.25,
+   "data engineering"
+  ],
+  [
+   8.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   2.0,
+   6.25,
+   "data engineering"
+  ],
+  [
+   8.0,
+   23.25,
+   "data engineering"
+  ],
+  [
+   3.0,
+   1.02,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   12.0,
+   55.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   27.5,
+   "data science"
+  ],
+  [
+   8.0,
+   18.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   16.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   19.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   6.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   3.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   9.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   9.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   10.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   9.25,
+   "data analytics"
+  ],
+  [
+   2.0,
+   4.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   4.88,
+   "data analytics"
+  ],
+  [
+   1.0,
+   10.0,
+   "data analytics"
+  ],
+  [
+   0.0,
+   9.75,
+   "data science"
+  ],
+  [
+   15.0,
+   70.0,
+   "data science"
+  ],
+  [
+   4.0,
+   9.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   7.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   16.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   10.75,
+   "data science"
+  ],
+  [
+   6.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   10.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   25.0,
+   "data analytics"
+  ],
+  [
+   10.0,
+   28.75,
+   "data engineering"
+  ],
+  [
+   8.0,
+   23.75,
+   "data engineering"
+  ],
+  [
+   8.0,
+   16.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   28.75,
+   "data engineering"
+  ],
+  [
+   8.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   6.0,
+   "data science"
+  ],
+  [
+   4.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   19.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   19.25,
+   "data engineering"
+  ],
+  [
+   5.0,
+   11.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   16.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   21.75,
+   "data engineering"
+  ],
+  [
+   10.0,
+   31.25,
+   "data engineering"
+  ],
+  [
+   10.0,
+   31.25,
+   "data engineering"
+  ],
+  [
+   3.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   20.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   3.62,
+   "data analytics"
+  ],
+  [
+   5.0,
+   18.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   3.88,
+   "data analytics"
+  ],
+  [
+   1.0,
+   3.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   12.0,
+   "data analytics"
+  ],
+  [
+   5.0,
+   9.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   15.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   10.0,
+   37.5,
+   "data engineering"
+  ],
+  [
+   8.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   7.0,
+   35.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   25.0,
+   "ml"
+  ],
+  [
+   3.0,
+   4.75,
+   "data engineering"
+  ],
+  [
+   3.0,
+   3.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   19.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   1.38,
+   "data engineering"
+  ],
+  [
+   9.0,
+   31.25,
+   "data engineering"
+  ],
+  [
+   6.0,
+   47.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   13.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   12.0,
+   "data engineering"
+  ],
+  [
+   7.0,
+   8.0,
+   "data engineering"
+  ],
+  [
+   7.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   13.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   27.5,
+   "data science"
+  ],
+  [
+   3.0,
+   17.5,
+   "data engineering"
+  ],
+  [
+   7.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   11.0,
+   "data engineering"
+  ],
+  [
+   7.0,
+   21.25,
+   "data engineering"
+  ],
+  [
+   4.0,
+   11.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   19.75,
+   "data engineering"
+  ],
+  [
+   3.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   16.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   16.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   22.25,
+   "data engineering"
+  ],
+  [
+   6.0,
+   14.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   18.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   1.75,
+   "data engineering"
+  ],
+  [
+   5.0,
+   14.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   23.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   25.25,
+   "data engineering"
+  ],
+  [
+   6.0,
+   12.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   18.25,
+   "data engineering"
+  ],
+  [
+   3.0,
+   23.0,
+   "ml"
+  ],
+  [
+   7.0,
+   9.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   27.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   8.5,
+   "data science"
+  ],
+  [
+   9.0,
+   18.5,
+   "data engineering"
+  ],
+  [
+   8.0,
+   16.0,
+   "data engineering"
+  ],
+  [
+   10.0,
+   21.25,
+   "data engineering"
+  ],
+  [
+   6.0,
+   4.75,
+   "data analytics"
+  ],
+  [
+   2.0,
+   5.25,
+   "data analytics"
+  ],
+  [
+   6.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   12.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   4.5,
+   "data analytics"
+  ],
+  [
+   1.0,
+   4.88,
+   "data analytics"
+  ],
+  [
+   2.0,
+   8.5,
+   "data analytics"
+  ],
+  [
+   10.0,
+   40.0,
+   "data science"
+  ],
+  [
+   11.0,
+   57.5,
+   "data engineering"
+  ],
+  [
+   11.0,
+   60.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   19.75,
+   "data engineering"
+  ],
+  [
+   5.0,
+   25.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   9.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   7.0,
+   18.75,
+   "data engineering"
+  ],
+  [
+   4.0,
+   28.75,
+   "data engineering"
+  ],
+  [
+   6.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   45.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   36.25,
+   "data engineering"
+  ],
+  [
+   8.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   13.5,
+   "data analytics"
+  ],
+  [
+   8.0,
+   25.5,
+   "data engineering"
+  ],
+  [
+   8.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   10.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   21.25,
+   "data engineering"
+  ],
+  [
+   3.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   28.75,
+   "data engineering"
+  ],
+  [
+   6.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   67.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   17.5,
+   "data engineering"
+  ],
+  [
+   8.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   2.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   10.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   13.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   16.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   7.0,
+   10.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   7.0,
+   12.0,
+   "data engineering"
+  ],
+  [
+   2.0,
+   12.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   11.0,
+   "data engineering"
+  ],
+  [
+   2.0,
+   4.5,
+   "data engineering"
+  ],
+  [
+   2.0,
+   3.75,
+   "data engineering"
+  ],
+  [
+   7.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   7.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   3.5,
+   "data engineering"
+  ],
+  [
+   10.0,
+   8.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   18.75,
+   "data analytics"
+  ],
+  [
+   10.0,
+   37.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   12.0,
+   "data analytics"
+  ],
+  [
+   5.0,
+   11.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   2.75,
+   "data analytics"
+  ],
+  [
+   1.0,
+   4.75,
+   "data analytics"
+  ],
+  [
+   1.0,
+   2.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   8.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   14.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   15.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   2.75,
+   "data analytics"
+  ],
+  [
+   2.0,
+   9.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   4.88,
+   "data analytics"
+  ],
+  [
+   2.0,
+   4.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   2.75,
+   "data analytics"
+  ],
+  [
+   1.0,
+   7.0,
+   "data analytics"
+  ],
+  [
+   5.0,
+   7.75,
+   "data analytics"
+  ],
+  [
+   2.0,
+   2.5,
+   "data analytics"
+  ],
+  [
+   7.0,
+   26.25,
+   "data analytics"
+  ],
+  [
+   10.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   16.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   7.0,
+   26.25,
+   "data engineering"
+  ],
+  [
+   10.0,
+   33.75,
+   "data engineering"
+  ],
+  [
+   5.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   19.0,
+   "data engineering"
+  ],
+  [
+   7.0,
+   30.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   8.0,
+   11.0,
+   "data analytics"
+  ],
+  [
+   7.0,
+   19.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   10.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   8.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   7.0,
+   19.8,
+   "data engineering"
+  ],
+  [
+   1.0,
+   6.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   7.86,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   23.75,
+   "data engineering"
+  ],
+  [
+   5.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   13.0,
+   "data engineering"
+  ],
+  [
+   15.0,
+   95.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   16.0,
+   "data engineering"
+  ],
+  [
+   9.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   4.0,
+   "data engineering"
+  ],
+  [
+   7.0,
+   1.88,
+   "data engineering"
+  ],
+  [
+   5.0,
+   16.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   26.25,
+   "data engineering"
+  ],
+  [
+   3.0,
+   12.25,
+   "data engineering"
+  ],
+  [
+   3.0,
+   18.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   9.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   16.5,
+   "data engineering"
+  ],
+  [
+   10.0,
+   6.25,
+   "data analytics"
+  ],
+  [
+   4.0,
+   16.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   25.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   23.25,
+   "data engineering"
+  ],
+  [
+   3.0,
+   11.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   14.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   21.75,
+   "data engineering"
+  ],
+  [
+   4.0,
+   27.5,
+   "data analytics"
+  ],
+  [
+   7.0,
+   19.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   19.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   11.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   15.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   22.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   37.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   35.0,
+   "data analytics"
+  ],
+  [
+   10.0,
+   24.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   10.25,
+   "data analytics"
+  ],
+  [
+   8.0,
+   37.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   12.5,
+   "data analytics"
+  ],
+  [
+   1.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   4.75,
+   "data analytics"
+  ],
+  [
+   1.0,
+   4.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   4.0,
+   "data analytics"
+  ],
+  [
+   7.0,
+   11.5,
+   "data analytics"
+  ],
+  [
+   8.0,
+   13.0,
+   "data analytics"
+  ],
+  [
+   5.0,
+   5.5,
+   "data analytics"
+  ],
+  [
+   8.0,
+   32.5,
+   "data analytics"
+  ],
+  [
+   1.0,
+   2.5,
+   "data analytics"
+  ],
+  [
+   9.0,
+   40.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   10.0,
+   37.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   7.0,
+   13.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   18.75,
+   "data engineering"
+  ],
+  [
+   12.0,
+   42.5,
+   "data engineering"
+  ],
+  [
+   18.0,
+   47.5,
+   "data engineering"
+  ],
+  [
+   2.0,
+   4.0,
+   "data analytics"
+  ],
+  [
+   8.0,
+   37.5,
+   "data engineering"
+  ],
+  [
+   10.0,
+   35.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   67.5,
+   "data engineering"
+  ],
+  [
+   7.0,
+   24.5,
+   "data engineering"
+  ],
+  [
+   1.0,
+   12.5,
+   "data science"
+  ],
+  [
+   3.0,
+   21.25,
+   "data engineering"
+  ],
+  [
+   6.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   32.5,
+   "ml"
+  ],
+  [
+   7.0,
+   11.0,
+   "data engineering"
+  ],
+  [
+   2.0,
+   13.5,
+   "data science"
+  ],
+  [
+   5.0,
+   10.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   28.75,
+   "data analytics"
+  ],
+  [
+   3.0,
+   11.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   21.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   10.0,
+   "data engineering"
+  ],
+  [
+   7.0,
+   35.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   20.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   21.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   20.75,
+   "data engineering"
+  ],
+  [
+   8.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   4.75,
+   "data engineering"
+  ],
+  [
+   4.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   8.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   13.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   25.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   1.0,
+   3.38,
+   "data engineering"
+  ],
+  [
+   5.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   18.75,
+   "data engineering"
+  ],
+  [
+   4.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   7.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   11.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   1.68,
+   "data engineering"
+  ],
+  [
+   5.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   12.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   12.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   11.75,
+   "data engineering"
+  ],
+  [
+   5.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   11.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   7.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   26.25,
+   "data engineering"
+  ],
+  [
+   5.0,
+   21.75,
+   "data engineering"
+  ],
+  [
+   5.0,
+   1.75,
+   "data engineering"
+  ],
+  [
+   6.0,
+   17.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   10.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   8.0,
+   17.5,
+   "data science"
+  ],
+  [
+   7.0,
+   23.75,
+   "data engineering"
+  ],
+  [
+   5.0,
+   17.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   27.5,
+   "data science"
+  ],
+  [
+   8.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   2.0,
+   6.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   31.25,
+   "data science"
+  ],
+  [
+   5.0,
+   27.5,
+   "data science"
+  ],
+  [
+   9.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   10.75,
+   "data engineering"
+  ],
+  [
+   5.0,
+   10.75,
+   "data engineering"
+  ],
+  [
+   8.0,
+   16.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   9.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   8.0,
+   14.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   21.0,
+   "data engineering"
+  ],
+  [
+   10.0,
+   16.0,
+   "data analytics"
+  ],
+  [
+   5.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   16.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   12.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   1.0,
+   5.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   6.75,
+   "data engineering"
+  ],
+  [
+   7.0,
+   17.5,
+   "data engineering"
+  ],
+  [
+   2.0,
+   5.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   28.75,
+   "data engineering"
+  ],
+  [
+   6.0,
+   0.88,
+   "data engineering"
+  ],
+  [
+   5.0,
+   16.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   7.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   14.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   9.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   25.25,
+   "data science"
+  ],
+  [
+   15.0,
+   22.5,
+   "data analytics"
+  ],
+  [
+   7.0,
+   16.5,
+   "data engineering"
+  ],
+  [
+   8.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   15.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   17.75,
+   "data engineering"
+  ],
+  [
+   5.0,
+   11.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   0.0,
+   7.5,
+   "ml"
+  ],
+  [
+   0.0,
+   5.25,
+   "computer vision"
+  ],
+  [
+   0.0,
+   6.5,
+   "computer vision"
+  ],
+  [
+   5.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   10.0,
+   115.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   9.25,
+   "nlp"
+  ],
+  [
+   5.0,
+   26.25,
+   "data engineering"
+  ],
+  [
+   7.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   7.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   13.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   19.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   7.5,
+   "data engineering"
+  ],
+  [
+   0.0,
+   6.0,
+   "generative ai"
+  ],
+  [
+   0.0,
+   6.0,
+   "generative ai"
+  ],
+  [
+   0.0,
+   3.0,
+   "data analytics"
+  ],
+  [
+   0.0,
+   2.0,
+   "data analytics"
+  ],
+  [
+   10.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   7.0,
+   60.0,
+   "ai engineering"
+  ],
+  [
+   7.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   28.75,
+   "data engineering"
+  ],
+  [
+   6.0,
+   10.0,
+   "data engineering"
+  ],
+  [
+   2.0,
+   6.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   0.0,
+   2.22,
+   "data analytics"
+  ],
+  [
+   5.0,
+   27.5,
+   "data science"
+  ],
+  [
+   8.0,
+   14.0,
+   "data analytics"
+  ],
+  [
+   8.0,
+   14.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   4.0,
+   "data science"
+  ],
+  [
+   10.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   8.0,
+   45.0,
+   "data science"
+  ],
+  [
+   5.0,
+   19.0,
+   "data engineering"
+  ],
+  [
+   16.0,
+   37.5,
+   "data engineering"
+  ],
+  [
+   16.0,
+   37.5,
+   "data engineering"
+  ],
+  [
+   1.0,
+   1.88,
+   "data analytics"
+  ],
+  [
+   4.0,
+   13.5,
+   "data engineering"
+  ],
+  [
+   12.0,
+   16.0,
+   "ml"
+  ],
+  [
+   4.0,
+   0.65,
+   "data science"
+  ],
+  [
+   14.0,
+   82.5,
+   "data science"
+  ],
+  [
+   7.0,
+   16.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   10.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   9.0,
+   37.5,
+   "data engineering"
+  ],
+  [
+   1.0,
+   7.5,
+   "data analytics"
+  ],
+  [
+   0.0,
+   4.5,
+   "data analytics"
+  ],
+  [
+   0.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   0.0,
+   2.5,
+   "data analytics"
+  ],
+  [
+   0.0,
+   2.75,
+   "data analytics"
+  ],
+  [
+   0.0,
+   2.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   27.5,
+   "data science"
+  ],
+  [
+   1.0,
+   2.88,
+   "data science"
+  ],
+  [
+   7.0,
+   25.0,
+   "data engineering"
+  ],
+  [
+   10.0,
+   60.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   22.5,
+   "ml"
+  ],
+  [
+   1.0,
+   12.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   8.5,
+   "data analytics"
+  ],
+  [
+   0.0,
+   2.12,
+   "data analytics"
+  ],
+  [
+   0.0,
+   4.5,
+   "data analytics"
+  ],
+  [
+   8.0,
+   14.0,
+   "data science"
+  ],
+  [
+   0.0,
+   1.4,
+   "ml"
+  ],
+  [
+   4.0,
+   16.5,
+   "ml"
+  ],
+  [
+   6.0,
+   13.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   18.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   13.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   13.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   13.5,
+   "generative ai"
+  ],
+  [
+   5.0,
+   27.5,
+   "generative ai"
+  ],
+  [
+   8.0,
+   15.0,
+   "data analytics"
+  ],
+  [
+   8.0,
+   20.5,
+   "data analytics"
+  ],
+  [
+   1.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   4.5,
+   "data science"
+  ],
+  [
+   3.0,
+   10.5,
+   "data science"
+  ],
+  [
+   2.0,
+   10.0,
+   "ml"
+  ],
+  [
+   5.0,
+   9.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   12.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   20.0,
+   "generative ai"
+  ],
+  [
+   0.0,
+   32.5,
+   "ai engineering"
+  ],
+  [
+   1.0,
+   12.0,
+   "ml"
+  ],
+  [
+   2.0,
+   13.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   4.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   3.0,
+   "data analytics"
+  ],
+  [
+   5.0,
+   19.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   2.75,
+   "data analytics"
+  ],
+  [
+   6.0,
+   25.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   18.75,
+   "data analytics"
+  ],
+  [
+   1.0,
+   2.1,
+   "data analytics"
+  ],
+  [
+   1.0,
+   4.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   25.0,
+   "ai engineering"
+  ],
+  [
+   6.0,
+   22.5,
+   "data analytics"
+  ],
+  [
+   6.0,
+   20.0,
+   "computer vision"
+  ],
+  [
+   3.0,
+   8.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   11.0,
+   "data analytics"
+  ],
+  [
+   5.0,
+   11.5,
+   "data analytics"
+  ],
+  [
+   7.0,
+   1.75,
+   "data analytics"
+  ],
+  [
+   2.0,
+   11.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   9.0,
+   "data analytics"
+  ],
+  [
+   5.0,
+   6.5,
+   "data analytics"
+  ],
+  [
+   4.0,
+   15.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   15.0,
+   "data analytics"
+  ],
+  [
+   7.0,
+   25.0,
+   "data analytics"
+  ],
+  [
+   18.0,
+   72.5,
+   "generative ai"
+  ],
+  [
+   8.0,
+   17.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   11.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   5.25,
+   "ai engineering"
+  ],
+  [
+   1.0,
+   22.5,
+   "ml"
+  ],
+  [
+   3.0,
+   14.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   5.0,
+   12.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   20.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   15.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   7.0,
+   19.0,
+   "data analytics"
+  ],
+  [
+   5.0,
+   20.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   21.25,
+   "data analytics"
+  ],
+  [
+   6.0,
+   27.5,
+   "ml"
+  ],
+  [
+   7.0,
+   20.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   15.0,
+   "ml"
+  ],
+  [
+   8.0,
+   12.5,
+   "ml"
+  ],
+  [
+   4.0,
+   11.5,
+   "ml"
+  ],
+  [
+   4.0,
+   37.5,
+   "ml"
+  ],
+  [
+   9.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   10.0,
+   15.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   8.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   7.25,
+   "data analytics"
+  ],
+  [
+   2.0,
+   3.12,
+   "data analytics"
+  ],
+  [
+   3.0,
+   4.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   3.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   5.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   11.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   9.5,
+   "data analytics"
+  ],
+  [
+   4.0,
+   5.75,
+   "data analytics"
+  ],
+  [
+   8.0,
+   8.0,
+   "data analytics"
+  ],
+  [
+   5.0,
+   16.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   6.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   20.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   18.75,
+   "data engineering"
+  ],
+  [
+   6.0,
+   25.5,
+   "data engineering"
+  ],
+  [
+   8.0,
+   37.5,
+   "ml"
+  ],
+  [
+   11.0,
+   50.0,
+   "data analytics"
+  ],
+  [
+   7.0,
+   23.0,
+   "ml"
+  ],
+  [
+   4.0,
+   35.0,
+   "ml"
+  ],
+  [
+   8.0,
+   23.75,
+   "generative ai"
+  ],
+  [
+   3.0,
+   30.0,
+   "computer vision"
+  ],
+  [
+   7.0,
+   37.5,
+   "generative ai"
+  ],
+  [
+   5.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   6.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   10.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   6.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   12.5,
+   "data analytics"
+  ],
+  [
+   8.0,
+   30.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   3.88,
+   "data analytics"
+  ],
+  [
+   10.0,
+   20.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   6.62,
+   "data analytics"
+  ],
+  [
+   2.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   4.75,
+   "data analytics"
+  ],
+  [
+   3.0,
+   5.5,
+   "data analytics"
+  ],
+  [
+   1.0,
+   2.75,
+   "data analytics"
+  ],
+  [
+   1.0,
+   2.62,
+   "data analytics"
+  ],
+  [
+   1.0,
+   3.88,
+   "data analytics"
+  ],
+  [
+   1.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   3.25,
+   "data analytics"
+  ],
+  [
+   7.0,
+   11.75,
+   "data analytics"
+  ],
+  [
+   4.0,
+   9.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   27.5,
+   "computer vision"
+  ],
+  [
+   4.0,
+   6.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   19.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   23.5,
+   "ml"
+  ],
+  [
+   2.0,
+   17.5,
+   "ml"
+  ],
+  [
+   3.0,
+   8.0,
+   "ml"
+  ],
+  [
+   7.0,
+   32.5,
+   "computer vision"
+  ],
+  [
+   10.0,
+   45.0,
+   "ml"
+  ],
+  [
+   2.0,
+   25.5,
+   "ml"
+  ],
+  [
+   0.0,
+   5.12,
+   "data analytics"
+  ],
+  [
+   7.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   16.5,
+   "data analytics"
+  ],
+  [
+   7.0,
+   31.25,
+   "data analytics"
+  ],
+  [
+   3.0,
+   6.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   4.5,
+   "data analytics"
+  ],
+  [
+   8.0,
+   11.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   6.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   12.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   7.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   4.5,
+   "data analytics"
+  ],
+  [
+   4.0,
+   14.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   4.5,
+   "data analytics"
+  ],
+  [
+   1.0,
+   4.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   11.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   3.0,
+   "data analytics"
+  ],
+  [
+   8.0,
+   15.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   5.12,
+   "data analytics"
+  ],
+  [
+   3.0,
+   13.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   7.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   5.38,
+   "data analytics"
+  ],
+  [
+   2.0,
+   9.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   13.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   5.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   31.25,
+   "data analytics"
+  ],
+  [
+   2.0,
+   8.5,
+   "data analytics"
+  ],
+  [
+   6.0,
+   16.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   8.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   6.5,
+   "data analytics"
+  ],
+  [
+   1.0,
+   3.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   10.25,
+   "data analytics"
+  ],
+  [
+   3.0,
+   9.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   5.88,
+   "data analytics"
+  ],
+  [
+   5.0,
+   13.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   4.25,
+   "data analytics"
+  ],
+  [
+   4.0,
+   7.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   8.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   12.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   7.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   9.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   7.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   3.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   3.5,
+   "data analytics"
+  ],
+  [
+   10.0,
+   21.25,
+   "data analytics"
+  ],
+  [
+   3.0,
+   12.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   3.88,
+   "data analytics"
+  ],
+  [
+   4.0,
+   11.5,
+   "data analytics"
+  ],
+  [
+   10.0,
+   18.75,
+   "data analytics"
+  ],
+  [
+   7.0,
+   18.0,
+   "ml"
+  ],
+  [
+   6.0,
+   23.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   28.75,
+   "data engineering"
+  ],
+  [
+   4.0,
+   22.5,
+   "ml"
+  ],
+  [
+   8.0,
+   37.5,
+   "ai engineering"
+  ],
+  [
+   5.0,
+   13.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   16.0,
+   "ml"
+  ],
+  [
+   5.0,
+   10.0,
+   "ml"
+  ],
+  [
+   13.0,
+   45.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   20.5,
+   "ai engineering"
+  ],
+  [
+   3.0,
+   9.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   4.5,
+   "data analytics"
+  ],
+  [
+   1.0,
+   2.38,
+   "data analytics"
+  ],
+  [
+   4.0,
+   9.0,
+   "data analytics"
+  ],
+  [
+   1.0,
+   3.25,
+   "data analytics"
+  ],
+  [
+   5.0,
+   5.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   7.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   7.0,
+   "data analytics"
+  ],
+  [
+   4.0,
+   7.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   8.5,
+   "data analytics"
+  ],
+  [
+   4.0,
+   3.5,
+   "data analytics"
+  ],
+  [
+   2.0,
+   2.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   9.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   9.5,
+   "data analytics"
+  ],
+  [
+   4.0,
+   18.25,
+   "data analytics"
+  ],
+  [
+   3.0,
+   6.5,
+   "data analytics"
+  ],
+  [
+   4.0,
+   22.5,
+   "ml"
+  ],
+  [
+   3.0,
+   14.5,
+   "ai engineering"
+  ],
+  [
+   10.0,
+   28.75,
+   "data analytics"
+  ],
+  [
+   5.0,
+   13.0,
+   "data analytics"
+  ],
+  [
+   3.0,
+   10.5,
+   "data engineering"
+  ],
+  [
+   8.0,
+   18.75,
+   "data engineering"
+  ],
+  [
+   2.0,
+   10.0,
+   "data analytics"
+  ],
+  [
+   6.0,
+   26.25,
+   "ml"
+  ],
+  [
+   5.0,
+   25.0,
+   "ml"
+  ],
+  [
+   2.0,
+   7.5,
+   "ai engineering"
+  ],
+  [
+   6.0,
+   12.0,
+   "ml"
+  ],
+  [
+   3.0,
+   10.5,
+   "ml"
+  ],
+  [
+   3.0,
+   10.75,
+   "ml"
+  ],
+  [
+   7.0,
+   32.5,
+   "data engineering"
+  ],
+  [
+   3.0,
+   6.5,
+   "ml"
+  ],
+  [
+   10.0,
+   37.5,
+   "data science"
+  ],
+  [
+   5.0,
+   16.0,
+   "ml"
+  ],
+  [
+   3.0,
+   6.5,
+   "ai engineering"
+  ],
+  [
+   4.0,
+   9.5,
+   "data analytics"
+  ],
+  [
+   8.0,
+   12.5,
+   "data analytics"
+  ],
+  [
+   4.0,
+   13.0,
+   "ml"
+  ],
+  [
+   6.0,
+   18.75,
+   "ml"
+  ],
+  [
+   6.0,
+   27.5,
+   "ai engineering"
+  ],
+  [
+   15.0,
+   37.5,
+   "ml"
+  ],
+  [
+   5.0,
+   12.5,
+   "data analytics"
+  ],
+  [
+   10.0,
+   37.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   20.0,
+   "ml"
+  ],
+  [
+   1.0,
+   4.25,
+   "computer vision"
+  ],
+  [
+   8.0,
+   0.9,
+   "ml"
+  ],
+  [
+   6.0,
+   15.5,
+   "ml"
+  ],
+  [
+   3.0,
+   15.0,
+   "ml"
+  ],
+  [
+   3.0,
+   19.0,
+   "ml"
+  ],
+  [
+   2.0,
+   32.5,
+   "ml"
+  ],
+  [
+   5.0,
+   22.5,
+   "ml"
+  ],
+  [
+   5.0,
+   10.0,
+   "ai engineering"
+  ],
+  [
+   5.0,
+   17.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   17.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   10.0,
+   "data analytics"
+  ],
+  [
+   2.0,
+   12.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   12.5,
+   "ml"
+  ],
+  [
+   4.0,
+   9.0,
+   "ai engineering"
+  ],
+  [
+   12.0,
+   40.0,
+   "ai engineering"
+  ],
+  [
+   1.0,
+   12.0,
+   "generative ai"
+  ],
+  [
+   3.0,
+   27.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   20.0,
+   "generative ai"
+  ],
+  [
+   6.0,
+   8.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   16.0,
+   "data engineering"
+  ],
+  [
+   2.0,
+   32.5,
+   "generative ai"
+  ],
+  [
+   5.0,
+   9.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   11.0,
+   "data engineering"
+  ],
+  [
+   6.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   26.5,
+   "data engineering"
+  ],
+  [
+   10.0,
+   21.25,
+   "data engineering"
+  ],
+  [
+   5.0,
+   7.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   13.5,
+   "data engineering"
+  ],
+  [
+   10.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   15.5,
+   "data engineering"
+  ],
+  [
+   7.0,
+   20.0,
+   "ml"
+  ],
+  [
+   1.0,
+   5.0,
+   "ml"
+  ],
+  [
+   1.0,
+   5.0,
+   "ml"
+  ],
+  [
+   5.0,
+   7.0,
+   "ai engineering"
+  ],
+  [
+   3.0,
+   27.5,
+   "ml"
+  ],
+  [
+   10.0,
+   37.5,
+   "data science"
+  ],
+  [
+   5.0,
+   4.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   9.0,
+   "generative ai"
+  ],
+  [
+   8.0,
+   13.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   14.0,
+   "data engineering"
+  ],
+  [
+   2.0,
+   10.25,
+   "data analytics"
+  ],
+  [
+   6.0,
+   12.25,
+   "data engineering"
+  ],
+  [
+   12.0,
+   22.5,
+   "data analytics"
+  ],
+  [
+   7.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   2.0,
+   0.65,
+   "ml"
+  ],
+  [
+   5.0,
+   20.0,
+   "generative ai"
+  ],
+  [
+   6.0,
+   17.0,
+   "data engineering"
+  ],
+  [
+   5.0,
+   11.5,
+   "data analytics"
+  ],
+  [
+   5.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   6.0,
+   12.5,
+   "data engineering"
+  ],
+  [
+   5.0,
+   15.0,
+   "data engineering"
+  ],
+  [
+   8.0,
+   22.5,
+   "data engineering"
+  ],
+  [
+   4.0,
+   12.0,
+   "data analytics"
+  ],
+  [
+   8.0,
+   18.75,
+   "data engineering"
+  ],
+  [
+   10.0,
+   27.5,
+   "ai engineering"
+  ],
+  [
+   8.0,
+   27.5,
+   "data engineering"
+  ],
+  [
+   1.0,
+   2.0,
+   "data engineering"
+  ],
+  [
+   0.0,
+   5.38,
+   "data analytics"
+  ],
+  [
+   7.0,
+   23.0,
+   "data engineering"
+  ],
+  [
+   4.0,
+   9.0,
+   "data analytics"
+  ],
+  [
+   5.0,
+   20.0,
+   "data engineering"
+  ],
+  [
+   3.0,
+   9.5,
+   "data analytics"
+  ],
+  [
+   4.0,
+   13.0,
+   "data engineering"
+  ],
+  [
+   7.0,
+   42.5,
+   "data engineering"
+  ],
+  [
+   2.0,
+   9.0,
+   "data engineering"
+  ],
+  [
+   0.0,
+   7.5,
+   "ml"
+  ],
+  [
+   8.0,
+   16.5,
+   "data analytics"
+  ],
+  [
+   6.0,
+   42.5,
+   "data analytics"
+  ],
+  [
+   3.0,
+   8.0,
+   "ml"
+  ]
+ ],
+ "skill_category_heatmap": {
+  "roles": [
+   "data analytics",
+   "data engineering",
+   "data science",
+   "ml",
+   "ai engineering",
+   "generative ai",
+   "nlp",
+   "computer vision"
+  ],
+  "categories": [
+   "analytics and bi",
+   "business and domain",
+   "cloud and platform",
+   "data engineering",
+   "database",
+   "engineering tools",
+   "generative ai",
+   "ml and deep learning",
+   "programming language",
+   "soft skill"
+  ],
+  "cells": [
+   [
+    0,
+    0,
+    65.4
+   ],
+   [
+    1,
+    0,
+    51.2
+   ],
+   [
+    2,
+    0,
+    7.8
+   ],
+   [
+    3,
+    0,
+    31.8
+   ],
+   [
+    4,
+    0,
+    11.5
+   ],
+   [
+    5,
+    0,
+    26.7
+   ],
+   [
+    6,
+    0,
+    0.2
+   ],
+   [
+    7,
+    0,
+    10.4
+   ],
+   [
+    8,
+    0,
+    27.6
+   ],
+   [
+    9,
+    0,
+    36.9
+   ],
+   [
+    0,
+    1,
+    31.5
+   ],
+   [
+    1,
+    1,
+    16.8
+   ],
+   [
+    2,
+    1,
+    46.7
+   ],
+   [
+    3,
+    1,
+    84.5
+   ],
+   [
+    4,
+    1,
+    25.6
+   ],
+   [
+    5,
+    1,
+    35.8
+   ],
+   [
+    6,
+    1,
+    0.3
+   ],
+   [
+    7,
+    1,
+    9.6
+   ],
+   [
+    8,
+    1,
+    56.3
+   ],
+   [
+    9,
+    1,
+    16.0
+   ],
+   [
+    0,
+    2,
+    66.0
+   ],
+   [
+    1,
+    2,
+    21.3
+   ],
+   [
+    2,
+    2,
+    17.9
+   ],
+   [
+    3,
+    2,
+    25.4
+   ],
+   [
+    4,
+    2,
+    6.5
+   ],
+   [
+    5,
+    2,
+    30.2
+   ],
+   [
+    6,
+    2,
+    10.0
+   ],
+   [
+    7,
+    2,
+    77.3
+   ],
+   [
+    8,
+    2,
+    45.3
+   ],
+   [
+    9,
+    2,
+    14.7
+   ],
+   [
+    0,
+    3,
+    32.7
+   ],
+   [
+    1,
+    3,
+    14.4
+   ],
+   [
+    2,
+    3,
+    26.2
+   ],
+   [
+    3,
+    3,
+    26.5
+   ],
+   [
+    4,
+    3,
+    5.4
+   ],
+   [
+    5,
+    3,
+    46.6
+   ],
+   [
+    6,
+    3,
+    12.6
+   ],
+   [
+    7,
+    3,
+    93.8
+   ],
+   [
+    8,
+    3,
+    41.2
+   ],
+   [
+    9,
+    3,
+    10.4
+   ],
+   [
+    0,
+    4,
+    27.8
+   ],
+   [
+    1,
+    4,
+    21.2
+   ],
+   [
+    2,
+    4,
+    25.0
+   ],
+   [
+    3,
+    4,
+    25.0
+   ],
+   [
+    4,
+    4,
+    9.4
+   ],
+   [
+    5,
+    4,
+    47.9
+   ],
+   [
+    6,
+    4,
+    25.3
+   ],
+   [
+    7,
+    4,
+    82.3
+   ],
+   [
+    8,
+    4,
+    44.1
+   ],
+   [
+    9,
+    4,
+    16.7
+   ],
+   [
+    0,
+    5,
+    27.7
+   ],
+   [
+    1,
+    5,
+    9.6
+   ],
+   [
+    2,
+    5,
+    27.5
+   ],
+   [
+    3,
+    5,
+    17.4
+   ],
+   [
+    4,
+    5,
+    3.5
+   ],
+   [
+    5,
+    5,
+    32.7
+   ],
+   [
+    6,
+    5,
+    67.5
+   ],
+   [
+    7,
+    5,
+    84.1
+   ],
+   [
+    8,
+    5,
+    38.3
+   ],
+   [
+    9,
+    5,
+    10.6
+   ],
+   [
+    0,
+    6,
+    40.0
+   ],
+   [
+    1,
+    6,
+    18.8
+   ],
+   [
+    2,
+    6,
+    13.8
+   ],
+   [
+    3,
+    6,
+    27.5
+   ],
+   [
+    4,
+    6,
+    10.0
+   ],
+   [
+    5,
+    6,
+    33.8
+   ],
+   [
+    6,
+    6,
+    20.0
+   ],
+   [
+    7,
+    6,
+    92.5
+   ],
+   [
+    8,
+    6,
+    32.5
+   ],
+   [
+    9,
+    6,
+    6.2
+   ],
+   [
+    0,
+    7,
+    15.6
+   ],
+   [
+    1,
+    7,
+    13.9
+   ],
+   [
+    2,
+    7,
+    13.3
+   ],
+   [
+    3,
+    7,
+    6.4
+   ],
+   [
+    4,
+    7,
+    0.6
+   ],
+   [
+    5,
+    7,
+    41.0
+   ],
+   [
+    6,
+    7,
+    10.4
+   ],
+   [
+    7,
+    7,
+    97.1
+   ],
+   [
+    8,
+    7,
+    49.7
+   ],
+   [
+    9,
+    7,
+    8.1
+   ]
+  ]
+ },
+ "top_skills": {
+  "ALL": [
+   {
+    "name": "machine learning",
+    "postings": 2546
+   },
+   {
+    "name": "python",
+    "postings": 2511
+   },
+   {
+    "name": "data analysis",
+    "postings": 2412
+   },
+   {
+    "name": "sql",
+    "postings": 1906
+   },
+   {
+    "name": "artificial intelligence",
+    "postings": 1092
+   },
+   {
+    "name": "data engineering",
+    "postings": 967
+   },
+   {
+    "name": "data modeling",
+    "postings": 902
+   },
+   {
+    "name": "data science",
+    "postings": 870
+   },
+   {
+    "name": "natural language processing",
+    "postings": 788
+   },
+   {
+    "name": "pyspark",
+    "postings": 713
+   },
+   {
+    "name": "data quality",
+    "postings": 669
+   },
+   {
+    "name": "aws",
+    "postings": 667
+   },
+   {
+    "name": "agile",
+    "postings": 662
+   },
+   {
+    "name": "deep learning",
+    "postings": 619
+   },
+   {
+    "name": "business analysis",
+    "postings": 617
+   },
+   {
+    "name": "computer science",
+    "postings": 567
+   },
+   {
+    "name": "gcp",
+    "postings": 566
+   },
+   {
+    "name": "azure",
+    "postings": 562
+   },
+   {
+    "name": "project management",
+    "postings": 534
+   },
+   {
+    "name": "data processing",
+    "postings": 524
+   }
+  ],
+  "data analytics": [
+   {
+    "name": "data analysis",
+    "postings": 911
+   },
+   {
+    "name": "business analysis",
+    "postings": 588
+   },
+   {
+    "name": "project management",
+    "postings": 339
+   },
+   {
+    "name": "sql",
+    "postings": 336
+   },
+   {
+    "name": "power bi",
+    "postings": 300
+   },
+   {
+    "name": "python",
+    "postings": 230
+   },
+   {
+    "name": "agile",
+    "postings": 195
+   },
+   {
+    "name": "data modeling",
+    "postings": 160
+   },
+   {
+    "name": "business intelligence",
+    "postings": 151
+   },
+   {
+    "name": "data visualization",
+    "postings": 138
+   },
+   {
+    "name": "gap analysis",
+    "postings": 135
+   },
+   {
+    "name": "tableau",
+    "postings": 133
+   },
+   {
+    "name": "data management",
+    "postings": 130
+   },
+   {
+    "name": "excel",
+    "postings": 123
+   },
+   {
+    "name": "data quality",
+    "postings": 116
+   },
+   {
+    "name": "bi",
+    "postings": 115
+   },
+   {
+    "name": "machine learning",
+    "postings": 108
+   },
+   {
+    "name": "computer science",
+    "postings": 103
+   },
+   {
+    "name": "business analytics",
+    "postings": 97
+   },
+   {
+    "name": "requirement gathering",
+    "postings": 94
+   }
+  ],
+  "data engineering": [
+   {
+    "name": "python",
+    "postings": 1196
+   },
+   {
+    "name": "sql",
+    "postings": 1144
+   },
+   {
+    "name": "data engineering",
+    "postings": 846
+   },
+   {
+    "name": "data analysis",
+    "postings": 769
+   },
+   {
+    "name": "data modeling",
+    "postings": 642
+   },
+   {
+    "name": "pyspark",
+    "postings": 630
+   },
+   {
+    "name": "aws",
+    "postings": 473
+   },
+   {
+    "name": "data quality",
+    "postings": 461
+   },
+   {
+    "name": "etl",
+    "postings": 445
+   },
+   {
+    "name": "data warehousing",
+    "postings": 398
+   },
+   {
+    "name": "azure",
+    "postings": 377
+   },
+   {
+    "name": "scala",
+    "postings": 364
+   },
+   {
+    "name": "spark",
+    "postings": 364
+   },
+   {
+    "name": "data processing",
+    "postings": 345
+   },
+   {
+    "name": "hive",
+    "postings": 342
+   },
+   {
+    "name": "gcp",
+    "postings": 309
+   },
+   {
+    "name": "azure data factory",
+    "postings": 304
+   },
+   {
+    "name": "agile",
+    "postings": 301
+   },
+   {
+    "name": "data management",
+    "postings": 291
+   },
+   {
+    "name": "big data",
+    "postings": 271
+   }
+  ],
+  "data science": [
+   {
+    "name": "machine learning",
+    "postings": 920
+   },
+   {
+    "name": "data science",
+    "postings": 551
+   },
+   {
+    "name": "python",
+    "postings": 499
+   },
+   {
+    "name": "data analysis",
+    "postings": 471
+   },
+   {
+    "name": "natural language processing",
+    "postings": 314
+   },
+   {
+    "name": "sql",
+    "postings": 274
+   },
+   {
+    "name": "deep learning",
+    "postings": 257
+   },
+   {
+    "name": "artificial intelligence",
+    "postings": 257
+   },
+   {
+    "name": "computer science",
+    "postings": 138
+   },
+   {
+    "name": "computer vision",
+    "postings": 128
+   },
+   {
+    "name": "data mining",
+    "postings": 117
+   },
+   {
+    "name": "tensorflow",
+    "postings": 103
+   },
+   {
+    "name": "generative ai",
+    "postings": 103
+   },
+   {
+    "name": "predictive modeling",
+    "postings": 97
+   },
+   {
+    "name": "gcp",
+    "postings": 92
+   },
+   {
+    "name": "pytorch",
+    "postings": 91
+   },
+   {
+    "name": "forecasting",
+    "postings": 89
+   },
+   {
+    "name": "data visualization",
+    "postings": 87
+   },
+   {
+    "name": "algorithms",
+    "postings": 85
+   },
+   {
+    "name": "agile",
+    "postings": 79
+   }
+  ],
+  "ml": [
+   {
+    "name": "machine learning",
+    "postings": 829
+   },
+   {
+    "name": "artificial intelligence",
+    "postings": 324
+   },
+   {
+    "name": "python",
+    "postings": 305
+   },
+   {
+    "name": "deep learning",
+    "postings": 184
+   },
+   {
+    "name": "natural language processing",
+    "postings": 179
+   },
+   {
+    "name": "data analysis",
+    "postings": 146
+   },
+   {
+    "name": "data science",
+    "postings": 131
+   },
+   {
+    "name": "sql",
+    "postings": 104
+   },
+   {
+    "name": "tensorflow",
+    "postings": 88
+   },
+   {
+    "name": "git",
+    "postings": 85
+   },
+   {
+    "name": "computer vision",
+    "postings": 81
+   },
+   {
+    "name": "computer science",
+    "postings": 77
+   },
+   {
+    "name": "gcp",
+    "postings": 72
+   },
+   {
+    "name": "pytorch",
+    "postings": 67
+   },
+   {
+    "name": "generative ai",
+    "postings": 65
+   },
+   {
+    "name": "aws",
+    "postings": 63
+   },
+   {
+    "name": "monitoring",
+    "postings": 61
+   },
+   {
+    "name": "data structures",
+    "postings": 52
+   },
+   {
+    "name": "algorithms",
+    "postings": 50
+   },
+   {
+    "name": "c++",
+    "postings": 49
+   }
+  ],
+  "ai engineering": [
+   {
+    "name": "artificial intelligence",
+    "postings": 150
+   },
+   {
+    "name": "machine learning",
+    "postings": 135
+   },
+   {
+    "name": "python",
+    "postings": 84
+   },
+   {
+    "name": "natural language processing",
+    "postings": 58
+   },
+   {
+    "name": "data analysis",
+    "postings": 48
+   },
+   {
+    "name": "generative ai",
+    "postings": 46
+   },
+   {
+    "name": "large language models",
+    "postings": 30
+   },
+   {
+    "name": "deep learning",
+    "postings": 28
+   },
+   {
+    "name": "gcp",
+    "postings": 27
+   },
+   {
+    "name": "computer vision",
+    "postings": 24
+   },
+   {
+    "name": "sql",
+    "postings": 22
+   },
+   {
+    "name": "pytorch",
+    "postings": 21
+   },
+   {
+    "name": "computer science",
+    "postings": 21
+   },
+   {
+    "name": "agentic ai",
+    "postings": 20
+   },
+   {
+    "name": "tensorflow",
+    "postings": 20
+   },
+   {
+    "name": "agile",
+    "postings": 19
+   },
+   {
+    "name": "azure",
+    "postings": 19
+   },
+   {
+    "name": "data science",
+    "postings": 19
+   },
+   {
+    "name": "c++",
+    "postings": 18
+   },
+   {
+    "name": "data processing",
+    "postings": 18
+   }
+  ],
+  "generative ai": [
+   {
+    "name": "generative ai",
+    "postings": 237
+   },
+   {
+    "name": "artificial intelligence",
+    "postings": 198
+   },
+   {
+    "name": "machine learning",
+    "postings": 180
+   },
+   {
+    "name": "python",
+    "postings": 134
+   },
+   {
+    "name": "large language models",
+    "postings": 119
+   },
+   {
+    "name": "natural language processing",
+    "postings": 109
+   },
+   {
+    "name": "rag",
+    "postings": 58
+   },
+   {
+    "name": "data science",
+    "postings": 58
+   },
+   {
+    "name": "deep learning",
+    "postings": 52
+   },
+   {
+    "name": "agentic ai",
+    "postings": 47
+   },
+   {
+    "name": "data analysis",
+    "postings": 44
+   },
+   {
+    "name": "langchain",
+    "postings": 32
+   },
+   {
+    "name": "tensorflow",
+    "postings": 31
+   },
+   {
+    "name": "azure",
+    "postings": 30
+   },
+   {
+    "name": "aws",
+    "postings": 28
+   },
+   {
+    "name": "gcp",
+    "postings": 27
+   },
+   {
+    "name": "pytorch",
+    "postings": 26
+   },
+   {
+    "name": "api",
+    "postings": 23
+   },
+   {
+    "name": "prompt engineering",
+    "postings": 22
+   },
+   {
+    "name": "computer science",
+    "postings": 19
+   }
+  ],
+  "nlp": [
+   {
+    "name": "machine learning",
+    "postings": 57
+   },
+   {
+    "name": "natural language processing",
+    "postings": 56
+   },
+   {
+    "name": "artificial intelligence",
+    "postings": 28
+   },
+   {
+    "name": "deep learning",
+    "postings": 24
+   },
+   {
+    "name": "data science",
+    "postings": 21
+   },
+   {
+    "name": "python",
+    "postings": 20
+   },
+   {
+    "name": "tensorflow",
+    "postings": 15
+   },
+   {
+    "name": "data modeling",
+    "postings": 12
+   },
+   {
+    "name": "large language models",
+    "postings": 9
+   },
+   {
+    "name": "cnn",
+    "postings": 8
+   },
+   {
+    "name": "pytorch",
+    "postings": 7
+   },
+   {
+    "name": "data analysis",
+    "postings": 7
+   },
+   {
+    "name": "sql",
+    "postings": 6
+   },
+   {
+    "name": "statistical analysis",
+    "postings": 5
+   },
+   {
+    "name": "numpy",
+    "postings": 5
+   },
+   {
+    "name": "linux",
+    "postings": 4
+   },
+   {
+    "name": "data structures",
+    "postings": 4
+   },
+   {
+    "name": "generative ai",
+    "postings": 4
+   },
+   {
+    "name": "computer science",
+    "postings": 4
+   },
+   {
+    "name": "healthcare",
+    "postings": 4
+   }
+  ],
+  "computer vision": [
+   {
+    "name": "computer vision",
+    "postings": 138
+   },
+   {
+    "name": "machine learning",
+    "postings": 61
+   },
+   {
+    "name": "deep learning",
+    "postings": 59
+   },
+   {
+    "name": "artificial intelligence",
+    "postings": 55
+   },
+   {
+    "name": "c++",
+    "postings": 49
+   },
+   {
+    "name": "image processing",
+    "postings": 48
+   },
+   {
+    "name": "python",
+    "postings": 43
+   },
+   {
+    "name": "opencv",
+    "postings": 34
+   },
+   {
+    "name": "pytorch",
+    "postings": 28
+   },
+   {
+    "name": "object detection",
+    "postings": 26
+   },
+   {
+    "name": "tensorflow",
+    "postings": 25
+   },
+   {
+    "name": "data analysis",
+    "postings": 16
+   },
+   {
+    "name": "git",
+    "postings": 15
+   },
+   {
+    "name": "natural language processing",
+    "postings": 14
+   },
+   {
+    "name": "algorithms",
+    "postings": 13
+   },
+   {
+    "name": "cnn",
+    "postings": 11
+   },
+   {
+    "name": "linux",
+    "postings": 9
+   },
+   {
+    "name": "model development",
+    "postings": 8
+   },
+   {
+    "name": "gcp",
+    "postings": 8
+   },
+   {
+    "name": "algorithm development",
+    "postings": 8
+   }
+  ]
+ },
+ "top_cities": {
+  "ALL": [
+   {
+    "name": "Bengaluru",
+    "postings": 3438
+   },
+   {
+    "name": "Hyderabad",
+    "postings": 1949
+   },
+   {
+    "name": "Pune",
+    "postings": 1647
+   },
+   {
+    "name": "Chennai",
+    "postings": 1278
+   },
+   {
+    "name": "Mumbai",
+    "postings": 1153
+   },
+   {
+    "name": "Gurugram",
+    "postings": 729
+   },
+   {
+    "name": "Delhi",
+    "postings": 626
+   },
+   {
+    "name": "Kolkata",
+    "postings": 434
+   },
+   {
+    "name": "Noida",
+    "postings": 424
+   },
+   {
+    "name": "Ahmedabad",
+    "postings": 198
+   },
+   {
+    "name": "Coimbatore",
+    "postings": 85
+   },
+   {
+    "name": "Navi Mumbai",
+    "postings": 78
+   },
+   {
+    "name": "Jaipur",
+    "postings": 69
+   },
+   {
+    "name": "Kochi",
+    "postings": 67
+   },
+   {
+    "name": "Indore",
+    "postings": 65
+   }
+  ],
+  "data analytics": [
+   {
+    "name": "Bengaluru",
+    "postings": 561
+   },
+   {
+    "name": "Hyderabad",
+    "postings": 354
+   },
+   {
+    "name": "Mumbai",
+    "postings": 351
+   },
+   {
+    "name": "Pune",
+    "postings": 282
+   },
+   {
+    "name": "Chennai",
+    "postings": 220
+   },
+   {
+    "name": "Gurugram",
+    "postings": 162
+   },
+   {
+    "name": "Delhi",
+    "postings": 123
+   },
+   {
+    "name": "Noida",
+    "postings": 89
+   },
+   {
+    "name": "Kolkata",
+    "postings": 86
+   },
+   {
+    "name": "Ahmedabad",
+    "postings": 62
+   },
+   {
+    "name": "Jaipur",
+    "postings": 34
+   },
+   {
+    "name": "Coimbatore",
+    "postings": 29
+   },
+   {
+    "name": "Navi Mumbai",
+    "postings": 28
+   },
+   {
+    "name": "Indore",
+    "postings": 22
+   },
+   {
+    "name": "Kochi",
+    "postings": 21
+   }
+  ],
+  "data engineering": [
+   {
+    "name": "Bengaluru",
+    "postings": 1547
+   },
+   {
+    "name": "Hyderabad",
+    "postings": 957
+   },
+   {
+    "name": "Pune",
+    "postings": 812
+   },
+   {
+    "name": "Chennai",
+    "postings": 628
+   },
+   {
+    "name": "Mumbai",
+    "postings": 432
+   },
+   {
+    "name": "Gurugram",
+    "postings": 279
+   },
+   {
+    "name": "Delhi",
+    "postings": 254
+   },
+   {
+    "name": "Kolkata",
+    "postings": 193
+   },
+   {
+    "name": "Noida",
+    "postings": 156
+   },
+   {
+    "name": "Ahmedabad",
+    "postings": 61
+   },
+   {
+    "name": "Kochi",
+    "postings": 29
+   },
+   {
+    "name": "Coimbatore",
+    "postings": 27
+   },
+   {
+    "name": "Indore",
+    "postings": 27
+   },
+   {
+    "name": "Thiruvananthapuram",
+    "postings": 26
+   },
+   {
+    "name": "Navi Mumbai",
+    "postings": 20
+   }
+  ],
+  "data science": [
+   {
+    "name": "Bengaluru",
+    "postings": 600
+   },
+   {
+    "name": "Hyderabad",
+    "postings": 286
+   },
+   {
+    "name": "Pune",
+    "postings": 238
+   },
+   {
+    "name": "Mumbai",
+    "postings": 200
+   },
+   {
+    "name": "Chennai",
+    "postings": 197
+   },
+   {
+    "name": "Gurugram",
+    "postings": 145
+   },
+   {
+    "name": "Delhi",
+    "postings": 105
+   },
+   {
+    "name": "Noida",
+    "postings": 70
+   },
+   {
+    "name": "Kolkata",
+    "postings": 63
+   },
+   {
+    "name": "Ahmedabad",
+    "postings": 42
+   },
+   {
+    "name": "Navi Mumbai",
+    "postings": 18
+   },
+   {
+    "name": "Thane",
+    "postings": 13
+   },
+   {
+    "name": "Coimbatore",
+    "postings": 10
+   },
+   {
+    "name": "Indore",
+    "postings": 9
+   },
+   {
+    "name": "Mohali",
+    "postings": 7
+   }
+  ],
+  "ml": [
+   {
+    "name": "Bengaluru",
+    "postings": 421
+   },
+   {
+    "name": "Hyderabad",
+    "postings": 202
+   },
+   {
+    "name": "Pune",
+    "postings": 158
+   },
+   {
+    "name": "Chennai",
+    "postings": 129
+   },
+   {
+    "name": "Mumbai",
+    "postings": 108
+   },
+   {
+    "name": "Delhi",
+    "postings": 75
+   },
+   {
+    "name": "Gurugram",
+    "postings": 60
+   },
+   {
+    "name": "Kolkata",
+    "postings": 54
+   },
+   {
+    "name": "Noida",
+    "postings": 45
+   },
+   {
+    "name": "Ahmedabad",
+    "postings": 24
+   },
+   {
+    "name": "Navi Mumbai",
+    "postings": 10
+   },
+   {
+    "name": "Coimbatore",
+    "postings": 6
+   },
+   {
+    "name": "Mohali",
+    "postings": 6
+   },
+   {
+    "name": "Thiruvananthapuram",
+    "postings": 5
+   },
+   {
+    "name": "Jaipur",
+    "postings": 5
+   }
+  ],
+  "ai engineering": [
+   {
+    "name": "Bengaluru",
+    "postings": 88
+   },
+   {
+    "name": "Hyderabad",
+    "postings": 48
+   },
+   {
+    "name": "Pune",
+    "postings": 43
+   },
+   {
+    "name": "Chennai",
+    "postings": 34
+   },
+   {
+    "name": "Mumbai",
+    "postings": 22
+   },
+   {
+    "name": "Gurugram",
+    "postings": 21
+   },
+   {
+    "name": "Noida",
+    "postings": 15
+   },
+   {
+    "name": "Delhi",
+    "postings": 12
+   },
+   {
+    "name": "Kolkata",
+    "postings": 7
+   },
+   {
+    "name": "Jaipur",
+    "postings": 7
+   },
+   {
+    "name": "Thiruvananthapuram",
+    "postings": 5
+   },
+   {
+    "name": "Kochi",
+    "postings": 4
+   },
+   {
+    "name": "Coimbatore",
+    "postings": 4
+   },
+   {
+    "name": "Ahmedabad",
+    "postings": 3
+   },
+   {
+    "name": "Chandigarh",
+    "postings": 3
+   }
+  ],
+  "generative ai": [
+   {
+    "name": "Bengaluru",
+    "postings": 144
+   },
+   {
+    "name": "Hyderabad",
+    "postings": 73
+   },
+   {
+    "name": "Pune",
+    "postings": 70
+   },
+   {
+    "name": "Chennai",
+    "postings": 46
+   },
+   {
+    "name": "Gurugram",
+    "postings": 28
+   },
+   {
+    "name": "Mumbai",
+    "postings": 26
+   },
+   {
+    "name": "Delhi",
+    "postings": 25
+   },
+   {
+    "name": "Kolkata",
+    "postings": 20
+   },
+   {
+    "name": "Noida",
+    "postings": 20
+   },
+   {
+    "name": "Kochi",
+    "postings": 4
+   },
+   {
+    "name": "Coimbatore",
+    "postings": 4
+   },
+   {
+    "name": "Ahmedabad",
+    "postings": 3
+   },
+   {
+    "name": "Thiruvananthapuram",
+    "postings": 2
+   },
+   {
+    "name": "Navi Mumbai",
+    "postings": 2
+   },
+   {
+    "name": "Mohali",
+    "postings": 1
+   }
+  ],
+  "nlp": [
+   {
+    "name": "Bengaluru",
+    "postings": 21
+   },
+   {
+    "name": "Gurugram",
+    "postings": 21
+   },
+   {
+    "name": "Noida",
+    "postings": 18
+   },
+   {
+    "name": "Pune",
+    "postings": 14
+   },
+   {
+    "name": "Delhi",
+    "postings": 14
+   },
+   {
+    "name": "Hyderabad",
+    "postings": 9
+   },
+   {
+    "name": "Chennai",
+    "postings": 8
+   },
+   {
+    "name": "Mumbai",
+    "postings": 5
+   },
+   {
+    "name": "Kolkata",
+    "postings": 4
+   },
+   {
+    "name": "Vellore",
+    "postings": 1
+   },
+   {
+    "name": "Ahmedabad",
+    "postings": 1
+   },
+   {
+    "name": "Kalyani",
+    "postings": 1
+   },
+   {
+    "name": "Indore",
+    "postings": 1
+   },
+   {
+    "name": "Aurangabad",
+    "postings": 1
+   },
+   {
+    "name": "Coimbatore",
+    "postings": 1
+   }
+  ],
+  "computer vision": [
+   {
+    "name": "Bengaluru",
+    "postings": 56
+   },
+   {
+    "name": "Pune",
+    "postings": 30
+   },
+   {
+    "name": "Hyderabad",
+    "postings": 20
+   },
+   {
+    "name": "Delhi",
+    "postings": 18
+   },
+   {
+    "name": "Chennai",
+    "postings": 16
+   },
+   {
+    "name": "Gurugram",
+    "postings": 13
+   },
+   {
+    "name": "Noida",
+    "postings": 11
+   },
+   {
+    "name": "Mumbai",
+    "postings": 9
+   },
+   {
+    "name": "Kolkata",
+    "postings": 7
+   },
+   {
+    "name": "Coimbatore",
+    "postings": 4
+   },
+   {
+    "name": "Kochi",
+    "postings": 4
+   },
+   {
+    "name": "Thane",
+    "postings": 2
+   },
+   {
+    "name": "Salem",
+    "postings": 2
+   },
+   {
+    "name": "Ahmedabad",
+    "postings": 2
+   },
+   {
+    "name": "Vellore",
+    "postings": 2
+   }
+  ]
+ },
+ "tests": {
+  "spearman": {
+   "test": "Spearman rank correlation",
+   "h0": "Salary and minimum experience have no monotonic relationship (rho = 0).",
+   "h1": "Salary rises or falls with minimum experience (rho != 0).",
+   "n": 1034,
+   "statistic_name": "rho",
+   "statistic": 0.595,
+   "p_value": 5.866847879064843e-100,
+   "reject_h0": true,
+   "trend_line": {
+    "slope": 2.715,
+    "intercept": 4.393
+   }
+  },
+  "kruskal": {
+   "test": "Kruskal-Wallis H",
+   "h0": "Salary has the same distribution in every role.",
+   "h1": "At least one role's salaries differ.",
+   "n": 1187,
+   "groups": 7,
+   "df": 6,
+   "statistic_name": "H",
+   "statistic": 192.55,
+   "p_value": 7.29400967176355e-39,
+   "effect_size_epsilon2": 0.162,
+   "reject_h0": true,
+   "medians": [
+    {
+     "role": "data analytics",
+     "n": 280,
+     "median": 8.5
+    },
+    {
+     "role": "data engineering",
+     "n": 482,
+     "median": 18.38
+    },
+    {
+     "role": "data science",
+     "n": 182,
+     "median": 17.0
+    },
+    {
+     "role": "ml",
+     "n": 116,
+     "median": 15.25
+    },
+    {
+     "role": "ai engineering",
+     "n": 42,
+     "median": 14.5
+    },
+    {
+     "role": "generative ai",
+     "n": 62,
+     "median": 20.0
+    },
+    {
+     "role": "computer vision",
+     "n": 23,
+     "median": 22.5
+    }
+   ]
+  },
+  "chi_square": {
+   "test": "Chi-square test of independence",
+   "h0": "Role is independent of region (same role mix everywhere).",
+   "h1": "The role mix differs between regions.",
+   "n": 7411,
+   "df": 28,
+   "statistic_name": "chi2",
+   "statistic": 234.39,
+   "p_value": 1.797277691651122e-34,
+   "cramers_v": 0.089,
+   "cells_expected_below_5": 7,
+   "cells_total": 40,
+   "reject_h0": true,
+   "roles": [
+    "data analytics",
+    "data engineering",
+    "data science",
+    "ml",
+    "ai engineering",
+    "generative ai",
+    "nlp",
+    "computer vision"
+   ],
+   "regions": [
+    "North",
+    "South",
+    "East",
+    "West",
+    "Central"
+   ],
+   "observed": [
+    [
+     321,
+     840,
+     36,
+     527,
+     26
+    ],
+    [
+     310,
+     1908,
+     57,
+     620,
+     16
+    ],
+    [
+     223,
+     740,
+     24,
+     308,
+     6
+    ],
+    [
+     105,
+     483,
+     7,
+     139,
+     2
+    ],
+    [
+     39,
+     134,
+     2,
+     46,
+     2
+    ],
+    [
+     43,
+     184,
+     5,
+     62,
+     1
+    ],
+    [
+     25,
+     26,
+     1,
+     11,
+     1
+    ],
+    [
+     33,
+     71,
+     4,
+     23,
+     0
+    ]
+   ],
+   "expected": [
+    [
+     259.5,
+     1035.7,
+     32.1,
+     409.9,
+     12.8
+    ],
+    [
+     431.7,
+     1722.8,
+     53.4,
+     681.9,
+     21.2
+    ],
+    [
+     192.9,
+     770.0,
+     23.9,
+     304.8,
+     9.5
+    ],
+    [
+     109.1,
+     435.6,
+     13.5,
+     172.4,
+     5.4
+    ],
+    [
+     33.1,
+     132.0,
+     4.1,
+     52.2,
+     1.6
+    ],
+    [
+     43.7,
+     174.6,
+     5.4,
+     69.1,
+     2.1
+    ],
+    [
+     9.5,
+     37.9,
+     1.2,
+     15.0,
+     0.5
+    ],
+    [
+     19.4,
+     77.5,
+     2.4,
+     30.7,
+     1.0
+    ]
+   ]
+  }
+ },
+ "outliers": {
+  "n": 1191,
+  "min": 0.65,
+  "q1": 9.5,
+  "median": 15.0,
+  "q3": 22.5,
+  "max": 115.0,
+  "mean": 17.34,
+  "iqr": 13.0,
+  "lower_fence": -10.0,
+  "upper_fence": 42.0,
+  "whisker_low": 0.65,
+  "whisker_high": 42.0,
+  "n_low": 0,
+  "n_high": 35,
+  "n_outliers": 35,
+  "outliers": [
+   {
+    "salary_lpa": 115.0,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 115.0,
+    "role": "data science",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 95.0,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 82.5,
+    "role": "data science",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 80.0,
+    "role": "data analytics",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 72.5,
+    "role": "generative ai",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 70.0,
+    "role": "data science",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 67.5,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 67.5,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 65.0,
+    "role": "data science",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 60.0,
+    "role": "ai engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 60.0,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 60.0,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 60.0,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 57.5,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 57.5,
+    "role": "data science",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 57.0,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 55.0,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 50.0,
+    "role": "generative ai",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 50.0,
+    "role": "computer vision",
+    "source": "adzuna"
+   },
+   {
+    "salary_lpa": 50.0,
+    "role": "data analytics",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 50.0,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 47.5,
+    "role": "ml",
+    "source": "adzuna"
+   },
+   {
+    "salary_lpa": 47.5,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 47.5,
+    "role": "ml",
+    "source": "adzuna"
+   },
+   {
+    "salary_lpa": 47.5,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 47.5,
+    "role": "generative ai",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 45.0,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 45.0,
+    "role": "data science",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 45.0,
+    "role": "ai engineering",
+    "source": "adzuna"
+   },
+   {
+    "salary_lpa": 45.0,
+    "role": "ml",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 45.0,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 42.5,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 42.5,
+    "role": "data engineering",
+    "source": "naukri_hf"
+   },
+   {
+    "salary_lpa": 42.5,
+    "role": "data analytics",
+    "source": "naukri_hf"
+   }
+  ]
+ }
+}

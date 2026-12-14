@@ -136,3 +136,11 @@ One line each: date | decision | reason
 2026-12-14 | k rule: keep k=9 if its mean ARI is within 0.02 of the best k, else take the best k -> k = 4 (mean ARI 0.39 ± 0.08 vs k=9 0.30 ± 0.03); supersedes "k fixed at 9" | user decision
 2026-12-14 | Final k-means model uses the seed with the median ARI at the chosen k (46 at k=4: silhouette 0.050, ARI 0.42), stored in mining_run params | seed 42 was an outlier at k=4 (ARI 0.25); a fixed 42 would not represent the k that was chosen
 2026-12-14 | "Choosing k" chart shows means with ± 1 std error bars (ECharts custom series); KPI silhouette/ARI are the final model's | the chart compares k values, the KPIs describe the clusters shown
+2026-12-14 | DAV: stats code in analysis/dav_stats.py, notebook analysis/dav_analysis.ipynb calls it and draws matplotlib figures; JSON at analysis/output/dav_stats.json (committed), also rebuilt by `python -m analysis.dav_stats` | one source of numbers for notebook, report and web page
+2026-12-14 | DAV salary = midpoint of advertised min/max (min alone if no max), in LPA; n = 1,191 (incl. 4 with max only) | one number per posting, readable unit
+2026-12-14 | DAV region per posting: its region if all cities share one, else Multi-region; no city = Unspecified. Chi-square and region boxplots use single-region postings (7,411) | each posting in exactly one cell of the contingency table
+2026-12-14 | DAV: non-parametric tests (Spearman, Kruskal-Wallis) | salary right-skewed (mean 17.3 > median 15.0)
+2026-12-14 | DAV: Kruskal-Wallis needs >= 5 salaries per role (NLP, n=4, left out); heatmap leaves out skill category 'other' | tiny group / uncategorised long tail
+2026-12-14 | DAV: data-quality "before" = raw staging fields, "after" = cleaned facts of that source; fixes and dropped rows from app.pipeline_step | the pipeline log is the record of what each step did
+2026-12-14 | DAV analysis deps (scipy, matplotlib, nbformat, nbconvert, ipykernel) in requirements-dev.txt | backend only serves the saved JSON
+2026-12-15 | Accepted: single-region postings for region analyses, NLP excluded from Kruskal-Wallis, salary = midpoint in LPA | user decision
