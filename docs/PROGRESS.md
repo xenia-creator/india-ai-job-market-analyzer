@@ -24,11 +24,10 @@
   chi-square 234.4, Cramér's V 0.09 (weak); 35 IQR outliers, all > 42 LPA
 
 ## Next
-- Decide on data files tracked in git (README says they are not in the repo)
 - Build the Tableau Public dashboard from the guide; viva and DAV report screenshots
 
 ## Open issues
-- data/seed/indian_jobs.csv and naukri_data_scientist.jsonl are tracked and already on GitHub
+- Seed and HF files untracked (S7) but still in git history and on GitHub; user rewrites history
 - Each quarter is ~one source; 2025-Q4/2026-Q1 < 30 postings; naukri_hf 77% of facts
 - k=4 ARI unstable across seeds (± 0.08); merges vision, NLP and GenAI into one cluster
 - Chrome screenshots time out here (UI checked via DOM); JS bundle ~1 MB, not split

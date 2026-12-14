@@ -153,3 +153,4 @@ One line each: date | decision | reason
 2026-12-15 | Tableau export: postings.csv / posting_skills.csv / posting_locations.csv related on posting_id (relationships, not joins); weight = 1 / n cities | Tableau Public cannot read Postgres; keeps each table at its own grain
 2026-12-15 | first_city = the posting's city with most postings overall (ties alphabetical), state/region from it | bridge_job_location keeps no listing order
 2026-12-15 | exports/ gitignored; Tableau guide warns that Tableau Public publishes the data (HF CC BY-NC, Adzuna terms) | publishing is the user's call
+2026-12-15 | Untracked data/seed/indian_jobs.csv and naukri_data_scientist.jsonl (git rm --cached), both in .gitignore; history left as is | user decision; user rewrites history
