@@ -13,6 +13,7 @@ export const ROUTES: Route[] = [
   { path: "cube", label: "Cube Explorer", icon: "cube", group: "Analysis" },
   { path: "patterns", label: "Skill Patterns", icon: "patterns", group: "Analysis" },
   { path: "clusters", label: "Role Clusters", icon: "clusters", group: "Analysis" },
+  { path: "statistics", label: "Statistics", icon: "statistics", group: "Analysis" },
   { path: "resume", label: "Resume Check", icon: "resume", group: "Tools" },
   { path: "pipeline", label: "KDD Pipeline", icon: "pipeline", group: "About" },
 ];

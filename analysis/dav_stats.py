@@ -404,6 +404,20 @@ def top_counts_by_role(df: pd.DataFrame, col: str, n: int) -> dict:
 # ---------------------------------------------------------------- hypothesis tests
 
 
+def correlation_strength(rho: float) -> str:
+    """Verbal label for |rho| (common rule of thumb)."""
+    r = abs(rho)
+    if r < 0.2:
+        return "very weak"
+    if r < 0.4:
+        return "weak"
+    if r < 0.6:
+        return "moderate"
+    if r < 0.8:
+        return "strong"
+    return "very strong"
+
+
 def spearman_salary_experience(df: pd.DataFrame) -> dict:
     """Spearman rank correlation, salary vs minimum experience.
 
@@ -413,6 +427,15 @@ def spearman_salary_experience(df: pd.DataFrame) -> dict:
     d = df.dropna(subset=["salary_lpa", "min_exp_years"])
     rho, p = stats.spearmanr(d["min_exp_years"], d["salary_lpa"])
     slope, intercept = np.polyfit(d["min_exp_years"], d["salary_lpa"], 1)
+    no_exp = int(df["salary_lpa"].notna().sum()) - len(d)
+    reject = bool(p < ALPHA)
+    direction = "rises" if rho > 0 else "falls"
+    conclusion = (
+        f"Reject H0: salary {direction} with minimum experience "
+        f"({correlation_strength(rho)} correlation, rho = {rho:.2f})."
+        if reject
+        else "Do not reject H0: no clear monotonic link between salary and experience."
+    )
     return {
         "test": "Spearman rank correlation",
         "h0": "Salary and minimum experience have no monotonic relationship (rho = 0).",
@@ -421,7 +444,12 @@ def spearman_salary_experience(df: pd.DataFrame) -> dict:
         "statistic_name": "rho",
         "statistic": round(float(rho), 3),
         "p_value": float(p),
-        "reject_h0": bool(p < ALPHA),
+        "reject_h0": reject,
+        "conclusion": conclusion,
+        "excluded_note": (
+            f"Needs both salary and minimum experience: {no_exp} salaried postings "
+            "state no minimum experience."
+        ),
         "trend_line": {"slope": round(float(slope), 3), "intercept": round(float(intercept), 3)},
     }
 
@@ -437,6 +465,16 @@ def kruskal_salary_by_role(df: pd.DataFrame) -> dict:
     groups = {r: g for r, g in groups.items() if len(g) >= 5}
     h, p = stats.kruskal(*groups.values())
     n = sum(len(g) for g in groups.values())
+    excluded = {r: int((d["role"] == r).sum()) for r in ROLE_ORDER if r not in groups}
+    medians = {r: float(g.median()) for r, g in groups.items()}
+    low, high = min(medians, key=medians.get), max(medians, key=medians.get)
+    reject = bool(p < ALPHA)
+    conclusion = (
+        f"Reject H0: salaries differ by role; {low} has the lowest median "
+        f"({medians[low]:.1f} LPA), {high} the highest ({medians[high]:.1f} LPA)."
+        if reject
+        else "Do not reject H0: no evidence that salaries differ by role."
+    )
     return {
         "test": "Kruskal-Wallis H",
         "h0": "Salary has the same distribution in every role.",
@@ -448,7 +486,12 @@ def kruskal_salary_by_role(df: pd.DataFrame) -> dict:
         "statistic": round(float(h), 2),
         "p_value": float(p),
         "effect_size_epsilon2": round(float(h / (n - 1)), 3),
-        "reject_h0": bool(p < ALPHA),
+        "reject_h0": reject,
+        "conclusion": conclusion,
+        "excluded_roles": excluded,
+        "excluded_note": "; ".join(
+            f"{r} excluded ({k} salaries, fewer than 5)" for r, k in excluded.items()
+        ),
         "medians": [
             {"role": r, "n": int(len(g)), "median": round(float(g.median()), 2)}
             for r, g in groups.items()
@@ -469,6 +512,14 @@ def chi_square_role_region(df: pd.DataFrame) -> dict:
     n = int(table.values.sum())
     k = min(table.shape) - 1
     low_expected = int((expected < 5).sum())
+    v = float(np.sqrt(chi2 / (n * k)))
+    reject = bool(p < ALPHA)
+    conclusion = (
+        f"Reject H0: the role mix differs by region, but the link is "
+        f"{'weak' if v < 0.2 else 'moderate' if v < 0.4 else 'strong'} (Cramér's V = {v:.2f})."
+        if reject
+        else "Do not reject H0: no evidence that the role mix differs by region."
+    )
     return {
         "test": "Chi-square test of independence",
         "h0": "Role is independent of region (same role mix everywhere).",
@@ -478,10 +529,12 @@ def chi_square_role_region(df: pd.DataFrame) -> dict:
         "statistic_name": "chi2",
         "statistic": round(float(chi2), 2),
         "p_value": float(p),
-        "cramers_v": round(float(np.sqrt(chi2 / (n * k))), 3),
+        "cramers_v": round(v, 3),
         "cells_expected_below_5": low_expected,
         "cells_total": int(expected.size),
-        "reject_h0": bool(p < ALPHA),
+        "reject_h0": reject,
+        "conclusion": conclusion,
+        "excluded_note": "Postings in several regions or with no city are left out.",
         "roles": ROLE_ORDER,
         "regions": REGION_ORDER,
         "observed": table.values.astype(int).tolist(),

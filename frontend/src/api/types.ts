@@ -190,3 +190,93 @@ export interface PipelineSummary {
   warehouse: Record<string, number>;
   mining: Record<string, number>;
 }
+
+// DAV statistics (GET /stats, saved by analysis/dav_analysis.ipynb)
+export interface HistBin {
+  from: number;
+  label: string;
+  count: number;
+}
+
+export interface BoxStats {
+  group: string;
+  n: number;
+  min: number;
+  q1: number;
+  median: number;
+  q3: number;
+  max: number;
+  mean: number;
+  iqr: number;
+  lower_fence: number;
+  upper_fence: number;
+  whisker_low: number;
+  whisker_high: number;
+  outliers: number[];
+}
+
+export interface NamedCount {
+  name: string;
+  postings: number;
+}
+
+export interface TestBase {
+  test: string;
+  h0: string;
+  h1: string;
+  n: number;
+  statistic_name: string;
+  statistic: number;
+  p_value: number;
+  reject_h0: boolean;
+  conclusion: string;
+  excluded_note: string;
+}
+
+export interface StatsResult {
+  generated_at: string;
+  salary_n: number;
+  salary_unit: string;
+  roles: string[];
+  regions: string[];
+  descriptive: {
+    postings_total: number;
+    postings_by_role: NamedCount[];
+    postings_by_source: NamedCount[];
+    postings_by_quarter: NamedCount[];
+    salary_overall: Omit<BoxStats, "group" | "whisker_low" | "whisker_high" | "outliers">;
+    experience_known: number;
+  };
+  salary_histogram: Record<string, HistBin[]>;
+  experience_histogram: Record<string, HistBin[]>;
+  salary_box_by_role: BoxStats[];
+  salary_box_by_region: BoxStats[];
+  median_salary_by_band: Record<string, { band: string; n: number; median: number | null }[]>;
+  scatter: [number, number, string][];
+  skill_category_heatmap: { roles: string[]; categories: string[]; cells: [number, number, number][] };
+  top_cities: Record<string, NamedCount[]>;
+  tests: {
+    spearman: TestBase & { trend_line: { slope: number; intercept: number } };
+    kruskal: TestBase & {
+      df: number;
+      effect_size_epsilon2: number;
+      medians: { role: string; n: number; median: number }[];
+    };
+    chi_square: TestBase & {
+      df: number;
+      cramers_v: number;
+      cells_expected_below_5: number;
+      cells_total: number;
+      roles: string[];
+      regions: string[];
+      observed: number[][];
+      expected: number[][];
+    };
+  };
+  outliers: Omit<BoxStats, "group" | "outliers"> & {
+    n_low: number;
+    n_high: number;
+    n_outliers: number;
+    outliers: { salary_lpa: number; role: string; source: string }[];
+  };
+}

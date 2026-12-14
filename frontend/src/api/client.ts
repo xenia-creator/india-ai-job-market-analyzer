@@ -14,6 +14,7 @@ import type {
   RoleShareRow,
   RulesResult,
   Scope,
+  StatsResult,
   TrendResult,
   ValidationRun,
 } from "./types";
@@ -119,4 +120,7 @@ export const api = {
 
   // KDD pipeline
   pipeline: () => request<PipelineSummary>("/pipeline"),
+
+  // DAV statistics (precomputed by the analysis notebook)
+  stats: () => request<StatsResult>("/stats"),
 };

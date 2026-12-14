@@ -144,3 +144,7 @@ One line each: date | decision | reason
 2026-12-14 | DAV: data-quality "before" = raw staging fields, "after" = cleaned facts of that source; fixes and dropped rows from app.pipeline_step | the pipeline log is the record of what each step did
 2026-12-14 | DAV analysis deps (scipy, matplotlib, nbformat, nbconvert, ipykernel) in requirements-dev.txt | backend only serves the saved JSON
 2026-12-15 | Accepted: single-region postings for region analyses, NLP excluded from Kruskal-Wallis, salary = midpoint in LPA | user decision
+2026-12-15 | GET /stats serves analysis/output/dav_stats.json as-is (cached by file mtime), 503 with a rebuild hint if missing | no recomputation per request
+2026-12-15 | Test conclusions (one line each) generated in analysis/dav_stats.py and stored in the JSON | notebook and page show the same wording
+2026-12-15 | Statistics page: one page-level role filter (histograms, bands, scatter, cities; highlight in bar/box charts); chi-square card has its own role picker; scatter trend line is the all-roles fit | one control, test chart stays tied to the test
+2026-12-15 | BoxplotChart registered in the shared ECharts wrapper | needed for salary boxplots; other pages unchanged

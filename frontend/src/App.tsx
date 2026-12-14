@@ -8,6 +8,7 @@ import { DashboardPage } from "./pages/Dashboard";
 import { PatternsPage } from "./pages/Patterns";
 import { PipelinePage } from "./pages/Pipeline";
 import { ResumePage } from "./pages/Resume";
+import { StatisticsPage } from "./pages/Statistics";
 import { TrendsPage } from "./pages/Trends";
 import { useApi } from "./hooks/useApi";
 import { fmtInt } from "./lib/format";
@@ -19,6 +20,7 @@ const PAGES: Record<string, () => React.JSX.Element> = {
   cube: CubeExplorerPage,
   patterns: PatternsPage,
   clusters: ClustersPage,
+  statistics: StatisticsPage,
   resume: ResumePage,
   pipeline: PipelinePage,
 };

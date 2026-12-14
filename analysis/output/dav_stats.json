@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T18:07:56+00:00",
+ "generated_at": "2026-12-14T18:34:18+00:00",
  "salary_n": 1191,
  "salary_unit": "LPA (lakh INR per year, midpoint of advertised range)",
  "roles": [
@@ -9688,6 +9688,8 @@
    "statistic": 0.595,
    "p_value": 5.866847879064843e-100,
    "reject_h0": true,
+   "conclusion": "Reject H0: salary rises with minimum experience (moderate correlation, rho = 0.59).",
+   "excluded_note": "Needs both salary and minimum experience: 157 salaried postings state no minimum experience.",
    "trend_line": {
     "slope": 2.715,
     "intercept": 4.393
@@ -9705,6 +9707,11 @@
    "p_value": 7.29400967176355e-39,
    "effect_size_epsilon2": 0.162,
    "reject_h0": true,
+   "conclusion": "Reject H0: salaries differ by role; data analytics has the lowest median (8.5 LPA), computer vision the highest (22.5 LPA).",
+   "excluded_roles": {
+    "nlp": 4
+   },
+   "excluded_note": "nlp excluded (4 salaries, fewer than 5)",
    "medians": [
     {
      "role": "data analytics",
@@ -9756,6 +9763,8 @@
    "cells_expected_below_5": 7,
    "cells_total": 40,
    "reject_h0": true,
+   "conclusion": "Reject H0: the role mix differs by region, but the link is weak (Cramér's V = 0.09).",
+   "excluded_note": "Postings in several regions or with no city are left out.",
    "roles": [
     "data analytics",
     "data engineering",
