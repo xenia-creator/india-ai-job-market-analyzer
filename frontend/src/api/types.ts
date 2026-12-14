@@ -253,6 +253,8 @@ export interface StatsResult {
   salary_box_by_region: BoxStats[];
   median_salary_by_band: Record<string, { band: string; n: number; median: number | null }[]>;
   scatter: [number, number, string][];
+  trend_lines: Record<string, { n: number; slope: number | null; intercept: number | null; too_few: boolean }>;
+  min_trend_n: number;
   skill_category_heatmap: { roles: string[]; categories: string[]; cells: [number, number, number][] };
   top_cities: Record<string, NamedCount[]>;
   tests: {

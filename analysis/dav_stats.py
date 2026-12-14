@@ -542,6 +542,35 @@ def chi_square_role_region(df: pd.DataFrame) -> dict:
     }
 
 
+MIN_TREND_N = 30  # fewer points than this: the page shows the all-roles line instead
+
+
+def trend_lines(df: pd.DataFrame) -> dict:
+    """Least-squares line salary = intercept + slope x min experience, overall and per role.
+
+    n = postings with both salary and minimum experience. Roles with n < MIN_TREND_N
+    are still listed, flagged too_few, so the page can fall back to the 'ALL' line.
+    """
+    d = df.dropna(subset=["salary_lpa", "min_exp_years"])
+
+    def fit(sub: pd.DataFrame) -> dict:
+        n = len(sub)
+        if n < 2 or sub["min_exp_years"].nunique() < 2:
+            return {"n": n, "slope": None, "intercept": None, "too_few": True}
+        slope, intercept = np.polyfit(sub["min_exp_years"], sub["salary_lpa"], 1)
+        return {
+            "n": n,
+            "slope": round(float(slope), 3),
+            "intercept": round(float(intercept), 3),
+            "too_few": n < MIN_TREND_N,
+        }
+
+    result = {"ALL": fit(d)}
+    for role in ROLE_ORDER:
+        result[role] = fit(d[d["role"] == role])
+    return result
+
+
 def iqr_outliers(df: pd.DataFrame) -> dict:
     """Salary outliers by Tukey's IQR rule: below Q1 - 1.5 IQR or above Q3 + 1.5 IQR."""
     d = df.dropna(subset=["salary_lpa"])
@@ -625,6 +654,8 @@ def build_stats(conn: Connection) -> dict:
         "scatter": [
             [float(r.min_exp_years), float(r.salary_lpa), r.role] for r in scatter.itertuples()
         ],
+        "trend_lines": trend_lines(postings),
+        "min_trend_n": MIN_TREND_N,
         "skill_category_heatmap": skill_category_heatmap(skills, postings),
         "top_skills": top_counts_by_role(skills, "skill", 20),
         "top_cities": top_counts_by_role(cities, "city", 15),

@@ -285,7 +285,17 @@ function Comparisons({ data, role }: { data: StatsResult; role: string }) {
 const jitter = (i: number) => (((i * 9301 + 49297) % 233280) / 233280 - 0.5) * 0.4;
 
 function Relationships({ data, role }: { data: StatsResult; role: string }) {
-  const trend = data.tests.spearman.trend_line;
+  // Per-role least-squares line; roles with too few salaries fall back to the all-roles line.
+  const roleLine = data.trend_lines[role];
+  const useRoleLine = role !== ALL && roleLine && !roleLine.too_few && roleLine.slope !== null;
+  const line = useRoleLine ? roleLine : data.trend_lines[ALL];
+  const trend = { slope: line.slope ?? 0, intercept: line.intercept ?? 0 };
+  const trendName =
+    role === ALL
+      ? "All roles trend"
+      : useRoleLine
+        ? `${titleCase(role)} trend`
+        : "All roles trend (too few salaries for this role)";
   const points = data.scatter;
   const inRole = points.filter((p) => role === ALL || p[2] === role).length;
   const maxX = Math.max(...points.map((p) => p[0]));
@@ -294,11 +304,11 @@ function Relationships({ data, role }: { data: StatsResult; role: string }) {
     tooltip: {
       trigger: "item",
       formatter: (p: { seriesName: string; value: (number | string)[] }) =>
-        p.seriesName === "trend"
-          ? `Trend (all roles): ${trend.intercept.toFixed(1)} + ${trend.slope.toFixed(2)} × years`
+        p.seriesName === trendName
+          ? `${trendName}<br/>${trend.intercept.toFixed(1)} + ${trend.slope.toFixed(2)} × years LPA · fitted on ${fmtInt(line.n)} postings`
           : `${titleCase(String(p.value[2]))}<br/>${p.value[3]} yrs min experience · <b>${lpa(Number(p.value[1]))}</b>`,
     },
-    legend: { data: role === ALL ? ["postings", "trend"] : [titleCase(role), "other roles", "trend"] },
+    legend: { data: role === ALL ? ["postings", trendName] : [titleCase(role), "other roles", trendName] },
     grid: { left: 8, right: 16, top: 32, bottom: 24, containLabel: true },
     xAxis: {
       type: "value",
@@ -338,7 +348,7 @@ function Relationships({ data, role }: { data: StatsResult; role: string }) {
             },
           ]),
       {
-        name: "trend",
+        name: trendName,
         type: "line",
         symbol: "none",
         color: DANGER,
@@ -411,7 +421,7 @@ function Relationships({ data, role }: { data: StatsResult; role: string }) {
       <div className="grid grid-2">
         <Card
           title="Salary vs minimum experience"
-          subtitle={`${salaryNote(inRole)} that also state experience · trend line: least squares over all roles`}
+          subtitle={`${salaryNote(inRole)} that also state experience · least-squares trend line${useRoleLine ? ` for ${titleCase(role)}` : role === ALL ? "" : ` over all roles (needs ${data.min_trend_n}+ for a role line)`}`}
         >
           <Chart option={scatterOption} height={320} ariaLabel="Salary vs minimum experience scatter" />
         </Card>

@@ -46,3 +46,17 @@ def test_spearman_detects_monotonic_relationship():
     df = pd.DataFrame({"min_exp_years": range(20), "salary_lpa": [x**2 for x in range(20)]})
     result = ds.spearman_salary_experience(df)
     assert result["statistic"] == 1.0 and result["reject_h0"]
+
+
+def test_trend_lines_per_role_flag_small_roles():
+    df = pd.DataFrame(
+        {
+            "min_exp_years": list(range(40)) + [1, 2],
+            "salary_lpa": [5 + 2 * x for x in range(40)] + [10, 12],
+            "role": ["data science"] * 40 + ["nlp"] * 2,
+        }
+    )
+    lines = ds.trend_lines(df)
+    assert lines["data science"] == {"n": 40, "slope": 2.0, "intercept": 5.0, "too_few": False}
+    assert lines["nlp"]["too_few"] and lines["ALL"]["n"] == 42
+    assert lines["ml"]["slope"] is None

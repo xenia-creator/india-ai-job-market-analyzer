@@ -148,3 +148,5 @@ One line each: date | decision | reason
 2026-12-15 | Test conclusions (one line each) generated in analysis/dav_stats.py and stored in the JSON | notebook and page show the same wording
 2026-12-15 | Statistics page: one page-level role filter (histograms, bands, scatter, cities; highlight in bar/box charts); chi-square card has its own role picker; scatter trend line is the all-roles fit | one control, test chart stays tied to the test
 2026-12-15 | BoxplotChart registered in the shared ECharts wrapper | needed for salary boxplots; other pages unchanged
+2026-12-15 | Accepted: test conclusions generated and stored in the JSON | user decision
+2026-12-15 | Scatter trend line per role (trend_lines in dav_stats.json: slope, intercept, n); role with n < 30 shows the all-roles line labelled "too few salaries"; n = postings with salary and min experience (the points the line is fitted on) | user decision; threshold counts what the fit uses

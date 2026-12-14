@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T18:34:18+00:00",
+ "generated_at": "2026-12-14T18:39:26+00:00",
  "salary_n": 1191,
  "salary_unit": "LPA (lakh INR per year, midpoint of advertised range)",
  "roles": [
@@ -7952,6 +7952,63 @@
    "ml"
   ]
  ],
+ "trend_lines": {
+  "ALL": {
+   "n": 1034,
+   "slope": 2.715,
+   "intercept": 4.393,
+   "too_few": false
+  },
+  "data analytics": {
+   "n": 277,
+   "slope": 2.1,
+   "intercept": 2.961,
+   "too_few": false
+  },
+  "data engineering": {
+   "n": 453,
+   "slope": 2.82,
+   "intercept": 3.962,
+   "too_few": false
+  },
+  "data science": {
+   "n": 136,
+   "slope": 3.613,
+   "intercept": 4.408,
+   "too_few": false
+  },
+  "ml": {
+   "n": 82,
+   "slope": 1.381,
+   "intercept": 11.915,
+   "too_few": false
+  },
+  "ai engineering": {
+   "n": 31,
+   "slope": 1.798,
+   "intercept": 8.583,
+   "too_few": false
+  },
+  "generative ai": {
+   "n": 40,
+   "slope": 2.88,
+   "intercept": 8.725,
+   "too_few": false
+  },
+  "nlp": {
+   "n": 4,
+   "slope": 16.208,
+   "intercept": -41.042,
+   "too_few": true
+  },
+  "computer vision": {
+   "n": 11,
+   "slope": 3.71,
+   "intercept": 5.938,
+   "too_few": true
+  }
+ },
+ "min_trend_n": 30,
  "skill_category_heatmap": {
   "roles": [
    "data analytics",
